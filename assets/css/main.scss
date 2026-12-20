@@ -16,3 +16,22 @@
   margin-top: 1em;
   padding-bottom: 1em;
 }
+
+/* Header stays at the top while scrolling */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: $background-color;
+}
+
+/* Keep the sticky sidebar and in-page links clear of the header */
+@include breakpoint($large) {
+  .sidebar.sticky {
+    top: 6em;
+  }
+}
+
+html {
+  scroll-padding-top: 6em;
+}
