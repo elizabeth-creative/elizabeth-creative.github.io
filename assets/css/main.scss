@@ -1,0 +1,18 @@
+---
+# Site stylesheet: loads the theme, then the overrides below.
+---
+
+@charset "utf-8";
+
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
+@import "minimal-mistakes";
+
+/* Shorter footer */
+.page__footer {
+  margin-top: 2em;
+}
+
+.page__footer footer {
+  margin-top: 1em;
+  padding-bottom: 1em;
+}
