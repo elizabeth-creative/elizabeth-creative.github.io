@@ -125,6 +125,102 @@ html {
   }
 }
 
+/* Album grid (Music page): square covers with title and artist underneath */
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2em 1.75em;
+  margin-top: 1em;
+
+  @include breakpoint(max-width $small) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5em 1em;
+  }
+}
+
+.album {
+  display: block;
+  color: $text-color;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: $text-color;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary-color;
+    outline-offset: 3px;
+  }
+}
+
+.album__cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #eee;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease, filter 0.5s ease;
+  }
+
+  .album:hover &,
+  .album:focus-visible & {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+
+    img {
+      transform: scale(1.05);
+      filter: brightness(0.45);
+    }
+  }
+}
+
+.album__hover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+  padding: 0.5em 1em;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  color: #fff;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+
+  .album:hover &,
+  .album:focus-visible & {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.album__title {
+  display: block;
+  margin-top: 0.7em;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.album__artist {
+  display: block;
+  margin-top: 0.15em;
+  color: $muted-text-color;
+  font-size: 0.65rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
 /* Stills grid at the top of a review: equal tiles, three across */
 .stills {
   display: grid;

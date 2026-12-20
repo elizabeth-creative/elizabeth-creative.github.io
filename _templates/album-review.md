@@ -1,0 +1,14 @@
+---
+# Copy this file into _posts/ and name it YYYY-MM-DD-album-title.md (for example 2026-12-20-the-keys.md).
+# Put the cover image in assets/images/covers/ and point `cover` at it.
+# Optional: put extra pictures in assets/images/stills/album-title/ (01.jpg, 02.jpg, ...); they appear above the review.
+title: "Album Title"
+artist: "Artist Name"
+layout: review
+classes: wide
+categories: music
+cover: /assets/images/covers/album-title.jpg
+tags: []
+---
+
+Write your review here.

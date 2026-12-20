@@ -1,0 +1,24 @@
+{%- comment -%}
+  A grid of square album covers, one per post in the given category, with title and artist underneath.
+  Usage: {% include album-grid.html category="music" %}
+  Each post sets `cover:` (an image path) and `artist:` in its front matter.
+{%- endcomment -%}
+{%- assign entries = site.categories[include.category] | where_exp: "post", "post.hidden != true" -%}
+{%- if entries.size > 0 -%}
+<div class="album-grid">
+  {%- for post in entries -%}
+  <a class="album" href="{{ post.url | relative_url }}">
+    <span class="album__cover">
+      {%- if post.cover -%}
+      <img src="{{ post.cover | relative_url }}" alt="" loading="lazy">
+      {%- endif -%}
+      <span class="album__hover" aria-hidden="true">Read review &rarr;</span>
+    </span>
+    <span class="album__title">{{ post.title }}</span>
+    {%- if post.artist -%}<span class="album__artist">{{ post.artist }}</span>{%- endif -%}
+  </a>
+  {%- endfor -%}
+</div>
+{%- else -%}
+<p>Nothing here yet.</p>
+{%- endif -%}
