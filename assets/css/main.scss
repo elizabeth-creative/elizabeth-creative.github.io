@@ -124,3 +124,35 @@ html {
     transform: translate(-50%, -50%);
   }
 }
+
+/* Stills grid at the top of a review: equal tiles, three across */
+.stills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 2em;
+
+  @include breakpoint(max-width $small) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.still {
+  display: block;
+  aspect-ratio: 5 / 3;
+  overflow: hidden;
+  background: #111;
+  cursor: zoom-in;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover img,
+  &:focus-visible img {
+    opacity: 0.8;
+  }
+}

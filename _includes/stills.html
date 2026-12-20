@@ -1,0 +1,18 @@
+{%- comment -%}
+  A grid of film stills, shown above a review.
+  Put the images in assets/images/stills/<post-slug>/ (for example
+  assets/images/stills/sense-and-sensibility/01.jpg, 02.jpg, ...).
+  They appear in file-name order. Click one to see it full size.
+{%- endcomment -%}
+{%- assign stills_dir = "/assets/images/stills/" | append: page.slug | append: "/" -%}
+{%- assign files = site.static_files | sort: "path" -%}
+{%- capture tiles -%}
+  {%- for file in files -%}
+    {%- if file.path contains stills_dir -%}
+<a class="still" href="{{ file.path | relative_url }}"><img src="{{ file.path | relative_url }}" alt="" loading="lazy"></a>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if tiles != "" -%}
+<div class="stills">{{ tiles }}</div>
+{%- endif -%}
