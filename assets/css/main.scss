@@ -7,14 +7,14 @@
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
 @import "minimal-mistakes";
 
-/* Shorter footer */
+/* Thinner footer bar */
 .page__footer {
   margin-top: 2em;
 }
 
 .page__footer footer {
-  margin-top: 1em;
-  padding-bottom: 1em;
+  margin-top: 0.5em;
+  padding-bottom: 0.5em;
 }
 
 /* Header stays at the top while scrolling */
@@ -25,13 +25,35 @@
   background-color: $background-color;
 }
 
+/* Thinner header bar */
+.masthead__inner-wrap {
+  padding-top: 0.5em;
+  padding-bottom: 0.5em;
+}
+
 /* Keep the sticky sidebar and in-page links clear of the header */
 @include breakpoint($large) {
   .sidebar.sticky {
-    top: 6em;
+    top: 5em;
   }
 }
 
 html {
-  scroll-padding-top: 6em;
+  scroll-padding-top: 5em;
+}
+
+/* Sidebar (photo and bio) sits a little further left on wide screens */
+@include breakpoint($x-large) {
+  .sidebar {
+    margin-left: -1.5em;
+  }
+}
+
+/* Smaller post titles, in lists and on post pages */
+.archive__item-title {
+  font-size: 1.05rem;
+}
+
+.page__title {
+  font-size: 1.3rem;
 }
