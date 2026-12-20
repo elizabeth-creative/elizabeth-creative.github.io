@@ -1,5 +1,5 @@
 ---
-title: "So Close to What (Deluxe)"
+title: "SO CLOSE TO WHAT (deluxe)"
 artist: "Tate McRae"
 year: 2025
 layout: review
