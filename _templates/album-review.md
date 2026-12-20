@@ -4,6 +4,7 @@
 # Optional: put extra pictures in assets/images/stills/album-title/ (01.jpg, 02.jpg, ...); they appear above the review.
 title: "Album Title"
 artist: "Artist Name"
+year: 2026
 layout: review
 classes: wide
 categories: music

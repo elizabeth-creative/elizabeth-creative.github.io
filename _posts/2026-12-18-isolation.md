@@ -1,6 +1,7 @@
 ---
 title: "Isolation"
 artist: "Kali Uchis"
+year: 2018
 layout: review
 classes: wide
 date: 2026-12-18 12:59:00
