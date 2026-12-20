@@ -1,0 +1,31 @@
+<!-- Infinite scroll: show posts in batches, loading more as you near the bottom -->
+<script>
+  (function () {
+    var BATCH = 10;
+    var items = document.querySelectorAll(".entries-list > .list__item, .entries-grid > .grid__item");
+    if (items.length <= BATCH) return;
+
+    var shown = BATCH;
+    for (var i = BATCH; i < items.length; i++) items[i].hidden = true;
+
+    var sentinel = document.createElement("div");
+    sentinel.setAttribute("aria-hidden", "true");
+    items[0].parentNode.appendChild(sentinel);
+
+    function showMore() {
+      var end = Math.min(shown + BATCH, items.length);
+      for (var j = shown; j < end; j++) items[j].hidden = false;
+      shown = end;
+      if (shown >= items.length) return observer.disconnect();
+      // The observer only fires on changes, so keep going while the bottom is still in view
+      requestAnimationFrame(function () {
+        if (sentinel.getBoundingClientRect().top < window.innerHeight + 400) showMore();
+      });
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) showMore();
+    }, { rootMargin: "400px 0px" });
+    observer.observe(sentinel);
+  })();
+</script>
