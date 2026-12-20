@@ -1,0 +1,24 @@
+{%- comment -%}
+  A grid of posters, one per post in the given category, each linking to its review.
+  Usage: {% include poster-grid.html category="movies" %}
+  Each post sets `poster:` (an image path) and optionally `subtitle:` in its front matter.
+{%- endcomment -%}
+{%- assign entries = site.categories[include.category] | where_exp: "post", "post.hidden != true" -%}
+{%- if entries.size > 0 -%}
+<div class="poster-grid">
+  {%- for post in entries -%}
+  <a class="poster" href="{{ post.url | relative_url }}">
+    {%- if post.poster -%}
+    <img class="poster__image" src="{{ post.poster | relative_url }}" alt="" loading="lazy">
+    {%- endif -%}
+    <span class="poster__caption">
+      {%- if post.subtitle -%}<span class="poster__subtitle">{{ post.subtitle }}</span>{%- endif -%}
+      <span class="poster__title">{{ post.title }}</span>
+    </span>
+    <span class="poster__hover" aria-hidden="true">Read review &rarr;</span>
+  </a>
+  {%- endfor -%}
+</div>
+{%- else -%}
+<p>Nothing here yet.</p>
+{%- endif -%}
