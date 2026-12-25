@@ -54,15 +54,14 @@ layout: single
   {% endfor %}
 </ol>
 {% if graded %}<div class="album-charts" hidden>
-  <h2 class="album-group">My Ratings</h2>
-  <p class="album-lyrics__note">These graphs are personal. They’re based on how much I like each song.</p>
-  <h2 class="album-section">Tier List</h2>
+  <h2 class="album-section">My Tier List</h2>
   <div class="tier-board"></div>
   <div class="album-mix"></div>
-  <h2 class="album-section">Album Flow</h2>
-  <p class="album-lyrics__note">How my ratings rise and fall from the first song to the last.</p>
+  <h2 class="album-section">Does the album stay good the whole way through?</h2>
+  <p class="album-lyrics__note">To see the album’s flow, this follows my own ratings from the first song to the last.</p>
   <div class="album-flow"></div>
-  {% if most_plays %}<h2 class="album-section">Taste Map</h2>
+  {% if most_plays %}<h2 class="album-section">Do my favorites match everyone else’s?</h2>
+  <p class="album-lyrics__note">To map my taste, this compares my ratings with how many plays each song has.</p>
   <div class="taste-map"></div>{% endif %}
 </div>{% endif %}
 {% if most_plays and page.bubbles %}<div class="album-bubbles" hidden>
@@ -75,23 +74,21 @@ layout: single
 {% assign tone = page.tracks | map: "tone" | compact | first %}
 {% if tone or page.arc or page.pronouns or page.tense or intensity %}<div class="album-lyrics" hidden>
   <script type="application/json" class="album-lyrics__data">{"arc": {{ page.arc | jsonify }}, "pronouns": {{ page.pronouns | jsonify }}, "tense": {{ page.tense | jsonify }}}</script>
-  <h2 class="album-group">The Lyrics</h2>
-  <p class="album-lyrics__note">These graphs describe the lyrics themselves. My ratings play no part in them.</p>
   {% if page.arc %}<h2 class="album-section">What if the album were a story?</h2>
-  <p class="album-lyrics__note"><b>Narrative arc.</b> LIWC-22, a text analysis program, reads the lyrics from the first song to the last and measures three things that shape most stories. It’s meant for things like novels and movie scripts, so this one is experimental and just for fun!</p>
+  <p class="album-lyrics__note">To look at the narrative arc, LIWC-22, a text analysis program, read the lyrics from the first song to the last and measured three things that shape most stories. It’s meant for things like novels and movie scripts, so this one is experimental and just for fun!</p>
   <p class="album-arc__key"><span><i></i>{{ page.title }}</span><span><i></i>A typical story (simplified)</span></p>
   <div class="album-arc"></div>{% endif %}
   {% if tone %}<h2 class="album-section">Does the album get happier or darker as it goes?</h2>
-  <p class="album-lyrics__note"><b>Emotional arc.</b> Each song’s lyrics were scored with LIWC-22, a text analysis program. Its Tone score weighs positive words against negative ones, from 0 (most negative) to 100 (most positive), with 50 as an even balance.</p>
+  <p class="album-lyrics__note">To follow the emotional arc, each song’s lyrics were scored with LIWC-22, a text analysis program. Its Tone score weighs positive words against negative ones, from 0 (most negative) to 100 (most positive), with 50 as an even balance.</p>
   <div class="album-tone"></div>{% endif %}
   {% if intensity %}<h2 class="album-section">Does the album sound tense or soothing?</h2>
-  <p class="album-lyrics__note"><b>Emotional intensity of sounds.</b> Words with sharp sounds, like k and t, tend to feel more intense. Words with rounder sounds, like b and m, tend to feel calmer (<a href="https://doi.org/10.1177/0956797620927967">Aryani et al., 2020</a>).</p>
+  <p class="album-lyrics__note">To measure the emotional intensity of sounds, this compares the sharp and round sounds in each song’s lyrics. Words with sharp sounds, like k and t, tend to feel more intense, and words with rounder sounds, like b and m, tend to feel calmer (<a href="https://doi.org/10.1177/0956797620927967">Aryani et al., 2020</a>).</p>
   <div class="album-sounds"></div>{% endif %}
   {% if page.pronouns %}<h2 class="album-section">Is this an album of “I” or an album of “we”?</h2>
-  <p class="album-lyrics__note"><b>Level of togetherness.</b> The pronouns in the lyrics show how solitary or connected the album is. People who feel less lonely tend to say “we” more (<a href="https://doi.org/10.1038/s44184-022-00014-7">Liu et al., 2022</a>).</p>
+  <p class="album-lyrics__note">To measure the level of togetherness, this compares the pronouns in the lyrics. People who feel less lonely tend to say “we” more (<a href="https://doi.org/10.1038/s44184-022-00014-7">Liu et al., 2022</a>).</p>
   <div class="album-pronouns"></div>{% endif %}
   {% if page.tense %}<h2 class="album-section">Is the album looking back, living in the moment, or looking ahead?</h2>
-  <p class="album-lyrics__note"><b>Tense.</b> The share of words about the past, the present and the future, counted with LIWC-22.</p>
+  <p class="album-lyrics__note">To measure tense, LIWC-22 counted the words about the past, the present and the future.</p>
   <div class="album-tense"></div>{% endif %}
 </div>{% endif %}
 {% if page.colors %}<h2 class="album-section">Colors from the Lyrics’ Imagery</h2>
