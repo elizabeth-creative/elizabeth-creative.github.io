@@ -75,6 +75,23 @@ tracks:
     plays: 37693975
     tier: A
     comment:
+colors:
+  - {word: "cherry", shade: "#a8152f", song: "Coming Home - Interlude"}
+  - {word: "bloody", shade: "#c8102e", song: "Killer"}
+  - {word: "sunrise", shade: "#ff8c42", song: "Your Teeth In My Neck"}
+  - {word: "peach", shade: "#ffb38a", song: "Coming Home - Interlude"}
+  - {word: "gold", shade: "#d9a92e", song: "Your Teeth In My Neck"}
+  - {word: "sun", shade: "#ffcf3f", song: "After The Storm"}
+  - {word: "grass", shade: "#6fb04a", song: "Miami"}
+  - {word: "greens", shade: "#2f6b3c", song: "Coming Home - Interlude"}
+  - {word: "sky", shade: "#8cc4ee", song: "Tomorrow"}
+  - {word: "chocolate", shade: "#5b3a29", song: "After The Storm"}
+  - {word: "sand", shade: "#dcc39a", song: "Miami"}
+  - {word: "vanilla", shade: "#f6e7b8", song: "After The Storm"}
+  - {word: "pearls", shade: "#f3ece2", song: "Your Teeth In My Neck"}
+  - {word: "clouds", shade: "#e9eef2", song: "In My Dreams"}
+  - {word: "silver", shade: "#bfc4ca", song: "Your Teeth In My Neck"}
+  - {word: "kaleidoscope", shade: "rainbow", song: "Tyrant"}
 ---
 
 Write your review here.

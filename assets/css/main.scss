@@ -442,6 +442,43 @@ html {
   }
 }
 
+.lyric-colors {
+  display: flex;
+  height: 10em;
+  margin: 0 0 5.5em !important;
+  padding: 0 !important;
+  list-style: none;
+
+  li {
+    position: relative;
+    flex: 1 1 0;
+    margin: 0;
+
+    &:first-child {
+      border-radius: 6px 0 0 6px;
+    }
+
+    &:last-child {
+      border-radius: 0 6px 6px 0;
+    }
+  }
+
+  span {
+    position: absolute;
+    top: calc(100% + 0.5em);
+    right: 50%;
+    font-size: 0.65rem;
+    line-height: 1;
+    white-space: nowrap;
+    transform: rotate(-50deg);
+    transform-origin: top right;
+  }
+}
+
+.lyric-colors__rainbow {
+  background: linear-gradient(#e4405f, #f58b3c, #ffd23f, #4cb56a, #3f8ae0, #8a55c9);
+}
+
 .album-mix {
   display: flex;
   gap: 2px;

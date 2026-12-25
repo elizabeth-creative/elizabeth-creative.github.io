@@ -25,6 +25,10 @@ tracks:
     plays: # Spotify plays, numbers only (no commas); used for the popularity bars
     tier: # S, A, B, C, D or F
     comment:
+# Optional: colors, and things with a color, from the lyrics. One line per color per song, in rainbow order.
+# shade is a color code, or "rainbow". Delete this whole part if there are no lyrics.
+colors:
+  - {word: "sun", shade: "#ffcf3f", song: "Track Title (feat. Someone)"}
 ---
 
 Write your review here.
