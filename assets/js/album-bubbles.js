@@ -1,8 +1,7 @@
 /* Bubble picture on album pages.
-   Size = plays, color = my rating. The colors are read from the album cover. */
+   Size = plays. Color = the main color of the album cover: darker for songs I rated higher. */
 (function () {
-  var TIERS = [[9, "9–10"], [7, "7–8"], [5, "5–6"], [0, "1–4"]];
-  var FALLBACK = ["#3d4144", "#6f777d", "#a3abb0", "#cfd4d7"];
+  var FALLBACK = [61, 65, 68];
 
   /* ---------- color helpers ---------- */
   function lab(c) {
@@ -23,8 +22,8 @@
   }
   function mix(c, to, t) { return c.map(function (x) { return x + (to - x) * t; }); }
 
-  /* Four colors from the cover, the most vivid first */
-  function palette(img) {
+  /* The main color of the cover */
+  function mainColor(img) {
     var n = 72, canvas = document.createElement("canvas");
     canvas.width = canvas.height = n;
     var ctx = canvas.getContext("2d");
@@ -74,31 +73,33 @@
     });
     if (!found.length) return FALLBACK;
 
-    function appeal(c) { return (chroma(c.lab) + 12) * Math.pow(c.share, 0.3); }
-    var picked = [found.reduce(function (a, b) { return appeal(b) > appeal(a) ? b : a; })];
-    while (picked.length < 4) {
-      var next = null, top = 0;
-      found.forEach(function (c) {
-        var gap = Math.min.apply(null, picked.map(function (p) { return dist(p.lab, c.lab); }));
-        var score = gap * Math.pow(appeal(c), 0.5);
-        if (gap > 13 && score > top) { top = score; next = c; }
-      });
-      if (!next) break;
-      picked.push(next);
-    }
-    /* covers with only a few colors: add lighter or darker shades of them */
-    for (var s = 0; picked.length < 4 && s < 12; s++) {
-      var base = picked[s % picked.length];
-      var shade = mix(base.rgb, base.lab[0] > 60 ? 0 : 255, 0.3 + 0.05 * s), sl = lab(shade);
-      if (sl[0] < 90 && picked.every(function (p) { return dist(p.lab, sl) > 13; })) {
-        picked.push({ rgb: shade, lab: sl });
-      }
-    }
-    while (picked.length < 4) picked.push(picked[picked.length - 1]);
+    /* The main color is vivid and covers a lot of the picture (counting similar shades together) */
+    function hue(c) { return Math.atan2(c.lab[2], c.lab[1]) * 180 / Math.PI; }
+    found.forEach(function (c) {
+      var area = found.reduce(function (sum, o) {
+        var gap = Math.abs(hue(c) - hue(o));
+        var gray = chroma(c.lab) < 8, alike = gray ? chroma(o.lab) < 8 : chroma(o.lab) >= 8 && Math.min(gap, 360 - gap) < 25;
+        return sum + (alike ? o.share : 0);
+      }, 0);
+      c.score = (chroma(c.lab) + 10) * Math.sqrt(area) * Math.pow(c.share, 0.15);
+      /* most covers have a person on them: prefer the artwork's color over skin tones */
+      if (hue(c) > 25 && hue(c) < 78 && chroma(c.lab) > 8 && chroma(c.lab) < 48) c.score *= 0.55;
+    });
+    return found.reduce(function (a, b) { return b.score > a.score ? b : a; }).rgb;
+  }
 
-    function vivid(c) { return chroma(c.lab) + (100 - c.lab[0]) * 0.25; }
-    picked.sort(function (a, b) { return vivid(b) - vivid(a); });
-    return picked.map(function (c) { return hex(c.rgb); });
+  /* 10/10 is the full color; lower ratings get lighter in even steps */
+  function shade(color, rating) {
+    var c = lab(color), h = Math.atan2(c[2], c[1]) * 180 / Math.PI;
+    var yellow = h > 78 && h < 115 && chroma(c) > 35; /* dark yellow turns muddy, so keep it brighter */
+    var deepest = Math.min(c[0], yellow ? 66 : 48), palest = yellow ? 94 : 91;
+    var goal = palest - (palest - deepest) * Math.pow(Math.max(0, Math.min(1, (rating - 1) / 9)), 1.2);
+    var to = lab(color)[0] > goal ? 0 : 255, low = 0, high = 1;
+    for (var i = 0; i < 20; i++) {
+      var mid = (low + high) / 2, l = lab(mix(color, to, mid))[0];
+      if (to ? l < goal : l > goal) low = mid; else high = mid;
+    }
+    return hex(mix(color, to, low));
   }
 
   function textOn(color) {
@@ -184,21 +185,20 @@
     return e;
   }
 
-  function draw(box, tracks, colors) {
+  function draw(box, tracks, color) {
     var rated = tracks.some(function (t) { return t.rating !== null; });
     function edge(fn, pick) { return pick.apply(null, tracks.map(fn)); }
     box.hidden = false;
     var out = pack(tracks, Math.min(box.clientWidth, 680));
     var x0 = edge(function (t) { return t.x - t.half; }, Math.min) - 2, x1 = edge(function (t) { return t.x + t.half; }, Math.max) + 2;
     var y0 = edge(function (t) { return t.y - t.half; }, Math.min) - 2, y1 = edge(function (t) { return t.y + t.half; }, Math.max) + 2;
-    var pic = svg("svg", { viewBox: [x0, y0, x1 - x0, y1 - y0].join(" "), role: "img", "aria-label": "Songs as bubbles, sized by plays" + (rated ? " and colored by rating" : "") });
+    var pic = svg("svg", { viewBox: [x0, y0, x1 - x0, y1 - y0].join(" "), role: "img", "aria-label": "Songs as bubbles, sized by plays" + (rated ? ", darker for higher ratings" : "") });
     pic.style.maxWidth = x1 - x0 + "px";
-    out.forEach(function (t, i) {
-      var tier = TIERS.findIndex(function (x) { return t.rating >= x[0]; });
-      var fill = !rated ? colors[i % 4] : t.rating === null ? "#dfe2e4" : colors[tier];
+    out.forEach(function (t) {
+      var fill = !rated ? shade(color, 10) : t.rating === null ? "#ffffff" : shade(color, t.rating);
       var g = svg("g", {}), l = t.label;
       g.appendChild(svg("title", {}, t.title + (t.rating !== null ? ", " + t.rating + "/10" : "")));
-      g.appendChild(svg("circle", { cx: t.x, cy: t.y, r: t.r, fill: fill }));
+      g.appendChild(svg("circle", { cx: t.x, cy: t.y, r: fill === "#ffffff" ? t.r - 0.5 : t.r, fill: fill, stroke: fill === "#ffffff" ? "#b5babd" : "none" }));
       var type = { "font-weight": 600, "font-family": FONT, "font-size": l.size, "text-anchor": "middle" };
       function text(extra, words) { return svg("text", Object.assign({}, type, extra), words); }
       if (l.curved) {
@@ -217,18 +217,7 @@
     var target = box.querySelector(".album-bubbles__picture");
     target.innerHTML = "";
     target.appendChild(pic);
-
-    if (rated) {
-      var key = box.querySelector(".album-bubbles__key");
-      key.innerHTML = "<span>My rating</span>";
-      TIERS.forEach(function (t, i) {
-        var item = document.createElement("span"), dot = document.createElement("i");
-        dot.style.background = colors[i];
-        item.appendChild(dot);
-        item.appendChild(document.createTextNode(t[1]));
-        key.appendChild(item);
-      });
-    }
+    box.querySelector(".album-bubbles__rated").hidden = !rated;
   }
 
   function start() {
@@ -240,27 +229,32 @@
       if (plays > 0) tracks.push({ number: i + 1, title: li.dataset.title, plays: plays, rating: li.dataset.rating ? Number(li.dataset.rating) : null });
     });
     if (!tracks.length) return;
+    /* optional: "bubble_color" in the post overrides the color from the cover */
+    if (/^#[0-9a-f]{6}$/i.test(box.dataset.color)) {
+      show([1, 3, 5].map(function (i) { return parseInt(box.dataset.color.substr(i, 2), 16); }));
+      return;
+    }
     var img = new Image();
-    function show(colors) {
-      draw(box, tracks, colors);
+    function show(color) {
+      draw(box, tracks, color);
       var width = box.clientWidth, timer;
       window.addEventListener("resize", function () {
         clearTimeout(timer);
         timer = setTimeout(function () {
-          if (box.clientWidth !== width) { width = box.clientWidth; draw(box, tracks, colors); }
+          if (box.clientWidth !== width) { width = box.clientWidth; draw(box, tracks, color); }
         }, 200);
       });
     }
     img.onload = function () {
-      var colors;
-      try { colors = palette(img); } catch (e) { colors = FALLBACK; }
-      show(colors);
+      var color;
+      try { color = mainColor(img); } catch (e) { color = FALLBACK; }
+      show(color);
     };
     img.onerror = function () { show(FALLBACK); };
     img.src = box.dataset.cover;
   }
 
-  window.albumPalette = palette;
+  window.albumBubbles = { mainColor: mainColor, shade: shade };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();

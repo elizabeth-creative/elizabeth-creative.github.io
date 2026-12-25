@@ -16,6 +16,7 @@ rating:
 favorite:
 least_favorite:
 plays_date: December 2026
+bubble_color: # optional, like "#2127b5" (keep the quotes); blank uses the main color of the cover
 tracks:
   - title: "Track Title (feat. Someone)"
     plays: # Spotify plays, numbers only (no commas); used for the popularity bars

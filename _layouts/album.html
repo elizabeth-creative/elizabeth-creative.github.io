@@ -36,11 +36,10 @@ layout: single
   {% endfor %}
 </ol>
 {% if most_plays %}<p class="album-note">Bars show how popular each song is compared with the rest of the album, based on Spotify plays{% if page.plays_date %} in {{ page.plays_date }}{% endif %}. The scale is evened out so smaller songs stay visible.</p>
-<div class="album-bubbles" data-cover="{{ page.cover | relative_url }}" hidden>
+<div class="album-bubbles" data-cover="{{ page.cover | relative_url }}" data-color="{{ page.bubble_color }}" hidden>
   <h2 class="album-section">The big picture</h2>
   <div class="album-bubbles__picture"></div>
-  <p class="album-bubbles__key"></p>
-  <p class="album-note">Bigger bubbles have more Spotify plays. The colors come from the album cover.</p>
+  <p class="album-note">Bigger bubbles have more Spotify plays.<span class="album-bubbles__rated" hidden> The darker the bubble, the more I like the song.</span></p>
 </div>
 <script src="{{ '/assets/js/album-bubbles.js' | relative_url }}" defer></script>{% endif %}
 {% endif %}
