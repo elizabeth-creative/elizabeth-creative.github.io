@@ -411,19 +411,17 @@
     box.appendChild(pic);
   }
 
-  /* one bar for the whole album; parts = [name, size, label, look, hover text]. */
+  /* one bar for the whole album; parts = [name, size, label, how dark]. */
   function splitBar(box, parts, color) {
     var bar = el("div", "split-bar"), below = el("div", "split-bar__below");
     box.appendChild(bar);
     box.appendChild(below);
     parts = parts.filter(function (p) { return p[1]; });
     parts.forEach(function (p) {
-      var part = el("span", "split-bar__" + p[3]), fill = p[3] === "pale" ? shade(color, 3.8) : p[3] === "full" ? shade(color, 10) : "#ffffff";
+      var part = el("span"), fill = shade(color, p[3]);
       part.style.flexGrow = p[1];
       part.style.background = fill;
       part.style.color = textOn(fill);
-      part.style.borderColor = shade(color, 10);
-      if (p[4]) part.title = p[4];
       bar.appendChild(part);
     });
     /* labels go inside the bar, or all of them go below it if even one doesn't fit */
@@ -456,12 +454,9 @@
 
   function drawLyrics(box, tracks, color) {
     var data = JSON.parse(box.querySelector(".album-lyrics__data").textContent), t = data.tense || {};
-    var total = (t.past || 0) + (t.present || 0) + (t.future || 0), about = tracks.filter(function (s) { return s.about; });
-    function percent(n) { return Math.round((n || 0) / total * 100) + "%"; }
-    function songsAbout(who) {
-      var songs = about.filter(function (s) { return s.about === who.toLowerCase(); });
-      return [who, songs.length, String(songs.length), "full", songs.map(function (s) { return shortName(s.title); }).join(", ")];
-    }
+    var total = (t.past || 0) + (t.present || 0) + (t.future || 0), who = data.pronouns || {};
+    function share(n, all) { return Math.round((n || 0) / all * 100) + "%"; }
+    var words = (who.i || 0) + (who.they || 0) + (who.you || 0) + (who.we || 0);
     var sounds = tracks.filter(function (s) { return s.intensity > 0; });
     function fill(name, ready, drawIt) {
       var target = box.querySelector(name);
@@ -471,9 +466,15 @@
     }
     box.hidden = false;
     fill(".album-motifs", data.motifs && tracks.length, function (e) { motifGrid(e, data.motifs, tracks, color); });
-    fill(".album-about", about.length, function (e) { splitBar(e, ["Me", "You", "Us", "Them"].map(songsAbout), color); });
-    /* the past is faded, the present is solid, the future is not filled in yet */
-    fill(".album-tense", total, function (e) { splitBar(e, [["Past", t.past, percent(t.past), "pale"], ["Present", t.present, percent(t.present), "full"], ["Future", t.future, percent(t.future), "open"]], color); });
+    /* from alone to together, dark to light */
+    fill(".album-pronouns", words, function (e) {
+      var ends = el("div", "split-bar__ends");
+      ends.appendChild(el("b", "", "Alone"));
+      ends.appendChild(el("b", "", "Together"));
+      e.appendChild(ends);
+      splitBar(e, [["I", who.i, share(who.i, words), 10], ["They", who.they, share(who.they, words), 7.5], ["You", who.you, share(who.you, words), 5], ["We", who.we, share(who.we, words), 2.5]], color);
+    });
+    fill(".album-tense", total, function (e) { splitBar(e, [["Past", t.past, share(t.past, total), 3.8], ["Present", t.present, share(t.present, total), 10], ["Future", t.future, share(t.future, total), 6.5]], color); });
     fill(".album-sounds", sounds.length, function (e) { soundBars(e, sounds, color); });
   }
 
@@ -482,7 +483,7 @@
     if (!head) return;
     var all = [], tracks;
     document.querySelectorAll(".album-track").forEach(function (li, i) {
-      all.push({ number: i + 1, title: li.dataset.title, plays: Number(li.dataset.plays) || 0, tier: li.dataset.tier, intensity: Number(li.dataset.intensity) || 0, about: li.dataset.about });
+      all.push({ number: i + 1, title: li.dataset.title, plays: Number(li.dataset.plays) || 0, tier: li.dataset.tier, intensity: Number(li.dataset.intensity) || 0 });
     });
     tracks = all.filter(function (t) { return t.plays > 0; });
     var graded = all.filter(function (t) { return ORDER.indexOf(t.tier) >= 0; });

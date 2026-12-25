@@ -467,8 +467,11 @@ html {
   }
 }
 
-.split-bar .split-bar__open {
-  border: 1.5px dashed;
+.split-bar__ends {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.4em;
+  font-size: 0.72rem;
 }
 
 .split-bar__below {

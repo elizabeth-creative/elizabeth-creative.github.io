@@ -26,10 +26,12 @@ tracks:
     plays: # Spotify plays, numbers only (no commas); used for the popularity bars
     tier: # S, A, B, C, D or F
     intensity: # optional: sharp sounds (k, p, t) out of all sharp and round sounds (b, l, m, n, w), out of 100
-    about: # optional, what the song is really about: me (the self), you (one other person), us (a relationship) or them (the outside world)
     comment:
 # Optional lyric graphs. Delete any part you don't want, or all of it if there are no lyrics.
+# LIWC-22 gives percents: multiply each by WC and divide by 100 for every song, then add the songs up.
+# pronouns = its i, you and we results; they = its shehe and they results added together.
 # tense = the FocusPast, FocusPresent and FocusFuture results from LIWC-22.
+pronouns: {i: 0, they: 0, you: 0, we: 0}
 tense: {past: 0, present: 0, future: 0}
 # motifs: the ideas that keep coming back. big = a big part of the song, touched = only mentioned. Use exact track titles.
 motifs:

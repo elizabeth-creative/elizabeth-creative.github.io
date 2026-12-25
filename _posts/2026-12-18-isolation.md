@@ -20,92 +20,78 @@ tracks:
     plays: 30466493
     tier: B
     intensity: 37
-    about: me
     comment:
   - title: "Miami (feat. BIA)"
     plays: 40148083
     tier: B
     intensity: 38
-    about: me
     comment:
   - title: "Just A Stranger (feat. Steve Lacy)"
     plays: 174441228
     tier: A
     intensity: 27
-    about: them
     comment:
   - title: "Flight 22"
     plays: 49602658
     tier: C
     intensity: 42
-    about: us
     comment:
   - title: "Your Teeth In My Neck"
     plays: 179505902
     tier: S
     intensity: 40
-    about: them
     comment:
   - title: "Tyrant (feat. Jorja Smith)"
     plays: 134591463
     tier: S
     intensity: 26
-    about: us
     comment:
   - title: "Dead To Me"
     plays: 669135681
     tier: S
     intensity: 42
-    about: you
     comment:
   - title: "Nuestro Planeta (feat. Reykon)"
     plays: 51943577
     tier: B
     intensity: 34
-    about: us
     comment:
   - title: "In My Dreams"
     plays: 36684872
     tier: F
     intensity: 26
-    about: me
     comment:
   - title: "Gotta Get Up - Interlude"
     plays: 44858476
     tier: A
     intensity: 51
-    about: me
     comment:
   - title: "Tomorrow"
     plays: 38954135
     tier: S
     intensity: 41
-    about: us
     comment:
   - title: "Coming Home - Interlude"
     plays: 20307833
     tier: F
     intensity: 43
-    about: me
     comment:
   - title: "After The Storm (feat. Tyler, The Creator & Bootsy Collins)"
     plays: 1038509768
     tier: S
     intensity: 36
-    about: you
     comment:
   - title: "Feel Like A Fool"
     plays: 30524424
     tier: D
     intensity: 33
-    about: you
     comment:
   - title: "Killer"
     plays: 37693975
     tier: A
     intensity: 41
-    about: you
     comment:
+pronouns: {i: 345, they: 79, you: 301, we: 78}
 tense: {past: 96, present: 381, future: 121}
 motifs:
   - name: "Packing up and leaving"

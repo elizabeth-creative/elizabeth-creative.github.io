@@ -36,7 +36,7 @@ layout: single
 {% if most_plays %}<p class="album-bars-key"{% if page.plays_date %} title="Plays from {{ page.plays_date }}"{% endif %}>Bars = plays</p>{% endif %}
 <ol class="album-tracks">
   {% for track in page.tracks %}
-  <li class="album-track" data-title="{{ track.title | escape }}" data-plays="{{ track.plays }}" data-tier="{{ track.tier | upcase }}" data-intensity="{{ track.intensity }}" data-about="{{ track.about | downcase }}">
+  <li class="album-track" data-title="{{ track.title | escape }}" data-plays="{{ track.plays }}" data-tier="{{ track.tier | upcase }}" data-intensity="{{ track.intensity }}">
     <span class="album-track__number">{{ forloop.index }}</span>
     <span class="album-track__title">{{ track.title }}</span>
     <span class="album-track__side">
@@ -64,18 +64,18 @@ layout: single
 </div>{% endif %}
 {% endif %}
 {% assign intensity = page.tracks | map: "intensity" | compact | first %}
-{% assign about = page.tracks | map: "about" | compact | first %}
-{% if page.motifs or about or page.tense or intensity %}<div class="album-lyrics" hidden>
-  <script type="application/json" class="album-lyrics__data">{"motifs": {{ page.motifs | jsonify }}, "tense": {{ page.tense | jsonify }}}</script>
+{% if page.motifs or page.pronouns or page.tense or intensity %}<div class="album-lyrics" hidden>
+  <script type="application/json" class="album-lyrics__data">{"motifs": {{ page.motifs | jsonify }}, "pronouns": {{ page.pronouns | jsonify }}, "tense": {{ page.tense | jsonify }}}</script>
   {% if page.motifs %}<h2 class="album-section">Motifs</h2>
   <div class="album-motifs"></div>{% endif %}
-  {% if about %}<h2 class="album-section">Who It’s About</h2>
-  <p class="album-lyrics__note">The main focus of each song: the self, one other person, a relationship, or the outside world.</p>
-  <div class="album-about"></div>{% endif %}
+  {% if page.pronouns %}<h2 class="album-section">Alone or Together</h2>
+  <p class="album-lyrics__note">Is this an album of “I” or an album of “we”? The pronouns in the lyrics show how solitary or connected it is. People who feel less lonely tend to say “we” more (<a href="https://doi.org/10.1038/s44184-022-00014-7">Liu et al., 2022</a>).</p>
+  <div class="album-pronouns"></div>{% endif %}
   {% if page.tense %}<h2 class="album-section">Past, Present, Future</h2>
+  <p class="album-lyrics__note">Is the album looking back, living in the moment, or looking ahead? The verbs and time words show where its attention is.</p>
   <div class="album-tense"></div>{% endif %}
   {% if intensity %}<h2 class="album-section">Emotional Intensity of Sounds</h2>
-  <p class="album-lyrics__note">Words with sharp sounds, like k and t, tend to feel more intense. Words with round sounds, like b and m, tend to feel calmer (<a href="https://doi.org/10.1177/0956797620927967">Aryani et al., 2020</a>).</p>
+  <p class="album-lyrics__note">Does the album sound tense or soothing? The sound of a word can set a mood before its meaning does: sharp sounds like k and t tend to feel intense, and round ones like b and m tend to feel calm (<a href="https://doi.org/10.1177/0956797620927967">Aryani et al., 2020</a>).</p>
   <div class="album-sounds"></div>{% endif %}
 </div>{% endif %}
 {% if page.colors %}<h2 class="album-section">Colors from the Lyrics’ Imagery</h2>
