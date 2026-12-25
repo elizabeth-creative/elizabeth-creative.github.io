@@ -31,6 +31,7 @@ tracks:
     tone: # optional: the Tone score from LIWC-22, 0 to 100
     comment:
 # Optional lyric graphs. Delete any part you don't want, or all of it if there are no lyrics.
+# _tools/album_lyrics.py works out every number below, plus intensity and tone, from a text file of the lyrics.
 # LIWC-22 gives percents: multiply each by WC and divide by 100 for every song, then add the songs up.
 # pronouns = its i, you and we results; they = its shehe and they results added together.
 # tense = the FocusPast, FocusPresent and FocusFuture results from LIWC-22.
