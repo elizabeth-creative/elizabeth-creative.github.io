@@ -259,6 +259,51 @@ html {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
+.album-head__art {
+  position: relative;
+}
+
+.album-head__extra {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s;
+
+  &.is-showing {
+    opacity: 1;
+  }
+}
+
+.album-head__pause {
+  position: absolute;
+  right: 0.7em;
+  bottom: 0.7em;
+  width: 2.6em;
+  height: 2.6em;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 0.65rem;
+  line-height: 2.6em;
+  text-align: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+
+  .album-head__art:hover &,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    opacity: 0.7;
+  }
+}
+
 .page__content .album-head__title {
   margin: 0;
   font-size: 1.4rem;
@@ -447,6 +492,46 @@ html {
   margin-bottom: 1em;
   color: $muted-text-color;
   font-size: 0.72rem !important;
+}
+
+.album-arc__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1.2em;
+  margin-bottom: 1em;
+  font-size: 0.72rem !important;
+
+  i {
+    display: inline-block;
+    width: 1.2em;
+    height: 0.7em;
+    margin-right: 0.45em;
+    border-radius: 2px;
+    background: #e4e7e9;
+  }
+}
+
+.album-arc {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4em;
+
+  b,
+  small {
+    display: block;
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+
+  small {
+    margin-bottom: 0.5em;
+    color: $muted-text-color;
+    font-size: 0.7rem;
+  }
+
+  @include breakpoint(max-width $small) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .split-bar {

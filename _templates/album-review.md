@@ -2,6 +2,7 @@
 # Copy this file into _posts/ and name it YYYY-MM-DD-album-title.md (for example 2026-12-20-the-keys.md).
 # Put the cover image in assets/images/covers/ and point `cover` at it.
 # Optional: put extra pictures in assets/images/stills/album-title/ (01.jpg, 02.jpg, ...); they appear above the review.
+# Optional: pictures in assets/images/cover-art/album-title/ (01.jpg, 02.jpg, ...) take turns with the cover, 4 seconds each.
 title: "Album Title"
 artist: "Artist Name"
 year: 2026
@@ -32,6 +33,12 @@ tracks:
 # LIWC-22 gives percents: multiply each by WC and divide by 100 for every song, then add the songs up.
 # pronouns = its i, you and we results; they = its shehe and they results added together.
 # tense = the FocusPast, FocusPresent and FocusFuture results from LIWC-22.
+# arc = the Narrative Arc results from LIWC-22 for the whole album, all songs in one text and in order: five Staging,
+# PlotProg and CogTension numbers.
+arc:
+  scene: [0, 0, 0, 0, 0]
+  plot: [0, 0, 0, 0, 0]
+  tension: [0, 0, 0, 0, 0]
 pronouns: {i: 0, they: 0, you: 0, we: 0}
 tense: {past: 0, present: 0, future: 0}
 # Optional: colors, and things with a color, from the lyrics. One line per color per song, in rainbow order.

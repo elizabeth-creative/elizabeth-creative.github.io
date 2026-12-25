@@ -10,7 +10,10 @@ layout: single
 {% if full_bar > most_plays %}{% assign full_bar = most_plays %}{% endif %}
 {% endif %}
 <div class="album-head" data-cover="{{ page.cover | relative_url }}" data-color="{{ page.bubble_color }}" data-lyric-color="{{ page.lyric_color }}">
-  {% if page.cover %}<img class="album-head__cover" src="{{ page.cover | relative_url }}" alt="{{ page.title | escape }} album cover">{% endif %}
+  {% if page.cover %}<div class="album-head__art">
+    <img class="album-head__cover" src="{{ page.cover | relative_url }}" alt="{{ page.title | escape }} album cover">
+    {% include cover-art.html %}
+  </div>{% endif %}
   <div>
     <h1 class="album-head__title">{{ page.title }}</h1>
     <p class="album-head__by">{{ page.artist }}{% if page.year %}, {{ page.year }}{% endif %}</p>
@@ -65,11 +68,15 @@ layout: single
 {% endif %}
 {% assign intensity = page.tracks | map: "intensity" | compact | first %}
 {% assign tone = page.tracks | map: "tone" | compact | first %}
-{% if tone or page.pronouns or page.tense or intensity %}<div class="album-lyrics" hidden>
-  <script type="application/json" class="album-lyrics__data">{"pronouns": {{ page.pronouns | jsonify }}, "tense": {{ page.tense | jsonify }}}</script>
+{% if tone or page.arc or page.pronouns or page.tense or intensity %}<div class="album-lyrics" hidden>
+  <script type="application/json" class="album-lyrics__data">{"arc": {{ page.arc | jsonify }}, "pronouns": {{ page.pronouns | jsonify }}, "tense": {{ page.tense | jsonify }}}</script>
   {% if tone %}<h2 class="album-section">Emotional Arc</h2>
   <p class="album-lyrics__note">Does the album get happier or darker as it goes? Each song’s lyrics were scored with LIWC-22, a text analysis program. Its Tone score weighs positive words against negative ones, from 0 (most negative) to 100 (most positive), with 50 as an even balance.</p>
   <div class="album-tone"></div>{% endif %}
+  {% if page.arc %}<h2 class="album-section">Narrative Arc</h2>
+  <p class="album-lyrics__note">What if the album were a story? LIWC-22 reads the lyrics from the first song to the last and measures three things that shape most stories. This tool is meant for things like novels and movie scripts, so this one is experimental and just for fun!</p>
+  <p class="album-arc__key"><span><i></i>{{ page.title }}</span><span><i></i>A typical story (simplified)</span></p>
+  <div class="album-arc"></div>{% endif %}
   {% if page.pronouns %}<h2 class="album-section">Alone or Together</h2>
   <p class="album-lyrics__note">Is this an album of “I” or an album of “we”? The pronouns in the lyrics show how solitary or connected it is. People who feel less lonely tend to say “we” more (<a href="https://doi.org/10.1038/s44184-022-00014-7">Liu et al., 2022</a>).</p>
   <div class="album-pronouns"></div>{% endif %}
@@ -77,7 +84,7 @@ layout: single
   <p class="album-lyrics__note">Is the album looking back, living in the moment, or looking ahead?</p>
   <div class="album-tense"></div>{% endif %}
   {% if intensity %}<h2 class="album-section">Emotional Intensity of Sounds</h2>
-  <p class="album-lyrics__note">Does the album sound tense or soothing? The sound of a word can set a mood before its meaning does: sharp sounds like k and t tend to feel intense, and round ones like b and m tend to feel calm (<a href="https://doi.org/10.1177/0956797620927967">Aryani et al., 2020</a>).</p>
+  <p class="album-lyrics__note">Does the album sound tense or soothing? Words with sharp sounds, like k and t, tend to feel more intense. Words with rounder sounds, like b and m, tend to feel calmer (<a href="https://doi.org/10.1177/0956797620927967">Aryani et al., 2020</a>).</p>
   <div class="album-sounds"></div>{% endif %}
 </div>{% endif %}
 {% if page.colors %}<h2 class="album-section">Colors from the Lyrics’ Imagery</h2>

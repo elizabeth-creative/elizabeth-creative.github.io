@@ -1,0 +1,13 @@
+{%- comment -%}
+  Extra pictures that take turns with the album cover, 4 seconds each.
+  Put the images in assets/images/cover-art/<post-slug>/ (for example
+  assets/images/cover-art/isolation/01.webp, 02.webp, ...).
+  They appear in file-name order. Albums without a folder just show the cover.
+{%- endcomment -%}
+{%- assign art_dir = "/assets/images/cover-art/" | append: page.slug | append: "/" -%}
+{%- assign files = site.static_files | sort: "path" -%}
+{%- for file in files -%}
+  {%- if file.path contains art_dir -%}
+<img class="album-head__cover album-head__extra" data-src="{{ file.path | relative_url }}" alt="">
+  {%- endif -%}
+{%- endfor -%}

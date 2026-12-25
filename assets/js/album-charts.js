@@ -391,45 +391,64 @@
     return Math.max.apply(null, tracks.map(function (t) { return textWidth(shortName(t.title), size); })) * 0.77 + 22;
   }
 
-  /* one smooth line through each song's Tone score, in album order */
+  /* each song's Tone score, 0 to 100, as a dot on a stem */
   function emotionalArc(box, tracks, color) {
-    var width = box.clientWidth, small = width < 500, size = small ? 10.5 : 12.5, names = small ? 9.5 : 11, height = 190, left = small ? 58 : 74;
-    var step = (width - left - 14) / Math.max(1, tracks.length - 1), deep = shade(color, 10);
+    var width = box.clientWidth, small = width < 500, size = small ? 10.5 : 12.5, names = small ? 9.5 : 11, height = 210, left = small ? 58 : 74;
+    var step = (width - left) / tracks.length, deep = shade(color, 10), r = Math.min(14, step / 2 - 0.5), bottom = height - 16, top = 16;
     var pic = svg("svg", { viewBox: "0 0 " + width + " " + (height + namesHeight(tracks, names)), role: "img", "aria-label": "How positive or negative each song is, in album order", "font-family": FONT });
-    function x(i) { return left + i * step; }
-    function y(tone) { return 14 + (100 - tone) / 100 * (height - 28); }
+    function y(tone) { return bottom - tone / 100 * (bottom - top); }
     [100, 50, 0].forEach(function (v) { pic.appendChild(svg("line", { x1: left - 6, x2: width, y1: y(v), y2: y(v), stroke: "#e6e8ea" })); });
     [["Positive", 100], ["Negative", 0]].forEach(function (l) {
       pic.appendChild(svg("text", { x: 0, y: y(l[1]), "dominant-baseline": "central", "font-size": size, "font-weight": 700, fill: "#3d4144" }, l[0]));
     });
-    var line = "M" + x(0) + " " + y(tracks[0].tone);
-    tracks.slice(1).forEach(function (t, i) {
-      var middle = (x(i) + x(i + 1)) / 2;
-      line += "C" + [middle, y(tracks[i].tone), middle, y(t.tone), x(i + 1), y(t.tone)].join(" ");
-    });
-    var fade = svg("linearGradient", { id: "emotional-arc-fade", x1: 0, y1: 0, x2: 0, y2: 1 });
-    fade.appendChild(svg("stop", { offset: 0, "stop-color": deep, "stop-opacity": 0.55 }));
-    fade.appendChild(svg("stop", { offset: 1, "stop-color": deep, "stop-opacity": 0.04 }));
-    pic.appendChild(fade);
-    pic.appendChild(svg("path", { d: line + "L" + x(tracks.length - 1) + " " + y(0) + "L" + x(0) + " " + y(0) + "Z", fill: "url(#emotional-arc-fade)" }));
-    pic.appendChild(svg("path", { d: line, fill: "none", stroke: deep, "stroke-width": 2.5, "stroke-linecap": "round" }));
     tracks.forEach(function (t, i) {
-      var hover = svg("rect", { x: x(i) - step / 2, y: 0, width: step, height: height, fill: "transparent" });
-      hover.appendChild(svg("title", {}, shortName(t.title) + ": " + t.tone + " out of 100"));
-      pic.appendChild(hover);
-      pic.appendChild(slanted(x(i), height + 8, t.title, names));
+      var x = left + (i + 0.5) * step, g = svg("g", {});
+      g.appendChild(svg("title", {}, shortName(t.title) + ": " + t.tone + " out of 100"));
+      g.appendChild(svg("line", { x1: x, x2: x, y1: bottom, y2: y(t.tone), stroke: deep, "stroke-width": 3 }));
+      g.appendChild(svg("circle", { cx: x, cy: y(t.tone), r: r, fill: deep }));
+      if (r >= 7) g.appendChild(svg("text", { x: x, y: y(t.tone), "text-anchor": "middle", "dominant-baseline": "central", "font-size": Math.min(11, r * 0.95), "font-weight": 700, fill: textOn(deep) }, String(t.tone)));
+      pic.appendChild(g);
+      pic.appendChild(slanted(x, height + 8, t.title, names));
     });
     box.appendChild(pic);
   }
 
-  /* one bar for the whole album; parts = [name, size, label, how dark]. */
+  /* LIWC-22's narrative arc: the album in five equal parts (red line) over a simplified typical story (gray) */
+  var STORY = [
+    ["Setting the scene", "Who, where and when", "scene", [100, 45, 20, 15, 15]],
+    ["Moving the plot", "Things happening", "plot", [0, 50, 80, 95, 100]],
+    ["Tension", "Figuring things out", "tension", [0, 60, 100, 95, 40]]
+  ];
+  function narrativeArc(box, arc, color) {
+    function curve(values) {
+      return values.map(function (v, i) {
+        var x = 14 + i * 58, y = 10 + (100 - v) * 0.9;
+        if (!i) return "M" + x + " " + y;
+        return "C" + [x - 29, 10 + (100 - values[i - 1]) * 0.9, x - 29, y, x, y].join(" ");
+      }).join("");
+    }
+    STORY.forEach(function (s) {
+      if (!arc[s[2]]) return;
+      var part = el("div"), pic = svg("svg", { viewBox: "0 0 260 120", role: "img", "aria-label": s[0] + ", from the start of the album to the end", "font-family": FONT });
+      part.appendChild(el("b", "", s[0]));
+      part.appendChild(el("small", "", s[1]));
+      pic.appendChild(svg("path", { d: curve(s[3]) + "L246 100L14 100Z", fill: "#e4e7e9" }));
+      pic.appendChild(svg("path", { d: curve(arc[s[2]]), fill: "none", stroke: shade(color, 10), "stroke-width": 3, "stroke-linecap": "round" }));
+      pic.appendChild(svg("text", { x: 14, y: 115, "font-size": 10, fill: "#646769" }, "Start"));
+      pic.appendChild(svg("text", { x: 246, y: 115, "text-anchor": "end", "font-size": 10, fill: "#646769" }, "End"));
+      part.appendChild(pic);
+      box.appendChild(part);
+    });
+  }
+
+  /* one bar for the whole album; parts = [name, size, label]. */
   function splitBar(box, parts, color) {
     var bar = el("div", "split-bar"), below = el("div", "split-bar__below");
     box.appendChild(bar);
     box.appendChild(below);
     parts = parts.filter(function (p) { return p[1]; });
     parts.forEach(function (p) {
-      var part = el("span"), fill = shade(color, p[3]);
+      var part = el("span"), fill = shade(color, 10);
       part.style.flexGrow = p[1];
       part.style.background = fill;
       part.style.color = textOn(fill);
@@ -456,7 +475,7 @@
     });
     tracks.forEach(function (t, i) {
       var up = (t.intensity - average) * scale;
-      pic.appendChild(svg("rect", { x: left + i * step + 2, y: up > 0 ? height / 2 - up : height / 2, width: Math.max(1, step - 4), height: Math.max(1.5, Math.abs(up)), rx: 2, fill: shade(color, up > 0 ? 10 : 3.8) }));
+      pic.appendChild(svg("rect", { x: left + i * step + 2, y: up > 0 ? height / 2 - up : height / 2, width: Math.max(1, step - 4), height: Math.max(1.5, Math.abs(up)), rx: 2, fill: shade(color, 10) }));
       pic.appendChild(slanted(left + (i + 0.5) * step, height + 14, t.title, names));
     });
     pic.appendChild(svg("line", { x1: left, x2: width, y1: height / 2, y2: height / 2, stroke: "#aeb4b8" }));
@@ -477,15 +496,19 @@
     }
     box.hidden = false;
     fill(".album-tone", toned.length, function (e) { emotionalArc(e, toned, color); });
-    /* from alone to together, dark to light */
+    fill(".album-arc", data.arc, function (e) {
+      var key = box.querySelector(".album-arc__key i");
+      if (key) key.style.background = shade(color, 10);
+      narrativeArc(e, data.arc, color);
+    });
     fill(".album-pronouns", words, function (e) {
       var ends = el("div", "split-bar__ends");
       ends.appendChild(el("b", "", "Alone"));
       ends.appendChild(el("b", "", "Together"));
       e.appendChild(ends);
-      splitBar(e, [["I", who.i, share(who.i, words), 10], ["They", who.they, share(who.they, words), 7.5], ["You", who.you, share(who.you, words), 5], ["We", who.we, share(who.we, words), 2.5]], color);
+      splitBar(e, [["I", who.i, share(who.i, words)], ["They", who.they, share(who.they, words)], ["You", who.you, share(who.you, words)], ["We", who.we, share(who.we, words)]], color);
     });
-    fill(".album-tense", total, function (e) { splitBar(e, [["Past", t.past, share(t.past, total), 3.8], ["Present", t.present, share(t.present, total), 10], ["Future", t.future, share(t.future, total), 6.5]], color); });
+    fill(".album-tense", total, function (e) { splitBar(e, [["Past", t.past, share(t.past, total)], ["Present", t.present, share(t.present, total)], ["Future", t.future, share(t.future, total)]], color); });
     fill(".album-sounds", sounds.length, function (e) { soundBars(e, sounds, color); });
   }
 
@@ -544,6 +567,31 @@
     img.src = head.dataset.cover;
   }
 
+  /* The cover takes turns with the pictures in assets/images/cover-art/ (4 seconds each) */
+  function coverArt() {
+    var box = document.querySelector(".album-head__art"), extras = box ? box.querySelectorAll(".album-head__extra") : [];
+    if (!extras.length) return;
+    var pictures = box.querySelectorAll(".album-head__cover"), now = 0, timer = null, button = el("button", "album-head__pause");
+    extras.forEach(function (img) { img.src = img.dataset.src; });
+    function next() {
+      var to = (now + 1) % pictures.length;
+      if (!pictures[to].complete) return; /* still loading: try again next time */
+      if (to) pictures[to].classList.add("is-showing");
+      pictures.forEach(function (img, i) { if (i !== to) img.classList.remove("is-showing"); });
+      now = to;
+    }
+    function play(on) {
+      clearInterval(timer);
+      timer = on ? setInterval(next, 4000) : null;
+      button.textContent = on ? "\u275A\u275A" : "\u25B6\uFE0E";
+      button.setAttribute("aria-label", on ? "Pause the pictures" : "Play the pictures");
+    }
+    button.type = "button";
+    button.addEventListener("click", function () { play(!timer); });
+    box.appendChild(button);
+    play(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
   /* Hover, tap or tab to any tier letter to see what it means */
   function tips() {
     var meanings = {}, tip = document.createElement("div");
@@ -588,6 +636,6 @@
   }
 
   window.albumBubbles = { mainColor: mainColor, coverColors: coverColors, shade: shade };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { start(); tips(); });
-  else { start(); tips(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { start(); tips(); coverArt(); });
+  else { start(); tips(); coverArt(); }
 })();

@@ -106,6 +106,10 @@ tracks:
     intensity: 41
     tone: 1
     comment:
+arc:
+  scene: [96, 0, 62, 85, 100]
+  plot: [0, 26, 100, 12, 28]
+  tension: [21, 55, 41, 0, 100]
 pronouns: {i: 345, they: 79, you: 301, we: 78}
 tense: {past: 96, present: 381, future: 121}
 colors:
