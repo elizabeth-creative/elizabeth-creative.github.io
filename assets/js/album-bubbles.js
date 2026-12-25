@@ -123,59 +123,55 @@
     return lines;
   }
 
-  /* Title inside the bubble if it fits, otherwise underneath. Features are left off here; the track list has them. */
-  function label(t) {
-    var name = t.title.replace(/\s*[(\[](feat|ft|with)\b.*$/i, "");
-    for (var size = 15; size >= 10; size--) {
-      for (var max = t.r * 1.8; max > t.r * 0.8; max -= 4) {
-        var lines = wrap(name, size, max), line = size * 1.2;
+  function fitInside(name, r) {
+    for (var size = Math.max(9, Math.min(16, Math.round(r * 0.84) / 2)); size >= 9; size -= 0.5) {
+      for (var max = r * 1.9; max > r * 0.6; max -= 3) {
+        var lines = wrap(name, size, max), line = size * 1.12;
         var fits = lines.every(function (l, i) {
-          var y = (Math.abs(i - (lines.length - 1) / 2) + 0.4) * line;
-          return y < t.r && textWidth(l, size) / 2 < Math.sqrt(t.r * t.r - y * y) - 3;
+          var y = (Math.abs(i - (lines.length - 1) / 2) + 0.36) * line;
+          return y < r && textWidth(l, size) / 2 < Math.sqrt(r * r - y * y) - 1.5;
         });
-        if (fits) return { inside: true, lines: lines, size: size, line: line };
+        if (fits) return { lines: lines, size: size, line: line };
       }
     }
-    var under = wrap(name, 11, 88);
-    return {
-      inside: false, lines: under, size: 11, line: 13, height: under.length * 13 + 3,
-      width: Math.max.apply(null, under.map(function (l) { return textWidth(l, 11); }))
-    };
+    return null;
+  }
+
+  /* Title inside the bubble. Features are left off (the track list has them), and so is an
+     ending like "- Interlude" when space is tight. Tiny bubbles get the title curved around the edge. */
+  function label(t) {
+    var name = t.title.replace(/\s*[(\[](feat|ft|with)\b.*$/i, ""), short = name.replace(/\s+-\s+.*$/, "");
+    return fitInside(name, t.r) || fitInside(short, t.r) || { curved: short, size: 10 };
   }
 
   /* Place the biggest songs first, each as close to the middle as it can get */
   function pack(tracks, width) {
     var most = Math.max.apply(null, tracks.map(function (t) { return t.plays; }));
-    var big = Math.min(112, width * 0.2), pad = 5, out = [];
-    function circleHitsBox(c, b) {
-      var dx = Math.max(b.x - b.w / 2 - c.x, 0, c.x - b.x - b.w / 2), dy = Math.max(b.y - c.y, 0, c.y - b.y - b.h);
-      return dx * dx + dy * dy < (c.r + pad) * (c.r + pad);
-    }
-    function box(o, x, y) { return o.label.inside ? null : { x: x, y: y + o.r + 3, w: o.label.width, h: o.label.height }; }
+    var big = Math.min(150, width * 0.29), pad = 4, out = [];
     tracks.forEach(function (t) {
-      t.r = Math.max(5, big * Math.sqrt(t.plays / most));
+      t.r = Math.max(6, big * Math.sqrt(t.plays / most));
       t.label = label(t);
-      t.half = t.label.inside ? t.r : Math.max(t.r, t.label.width / 2);
+      t.half = t.r;
+      if (t.label.curved) {
+        /* the title sits on a circle just outside the bubble, wide enough to hold it */
+        t.arc = Math.max(t.r + 3, textWidth(t.label.curved, 10) / 5);
+        t.half = t.arc + 9;
+      }
     });
-    tracks.slice().sort(function (a, b) { return b.r - a.r; }).forEach(function (o) {
+    tracks.slice().sort(function (a, b) { return b.half - a.half; }).forEach(function (o) {
       var best = null, side = width / 2 - o.half - 2;
       for (var reach = width; !best; reach *= 2) {
-        for (var y = -reach; y <= reach; y += 4) {
-          for (var x = -side; x <= side; x += 4) {
-            var score = x * x * 0.45 + (y + (o.label.inside ? 0 : o.label.height / 2)) * (y + (o.label.inside ? 0 : o.label.height / 2));
+        for (var y = -reach; y <= reach; y += 3) {
+          for (var x = -side; x <= side; x += 3) {
+            var score = x * x * 0.45 + y * y;
             if (best && score >= best.score) continue;
-            var c = { x: x, y: y, r: o.r }, mine = box(o, x, y);
-            var free = out.every(function (q) {
-              if (Math.hypot(q.x - x, q.y - y) < q.r + o.r + pad) return false;
-              if (q.box && circleHitsBox(c, q.box)) return false;
-              if (mine && circleHitsBox(q, mine)) return false;
-              return !(mine && q.box && Math.abs(mine.x - q.box.x) < (mine.w + q.box.w) / 2 + 7 && mine.y < q.box.y + q.box.h + 3 && q.box.y < mine.y + mine.h + 3);
-            });
-            if (free) best = { x: x, y: y, score: score };
+            if (out.every(function (q) { return Math.hypot(q.x - x, q.y - y) >= q.half + o.half + pad; })) {
+              best = { x: x, y: y, score: score };
+            }
           }
         }
       }
-      o.x = best.x; o.y = best.y; o.box = box(o, best.x, best.y);
+      o.x = best.x; o.y = best.y;
       out.push(o);
     });
     return out;
@@ -192,9 +188,9 @@
     var rated = tracks.some(function (t) { return t.rating !== null; });
     function edge(fn, pick) { return pick.apply(null, tracks.map(fn)); }
     box.hidden = false;
-    var out = pack(tracks, Math.min(box.clientWidth, 640));
+    var out = pack(tracks, Math.min(box.clientWidth, 680));
     var x0 = edge(function (t) { return t.x - t.half; }, Math.min) - 2, x1 = edge(function (t) { return t.x + t.half; }, Math.max) + 2;
-    var y0 = edge(function (t) { return t.y - t.r; }, Math.min) - 2, y1 = edge(function (t) { return t.box ? t.box.y + t.box.h : t.y + t.r; }, Math.max) + 2;
+    var y0 = edge(function (t) { return t.y - t.half; }, Math.min) - 2, y1 = edge(function (t) { return t.y + t.half; }, Math.max) + 2;
     var pic = svg("svg", { viewBox: [x0, y0, x1 - x0, y1 - y0].join(" "), role: "img", "aria-label": "Songs as bubbles, sized by plays" + (rated ? " and colored by rating" : "") });
     pic.style.maxWidth = x1 - x0 + "px";
     out.forEach(function (t, i) {
@@ -203,10 +199,19 @@
       var g = svg("g", {}), l = t.label;
       g.appendChild(svg("title", {}, t.title + (t.rating !== null ? ", " + t.rating + "/10" : "")));
       g.appendChild(svg("circle", { cx: t.x, cy: t.y, r: t.r, fill: fill }));
-      l.lines.forEach(function (line, n) {
-        var y = l.inside ? t.y + (n - (l.lines.length - 1) / 2) * l.line : t.box.y + (n + 0.5) * l.line;
-        g.appendChild(svg("text", { x: t.x, y: y, "font-size": l.size, "font-weight": 600, "font-family": FONT, fill: l.inside ? textOn(fill) : "#3d4144", "text-anchor": "middle", "dominant-baseline": "central" }, line));
-      });
+      var type = { "font-weight": 600, "font-family": FONT, "font-size": l.size, "text-anchor": "middle" };
+      function text(extra, words) { return svg("text", Object.assign({}, type, extra), words); }
+      if (l.curved) {
+        var id = "bubble-title-" + t.number, R = t.arc;
+        g.appendChild(svg("path", { id: id, fill: "none", d: "M" + t.x + " " + (t.y + R) + "a" + R + " " + R + " 0 1 1 0 " + -2 * R + "a" + R + " " + R + " 0 1 1 0 " + 2 * R }));
+        var curve = text({ fill: "#3d4144" });
+        curve.appendChild(svg("textPath", { href: "#" + id, startOffset: "50%" }, l.curved));
+        g.appendChild(curve);
+      } else {
+        l.lines.forEach(function (line, n) {
+          g.appendChild(text({ x: t.x, y: t.y + (n - (l.lines.length - 1) / 2) * l.line, fill: textOn(fill), "dominant-baseline": "central" }, line));
+        });
+      }
       pic.appendChild(g);
     });
     var target = box.querySelector(".album-bubbles__picture");
