@@ -1,6 +1,9 @@
-/* Bubble picture on album pages.
-   Size = plays. Color = the main color of the album cover: darker for songs I rated higher. */
+/* Colors on album pages: the S-F letters and the bubble picture.
+   Everything uses the main color of the album cover: darkest for S, lighter down to D, and plain white for F.
+   Bubble size = plays. */
 (function () {
+  var TIERS = { S: 10, A: 8, B: 6, C: 4, D: 2.5 }; /* how deep each color is, out of 10 */
+  var OUTLINE = "#a9afb3";
   var FALLBACK = [61, 65, 68];
 
   /* ---------- color helpers ---------- */
@@ -102,6 +105,11 @@
     return hex(mix(color, to, low));
   }
 
+  function tierColor(color, tier) {
+    if (tier === "F") return "#ffffff";
+    return TIERS[tier] ? shade(color, TIERS[tier]) : "#eceeef"; /* gray: not graded yet */
+  }
+
   function textOn(color) {
     var c = [1, 3, 5].map(function (i) { return parseInt(color.substr(i, 2), 16); });
     return lab(c)[0] < 58 ? "#fff" : "#1d1f21";
@@ -186,19 +194,19 @@
   }
 
   function draw(box, tracks, color) {
-    var rated = tracks.some(function (t) { return t.rating !== null; });
+    var rated = tracks.some(function (t) { return t.tier; });
     function edge(fn, pick) { return pick.apply(null, tracks.map(fn)); }
     box.hidden = false;
     var out = pack(tracks, Math.min(box.clientWidth, 680));
     var x0 = edge(function (t) { return t.x - t.half; }, Math.min) - 2, x1 = edge(function (t) { return t.x + t.half; }, Math.max) + 2;
     var y0 = edge(function (t) { return t.y - t.half; }, Math.min) - 2, y1 = edge(function (t) { return t.y + t.half; }, Math.max) + 2;
-    var pic = svg("svg", { viewBox: [x0, y0, x1 - x0, y1 - y0].join(" "), role: "img", "aria-label": "Songs as bubbles, sized by plays" + (rated ? ", darker for higher ratings" : "") });
+    var pic = svg("svg", { viewBox: [x0, y0, x1 - x0, y1 - y0].join(" "), role: "img", "aria-label": "Songs as bubbles, sized by plays" + (rated ? ", darker for songs I like more" : "") });
     pic.style.maxWidth = x1 - x0 + "px";
     out.forEach(function (t) {
-      var fill = !rated ? shade(color, 10) : t.rating === null ? "#ffffff" : shade(color, t.rating);
+      var fill = rated ? tierColor(color, t.tier) : shade(color, 10), white = fill === "#ffffff";
       var g = svg("g", {}), l = t.label;
-      g.appendChild(svg("title", {}, t.title + (t.rating !== null ? ", " + t.rating + "/10" : "")));
-      g.appendChild(svg("circle", { cx: t.x, cy: t.y, r: fill === "#ffffff" ? t.r - 0.5 : t.r, fill: fill, stroke: fill === "#ffffff" ? "#b5babd" : "none" }));
+      g.appendChild(svg("title", {}, t.title + (t.tier ? ", " + t.tier + " tier" : "")));
+      g.appendChild(svg("circle", { cx: t.x, cy: t.y, r: white ? t.r - 0.5 : t.r, fill: fill, stroke: white ? OUTLINE : "none" }));
       var type = { "font-weight": 600, "font-family": FONT, "font-size": l.size, "text-anchor": "middle" };
       function text(extra, words) { return svg("text", Object.assign({}, type, extra), words); }
       if (l.curved) {
@@ -221,21 +229,22 @@
   }
 
   function start() {
-    var box = document.querySelector(".album-bubbles");
-    if (!box) return;
+    var list = document.querySelector(".album-tracks"), box = document.querySelector(".album-bubbles");
+    if (!list) return;
     var tracks = [];
-    document.querySelectorAll(".album-track").forEach(function (li, i) {
+    list.querySelectorAll(".album-track").forEach(function (li, i) {
       var plays = Number(li.dataset.plays);
-      if (plays > 0) tracks.push({ number: i + 1, title: li.dataset.title, plays: plays, rating: li.dataset.rating ? Number(li.dataset.rating) : null });
+      if (plays > 0) tracks.push({ number: i + 1, title: li.dataset.title, plays: plays, tier: li.dataset.tier });
     });
-    if (!tracks.length) return;
-    /* optional: "bubble_color" in the post overrides the color from the cover */
-    if (/^#[0-9a-f]{6}$/i.test(box.dataset.color)) {
-      show([1, 3, 5].map(function (i) { return parseInt(box.dataset.color.substr(i, 2), 16); }));
-      return;
-    }
-    var img = new Image();
+
     function show(color) {
+      list.querySelectorAll(".album-tier").forEach(function (letter) {
+        var fill = tierColor(color, letter.textContent);
+        letter.style.background = fill;
+        letter.style.color = textOn(fill);
+        letter.style.borderColor = fill === "#ffffff" ? OUTLINE : fill;
+      });
+      if (!box || !tracks.length) return;
       draw(box, tracks, color);
       var width = box.clientWidth, timer;
       window.addEventListener("resize", function () {
@@ -245,13 +254,20 @@
         }, 200);
       });
     }
+
+    /* optional: "bubble_color" in the post overrides the color from the cover */
+    if (/^#[0-9a-f]{6}$/i.test(list.dataset.color)) {
+      show([1, 3, 5].map(function (i) { return parseInt(list.dataset.color.substr(i, 2), 16); }));
+      return;
+    }
+    var img = new Image();
     img.onload = function () {
       var color;
       try { color = mainColor(img); } catch (e) { color = FALLBACK; }
       show(color);
     };
     img.onerror = function () { show(FALLBACK); };
-    img.src = box.dataset.cover;
+    img.src = list.dataset.cover;
   }
 
   window.albumBubbles = { mainColor: mainColor, shade: shade };

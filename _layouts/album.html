@@ -21,13 +21,13 @@ layout: single
 
 {% if page.tracks %}
 <h2 class="album-section">Tracks</h2>
-<ol class="album-tracks">
+<ol class="album-tracks" data-cover="{{ page.cover | relative_url }}" data-color="{{ page.bubble_color }}">
   {% for track in page.tracks %}
-  <li class="album-track" data-title="{{ track.title | escape }}" data-plays="{{ track.plays }}" data-rating="{{ track.rating }}">
+  <li class="album-track" data-title="{{ track.title | escape }}" data-plays="{{ track.plays }}" data-tier="{{ track.tier | upcase }}">
     <span class="album-track__number">{{ forloop.index }}</span>
     <span class="album-track__title">{{ track.title }}{% if track.title == page.favorite %} <span class="album-track__tag">Favorite</span>{% endif %}{% if track.title == page.least_favorite %} <span class="album-track__tag">Least favorite</span>{% endif %}</span>
     <span class="album-track__side">
-      {% if track.rating %}<span class="album-track__score" role="img" aria-label="{{ track.rating }} out of 10 stars"><b>{{ track.rating }}</b>/10 ★</span>{% endif %}
+      {% if track.tier %}<span class="album-tier" role="img" aria-label="{{ track.tier | upcase }} tier">{{ track.tier | upcase }}</span>{% endif %}
       {% if track.plays %}{% assign share = track.plays | times: 1.0 | divided_by: most_plays %}
       <span class="album-pop" role="img" aria-label="Popularity: {{ share | times: 100 | round }}% of the plays of the album's most played track"><span class="album-pop__fill" style="width: {{ share | times: 100 }}%; width: calc(sqrt({{ share }}) * 100%)"></span></span>{% endif %}
     </span>
@@ -36,10 +36,10 @@ layout: single
   {% endfor %}
 </ol>
 {% if most_plays %}<p class="album-note">Bars show how popular each song is compared with the rest of the album, based on Spotify plays{% if page.plays_date %} in {{ page.plays_date }}{% endif %}. The scale is evened out so smaller songs stay visible.</p>
-<div class="album-bubbles" data-cover="{{ page.cover | relative_url }}" data-color="{{ page.bubble_color }}" hidden>
+<div class="album-bubbles" hidden>
   <h2 class="album-section">The big picture</h2>
   <div class="album-bubbles__picture"></div>
   <p class="album-note">Bigger bubbles have more Spotify plays.<span class="album-bubbles__rated" hidden> The darker the bubble, the more I like the song.</span></p>
-</div>
-<script src="{{ '/assets/js/album-bubbles.js' | relative_url }}" defer></script>{% endif %}
+</div>{% endif %}
+<script src="{{ '/assets/js/album-bubbles.js' | relative_url }}" defer></script>
 {% endif %}

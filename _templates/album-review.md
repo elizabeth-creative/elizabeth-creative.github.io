@@ -10,7 +10,7 @@ classes: wide
 categories: music
 cover: /assets/images/covers/album-title.jpg
 tags: []
-# Ratings are out of 10. Anything left blank is not shown on the page.
+# The album rating is out of 10; songs get a tier from S (best) to F. Anything left blank is not shown on the page.
 # favorite / least_favorite must match a track title below exactly.
 rating:
 favorite:
@@ -20,7 +20,7 @@ bubble_color: # optional, like "#2127b5" (keep the quotes); blank uses the main 
 tracks:
   - title: "Track Title (feat. Someone)"
     plays: # Spotify plays, numbers only (no commas); used for the popularity bars
-    rating:
+    tier: # S, A, B, C, D or F
     comment:
 ---
 

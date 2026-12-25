@@ -389,17 +389,19 @@ html {
   text-align: center;
 }
 
-.album-track__score {
-  display: block;
-  color: $muted-text-color;
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-
-  b {
-    color: $text-color;
-    font-size: 0.9rem;
-  }
+/* Song tier (S to F); the colors are added by assets/js/album-bubbles.js */
+.album-tier {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 2em;
+  height: 2em;
+  border: 1px solid $border-color;
+  border-radius: 50%;
+  color: $text-color;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: calc(2em - 2px);
+  text-align: center;
 }
 
 .album-track__comment {
