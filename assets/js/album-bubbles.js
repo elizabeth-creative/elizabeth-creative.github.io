@@ -308,12 +308,10 @@
     tip.hidden = true;
     document.body.appendChild(tip);
     function hide() { tip.hidden = true; }
-    document.querySelectorAll(".album-tier").forEach(function (letter) {
-      var m = meanings[letter.textContent];
-      if (!m) return;
+    function attach(letter, m, label) {
       letter.tabIndex = 0;
       letter.setAttribute("role", "img");
-      letter.setAttribute("aria-label", letter.textContent + " tier, " + m.name + ": " + m.text);
+      letter.setAttribute("aria-label", label + ", " + m.name + ": " + m.text);
       function show() {
         tip.innerHTML = "<b></b>";
         tip.firstChild.textContent = m.name;
@@ -331,6 +329,13 @@
       letter.addEventListener("click", show);
       letter.addEventListener("mouseleave", hide);
       letter.addEventListener("blur", hide);
+    }
+    document.querySelectorAll(".album-tier").forEach(function (letter) {
+      var m = meanings[letter.textContent];
+      if (m) attach(letter, m, letter.textContent + " tier");
+    });
+    document.querySelectorAll(".album-match:not([hidden]) strong").forEach(function (number) {
+      attach(number, { name: "Crowd match", text: "How often the songs I rank higher also have more Spotify plays. 50% is a coin flip." }, number.textContent);
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
   }
