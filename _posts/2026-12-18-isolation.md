@@ -16,63 +16,63 @@ plays_date: December 2026
 tracks:
   - title: "Body Language - Intro"
     plays: 30466493
-    tier:
+    tier: A
     comment:
   - title: "Miami (feat. BIA)"
     plays: 40148083
-    tier:
+    tier: B
     comment:
   - title: "Just A Stranger (feat. Steve Lacy)"
     plays: 174441228
-    tier:
+    tier: A
     comment:
   - title: "Flight 22"
     plays: 49602658
-    tier:
+    tier: C
     comment:
   - title: "Your Teeth In My Neck"
     plays: 179505902
-    tier:
+    tier: S
     comment:
   - title: "Tyrant (feat. Jorja Smith)"
     plays: 134591463
-    tier:
+    tier: S
     comment:
   - title: "Dead To Me"
     plays: 669135681
-    tier:
+    tier: S
     comment:
   - title: "Nuestro Planeta (feat. Reykon)"
     plays: 51943577
-    tier:
+    tier: B
     comment:
   - title: "In My Dreams"
     plays: 36684872
-    tier:
+    tier: F
     comment:
   - title: "Gotta Get Up - Interlude"
     plays: 44858476
-    tier:
+    tier: A
     comment:
   - title: "Tomorrow"
     plays: 38954135
-    tier:
+    tier: S
     comment:
   - title: "Coming Home - Interlude"
     plays: 20307833
-    tier:
+    tier: F
     comment:
   - title: "After The Storm (feat. Tyler, The Creator & Bootsy Collins)"
     plays: 1038509768
-    tier:
+    tier: S
     comment:
   - title: "Feel Like A Fool"
     plays: 30524424
-    tier:
+    tier: D
     comment:
   - title: "Killer"
     plays: 37693975
-    tier:
+    tier: A
     comment:
 ---
 

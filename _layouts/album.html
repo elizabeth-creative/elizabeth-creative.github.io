@@ -23,6 +23,15 @@ layout: single
 
 {% if page.tracks %}
 <h2 class="album-section">Tracks</h2>
+{% assign graded = page.tracks | map: "tier" | compact | first %}
+{% if graded %}<ul class="album-key" aria-label="What the letters mean">
+  <li><span class="album-tier">S</span> Obsessed</li>
+  <li><span class="album-tier">A</span> Love it</li>
+  <li><span class="album-tier">B</span> Like it</li>
+  <li><span class="album-tier">C</span> It’s okay</li>
+  <li><span class="album-tier">D</span> Not for me</li>
+  <li><span class="album-tier">F</span> Skip</li>
+</ul>{% endif %}
 <ol class="album-tracks">
   {% for track in page.tracks %}
   <li class="album-track" data-title="{{ track.title | escape }}" data-plays="{{ track.plays }}" data-tier="{{ track.tier | upcase }}">
