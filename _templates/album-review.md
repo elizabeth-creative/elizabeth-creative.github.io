@@ -20,15 +20,16 @@ underrated: # a song title, or "None"
 plays_date: December 2026
 bubbles: # optional: true also shows the bubble picture (bigger = more plays)
 bubble_color: # optional, like "#2127b5" (keep the quotes); blank uses the main color of the cover
+lyric_color: # optional, same idea for the lyric graphs; blank uses the second color of the cover
 tracks:
   - title: "Track Title (feat. Someone)"
     plays: # Spotify plays, numbers only (no commas); used for the popularity bars
     tier: # S, A, B, C, D or F
-    hard: # optional: how much of the song is hard sounds (b, d, g, k, p, t), out of 100
-    about: # optional, what the song is really about: me (alone), you (one person), us (together) or them (the world)
+    intensity: # optional: sharp sounds (k, p, t) out of all sharp and round sounds (b, l, m, n, w), out of 100
+    about: # optional, what the song is really about: me (the self), you (one other person), us (a relationship) or them (the outside world)
     comment:
 # Optional lyric graphs. Delete any part you don't want, or all of it if there are no lyrics.
-# tense = how many verbs of each kind.
+# tense = the FocusPast, FocusPresent and FocusFuture results from LIWC-22.
 tense: {past: 0, present: 0, future: 0}
 # motifs: the ideas that keep coming back. big = a big part of the song, touched = only mentioned. Use exact track titles.
 motifs:

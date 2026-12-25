@@ -14,98 +14,99 @@ least_favorite: "In My Dreams"
 overrated: "None"
 underrated: "Tomorrow"
 plays_date: December 2026
+lyric_color: "#c8202f"
 tracks:
   - title: "Body Language - Intro"
     plays: 30466493
     tier: B
-    hard: 45
+    intensity: 37
     about: me
     comment:
   - title: "Miami (feat. BIA)"
     plays: 40148083
     tier: B
-    hard: 45
+    intensity: 38
     about: me
     comment:
   - title: "Just A Stranger (feat. Steve Lacy)"
     plays: 174441228
     tier: A
-    hard: 41
+    intensity: 27
     about: them
     comment:
   - title: "Flight 22"
     plays: 49602658
     tier: C
-    hard: 48
+    intensity: 42
     about: us
     comment:
   - title: "Your Teeth In My Neck"
     plays: 179505902
     tier: S
-    hard: 50
+    intensity: 40
     about: them
     comment:
   - title: "Tyrant (feat. Jorja Smith)"
     plays: 134591463
     tier: S
-    hard: 44
+    intensity: 26
     about: us
     comment:
   - title: "Dead To Me"
     plays: 669135681
     tier: S
-    hard: 59
+    intensity: 42
     about: you
     comment:
   - title: "Nuestro Planeta (feat. Reykon)"
     plays: 51943577
     tier: B
-    hard: 41
+    intensity: 34
     about: us
     comment:
   - title: "In My Dreams"
     plays: 36684872
     tier: F
-    hard: 34
+    intensity: 26
     about: me
     comment:
   - title: "Gotta Get Up - Interlude"
     plays: 44858476
     tier: A
-    hard: 62
+    intensity: 51
     about: me
     comment:
   - title: "Tomorrow"
     plays: 38954135
     tier: S
-    hard: 48
+    intensity: 41
     about: us
     comment:
   - title: "Coming Home - Interlude"
     plays: 20307833
     tier: F
-    hard: 49
+    intensity: 43
     about: me
     comment:
   - title: "After The Storm (feat. Tyler, The Creator & Bootsy Collins)"
     plays: 1038509768
     tier: S
-    hard: 48
+    intensity: 36
     about: you
     comment:
   - title: "Feel Like A Fool"
     plays: 30524424
     tier: D
-    hard: 46
+    intensity: 33
     about: you
     comment:
   - title: "Killer"
     plays: 37693975
     tier: A
-    hard: 47
+    intensity: 41
     about: you
     comment:
-tense: {past: 63, present: 406, future: 18}
+tense: {past: 96, present: 381, future: 121}
 motifs:
   - name: "Packing up and leaving"
     big: ["Body Language - Intro", "Miami (feat. BIA)", "Flight 22", "Tomorrow", "Coming Home - Interlude"]

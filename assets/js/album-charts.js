@@ -369,8 +369,6 @@
       part.style.flexGrow = count;
       part.title = count + (count === 1 ? " song" : " songs") + " in " + tier + " tier";
       paint(part, color, tier);
-      part.appendChild(el("b", "", tier));
-      part.appendChild(el("span", "", String(count)));
       box.appendChild(part);
     });
   }
@@ -413,7 +411,7 @@
     box.appendChild(pic);
   }
 
-  /* one bar for the whole album; parts = [name, size, label, look, hover text]. Labels that don't fit go just below. */
+  /* one bar for the whole album; parts = [name, size, label, look, hover text]. */
   function splitBar(box, parts, color) {
     var bar = el("div", "split-bar"), below = el("div", "split-bar__below");
     box.appendChild(bar);
@@ -428,26 +426,27 @@
       if (p[4]) part.title = p[4];
       bar.appendChild(part);
     });
+    /* labels go inside the bar, or all of them go below it if even one doesn't fit */
+    var inside = parts.every(function (p, i) { return bar.children[i].offsetWidth > textWidth(p[0] + " " + p[2], 13) + 12; });
     parts.forEach(function (p, i) {
-      var part = bar.children[i], label = el("b", "", p[0]), fits = part.offsetWidth > textWidth(p[0] + " " + p[2], 13) + 12;
-      var home = fits ? part : below.appendChild(el("span"));
-      if (!fits && i === 0) home.style.marginRight = "auto"; /* keep it under its own end of the bar */
-      home.appendChild(label);
+      var home = inside ? bar.children[i] : below.appendChild(el("span"));
+      if (!inside) home.style.flexGrow = p[1];
+      home.appendChild(el("b", "", p[0]));
       home.appendChild(document.createTextNode(" " + p[2]));
     });
   }
 
-  /* above the line = harder than the album's average, below = softer */
+  /* above the line = more intense sounds than the album's average, below = calmer */
   function soundBars(box, tracks, color) {
-    var width = box.clientWidth, small = width < 500, size = small ? 10.5 : 12.5, names = small ? 9.5 : 11, height = small ? 170 : 200, left = small ? 36 : 46;
-    var step = (width - left) / tracks.length, average = tracks.reduce(function (sum, t) { return sum + t.hard; }, 0) / tracks.length;
-    var scale = (height / 2 - 6) / (Math.max.apply(null, tracks.map(function (t) { return Math.abs(t.hard - average); })) || 1);
-    var pic = svg("svg", { viewBox: "0 0 " + width + " " + (height + namesHeight(tracks, names)), role: "img", "aria-label": "How hard or soft each song sounds", "font-family": FONT });
-    [["Hard", 14], ["Soft", height - 14]].forEach(function (l) {
+    var width = box.clientWidth, small = width < 500, size = small ? 10.5 : 12.5, names = small ? 9.5 : 11, height = small ? 170 : 200, left = small ? 46 : 58;
+    var step = (width - left) / tracks.length, average = tracks.reduce(function (sum, t) { return sum + t.intensity; }, 0) / tracks.length;
+    var scale = (height / 2 - 6) / (Math.max.apply(null, tracks.map(function (t) { return Math.abs(t.intensity - average); })) || 1);
+    var pic = svg("svg", { viewBox: "0 0 " + width + " " + (height + namesHeight(tracks, names)), role: "img", "aria-label": "How intense or calm the sounds in each song are", "font-family": FONT });
+    [["Intense", 14], ["Calm", height - 14]].forEach(function (l) {
       pic.appendChild(svg("text", { x: 0, y: l[1], "dominant-baseline": "central", "font-size": size, "font-weight": 700, fill: "#3d4144" }, l[0]));
     });
     tracks.forEach(function (t, i) {
-      var up = (t.hard - average) * scale;
+      var up = (t.intensity - average) * scale;
       pic.appendChild(svg("rect", { x: left + i * step + 2, y: up > 0 ? height / 2 - up : height / 2, width: Math.max(1, step - 4), height: Math.max(1.5, Math.abs(up)), rx: 2, fill: shade(color, up > 0 ? 10 : 3.8) }));
       pic.appendChild(slanted(left + (i + 0.5) * step, height + 14, t.title, names));
     });
@@ -463,7 +462,7 @@
       var songs = about.filter(function (s) { return s.about === who.toLowerCase(); });
       return [who, songs.length, String(songs.length), "full", songs.map(function (s) { return shortName(s.title); }).join(", ")];
     }
-    var sounds = tracks.filter(function (s) { return s.hard > 0; });
+    var sounds = tracks.filter(function (s) { return s.intensity > 0; });
     function fill(name, ready, drawIt) {
       var target = box.querySelector(name);
       if (!target || !ready) return;
@@ -483,7 +482,7 @@
     if (!head) return;
     var all = [], tracks;
     document.querySelectorAll(".album-track").forEach(function (li, i) {
-      all.push({ number: i + 1, title: li.dataset.title, plays: Number(li.dataset.plays) || 0, tier: li.dataset.tier, hard: Number(li.dataset.hard) || 0, about: li.dataset.about });
+      all.push({ number: i + 1, title: li.dataset.title, plays: Number(li.dataset.plays) || 0, tier: li.dataset.tier, intensity: Number(li.dataset.intensity) || 0, about: li.dataset.about });
     });
     tracks = all.filter(function (t) { return t.plays > 0; });
     var graded = all.filter(function (t) { return ORDER.indexOf(t.tier) >= 0; });
@@ -519,14 +518,17 @@
     }
 
     /* optional: "bubble_color" in the post overrides the color from the cover */
-    var chosen = /^#[0-9a-f]{6}$/i.test(head.dataset.color) && [1, 3, 5].map(function (i) { return parseInt(head.dataset.color.substr(i, 2), 16); });
+    function picked(value) {
+      return /^#[0-9a-f]{6}$/i.test(value) && [1, 3, 5].map(function (i) { return parseInt(value.substr(i, 2), 16); });
+    }
+    var chosen = picked(head.dataset.color), chosenLyric = picked(head.dataset.lyricColor); /* "lyric_color" does the same for the lyric graphs */
     var img = new Image();
     img.onload = function () {
       var colors;
       try { colors = coverColors(img); } catch (e) { colors = [FALLBACK, FALLBACK]; }
-      show(chosen || colors[0], colors[1]);
+      show(chosen || colors[0], chosenLyric || colors[1]);
     };
-    img.onerror = function () { show(chosen || FALLBACK, FALLBACK); };
+    img.onerror = function () { show(chosen || FALLBACK, chosenLyric || FALLBACK); };
     img.src = head.dataset.cover;
   }
 
