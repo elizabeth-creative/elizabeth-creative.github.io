@@ -11,10 +11,11 @@ categories: music
 cover: /assets/images/covers/album-title.jpg
 tags: []
 # The album and each song get a tier from S (best) to F. Anything left blank is not shown on the page.
-# favorite / least_favorite must match a track title below exactly.
+# favorite / least_favorite / hot_take must match a track title below exactly.
 tier: # the whole album: S, A, B, C, D or F
 favorite:
 least_favorite:
+hot_take: # optional: a song I rate very differently from how popular it is
 plays_date: December 2026
 bubble_color: # optional, like "#2127b5" (keep the quotes); blank uses the main color of the cover
 tracks:

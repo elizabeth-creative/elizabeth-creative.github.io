@@ -11,6 +11,7 @@ tags: []
 tier:
 favorite:
 least_favorite:
+hot_take:
 plays_date: December 2026
 tracks:
   - title: "Body Language - Intro"

@@ -12,6 +12,7 @@ layout: single
     {% if page.favorite %}<p class="album-head__fact"><span>Favorite</span> {{ page.favorite }}</p>{% endif %}
     {% if page.least_favorite %}<p class="album-head__fact"><span>Least favorite</span> {{ page.least_favorite }}</p>{% endif %}
     {% if most_plays %}{% for track in page.tracks %}{% if track.plays == most_plays %}<p class="album-head__fact"><span>Most played</span> {{ track.title }}</p>{% endif %}{% endfor %}{% endif %}
+    {% if page.hot_take %}<p class="album-head__fact"><span>Hot take</span> {{ page.hot_take }}</p>{% endif %}
   </div>
 </div>
 
@@ -26,7 +27,7 @@ layout: single
   {% for track in page.tracks %}
   <li class="album-track" data-title="{{ track.title | escape }}" data-plays="{{ track.plays }}" data-tier="{{ track.tier | upcase }}">
     <span class="album-track__number">{{ forloop.index }}</span>
-    <span class="album-track__title">{{ track.title }}{% if track.title == page.favorite %} <span class="album-track__tag">Favorite</span>{% endif %}{% if track.title == page.least_favorite %} <span class="album-track__tag">Least favorite</span>{% endif %}</span>
+    <span class="album-track__title">{{ track.title }}{% if track.title == page.favorite %} <span class="album-track__tag">Favorite</span>{% endif %}{% if track.title == page.least_favorite %} <span class="album-track__tag">Least favorite</span>{% endif %}{% if track.title == page.hot_take %} <span class="album-track__tag">Hot take</span>{% endif %}</span>
     <span class="album-track__side">
       {% if track.tier %}<span class="album-tier" role="img" aria-label="{{ track.tier | upcase }} tier">{{ track.tier | upcase }}</span>{% endif %}
       {% if track.plays %}{% assign share = track.plays | times: 1.0 | divided_by: most_plays %}
