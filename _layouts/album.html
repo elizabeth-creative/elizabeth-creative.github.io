@@ -1,6 +1,7 @@
 ---
 layout: single
 ---
+{% assign most_plays = page.tracks | map: "plays" | compact | sort | last %}
 <div class="album-head">
   {% if page.cover %}<img class="album-head__cover" src="{{ page.cover | relative_url }}" alt="{{ page.title | escape }} album cover">{% endif %}
   <div>
@@ -9,6 +10,7 @@ layout: single
     {% if page.rating %}<span class="album-stars" role="img" aria-label="{{ page.rating }} out of 10 stars">★★★★★★★★★★<span class="album-stars__fill" style="width: {{ page.rating | times: 10 }}%">★★★★★★★★★★</span></span>{% endif %}
     {% if page.favorite %}<p class="album-head__fact"><span>Favorite</span> {{ page.favorite }}</p>{% endif %}
     {% if page.least_favorite %}<p class="album-head__fact"><span>Least favorite</span> {{ page.least_favorite }}</p>{% endif %}
+    {% if most_plays %}{% for track in page.tracks %}{% if track.plays == most_plays %}<p class="album-head__fact"><span>Most played</span> {{ track.title }}</p>{% endif %}{% endfor %}{% endif %}
   </div>
 </div>
 
@@ -24,9 +26,14 @@ layout: single
   <li class="album-track">
     <span class="album-track__number">{{ forloop.index }}</span>
     <span class="album-track__title">{{ track.title }}{% if track.title == page.favorite %} <span class="album-track__tag">Favorite</span>{% endif %}{% if track.title == page.least_favorite %} <span class="album-track__tag">Least favorite</span>{% endif %}</span>
-    {% if track.rating %}<span class="album-track__score" role="img" aria-label="{{ track.rating }} out of 10 stars"><b>{{ track.rating }}</b>/10 ★</span>{% endif %}
+    <span class="album-track__side">
+      {% if track.rating %}<span class="album-track__score" role="img" aria-label="{{ track.rating }} out of 10 stars"><b>{{ track.rating }}</b>/10 ★</span>{% endif %}
+      {% if track.plays %}{% assign share = track.plays | times: 1.0 | divided_by: most_plays %}
+      <span class="album-pop" role="img" aria-label="Popularity: {{ share | times: 100 | round }}% of the plays of the album's most played track"><span class="album-pop__fill" style="width: {{ share | times: 100 }}%; width: calc(sqrt({{ share }}) * 100%)"></span></span>{% endif %}
+    </span>
     {% if track.comment %}<div class="album-track__comment">{{ track.comment | markdownify }}</div>{% endif %}
   </li>
   {% endfor %}
 </ol>
+{% if most_plays %}<p class="album-note">Bars show how popular each song is compared with the rest of the album, based on Spotify plays{% if page.plays_date %} in {{ page.plays_date }}{% endif %}. The scale is evened out so smaller songs stay visible.</p>{% endif %}
 {% endif %}

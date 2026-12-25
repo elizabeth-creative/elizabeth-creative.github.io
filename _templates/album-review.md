@@ -15,8 +15,10 @@ tags: []
 rating:
 favorite:
 least_favorite:
+plays_date: December 2026
 tracks:
   - title: "Track Title (feat. Someone)"
+    plays: # Spotify plays, numbers only (no commas); used for the popularity bars
     rating:
     comment:
 ---
