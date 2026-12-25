@@ -377,6 +377,40 @@ html {
   font-size: 0.65rem;
 }
 
+/* Bubble picture under the tracks (drawn by assets/js/album-bubbles.js) */
+.album-bubbles svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.5em auto 0;
+}
+
+.page__content .album-bubbles__key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3em 1.2em;
+  margin: 1.5em 0 0;
+  font-size: 0.75rem;
+
+  &:empty {
+    display: none;
+  }
+
+  i {
+    display: inline-block;
+    width: 0.9em;
+    height: 0.9em;
+    margin-right: 0.4em;
+    border-radius: 50%;
+    vertical-align: -0.08em;
+  }
+}
+
+.page__content .album-bubbles .album-note {
+  text-align: center;
+}
+
 .album-track__score {
   display: block;
   color: $muted-text-color;

@@ -23,7 +23,7 @@ layout: single
 <h2 class="album-section">Tracks</h2>
 <ol class="album-tracks">
   {% for track in page.tracks %}
-  <li class="album-track">
+  <li class="album-track" data-title="{{ track.title | escape }}" data-plays="{{ track.plays }}" data-rating="{{ track.rating }}">
     <span class="album-track__number">{{ forloop.index }}</span>
     <span class="album-track__title">{{ track.title }}{% if track.title == page.favorite %} <span class="album-track__tag">Favorite</span>{% endif %}{% if track.title == page.least_favorite %} <span class="album-track__tag">Least favorite</span>{% endif %}</span>
     <span class="album-track__side">
@@ -35,5 +35,12 @@ layout: single
   </li>
   {% endfor %}
 </ol>
-{% if most_plays %}<p class="album-note">Bars show how popular each song is compared with the rest of the album, based on Spotify plays{% if page.plays_date %} in {{ page.plays_date }}{% endif %}. The scale is evened out so smaller songs stay visible.</p>{% endif %}
+{% if most_plays %}<p class="album-note">Bars show how popular each song is compared with the rest of the album, based on Spotify plays{% if page.plays_date %} in {{ page.plays_date }}{% endif %}. The scale is evened out so smaller songs stay visible.</p>
+<div class="album-bubbles" data-cover="{{ page.cover | relative_url }}" hidden>
+  <h2 class="album-section">The big picture</h2>
+  <div class="album-bubbles__picture"></div>
+  <p class="album-bubbles__key"></p>
+  <p class="album-note">Bigger bubbles have more Spotify plays. Numbers are track numbers, and the colors come from the album cover.</p>
+</div>
+<script src="{{ '/assets/js/album-bubbles.js' | relative_url }}" defer></script>{% endif %}
 {% endif %}
