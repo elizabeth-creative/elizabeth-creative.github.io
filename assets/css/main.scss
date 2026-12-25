@@ -356,6 +356,33 @@ html {
   font-size: 1rem;
 }
 
+/* Bigger headings that split the graphs into my ratings and the lyrics */
+.page__content .album-group {
+  margin: 2.6em 0 0.3em;
+  padding: 0;
+  border: 0;
+  font-size: 1.25rem;
+}
+
+/* Tier letters on the left, what the bars mean on the right */
+.page__content .album-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4em 1.4em;
+  margin-bottom: 0.8em;
+
+  .album-key,
+  .album-bars-key {
+    margin: 0;
+  }
+
+  .album-bars-key {
+    margin-left: auto;
+  }
+}
+
 .page__content .album-tracks {
   margin: 0;
   padding: 0;
