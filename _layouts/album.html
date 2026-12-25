@@ -36,7 +36,7 @@ layout: single
 {% if most_plays %}<p class="album-bars-key"{% if page.plays_date %} title="Plays from {{ page.plays_date }}"{% endif %}>Bars = plays</p>{% endif %}
 <ol class="album-tracks">
   {% for track in page.tracks %}
-  <li class="album-track" data-title="{{ track.title | escape }}" data-plays="{{ track.plays }}" data-tier="{{ track.tier | upcase }}">
+  <li class="album-track" data-title="{{ track.title | escape }}" data-plays="{{ track.plays }}" data-tier="{{ track.tier | upcase }}" data-hard="{{ track.hard }}" data-about="{{ track.about | downcase }}">
     <span class="album-track__number">{{ forloop.index }}</span>
     <span class="album-track__title">{{ track.title }}</span>
     <span class="album-track__side">
@@ -51,12 +51,11 @@ layout: single
 {% if graded %}<div class="album-charts" hidden>
   <h2 class="album-section">Tier List</h2>
   <div class="tier-board"></div>
+  <div class="album-mix"></div>
   <h2 class="album-section">Album Flow</h2>
   <div class="album-flow"></div>
   {% if most_plays %}<h2 class="album-section">Taste Map</h2>
   <div class="taste-map"></div>{% endif %}
-  <h2 class="album-section">Album Makeup</h2>
-  <div class="album-mix"></div>
 </div>{% endif %}
 {% if most_plays and page.bubbles %}<div class="album-bubbles" hidden>
   <h2 class="album-section">Crowd Match</h2>
@@ -64,6 +63,21 @@ layout: single
   <p class="album-note">Bigger bubbles = more plays.<span class="album-bubbles__rated" hidden> Darker bubbles = the more I liked the song.</span></p>
 </div>{% endif %}
 {% endif %}
+{% assign hard = page.tracks | map: "hard" | compact | first %}
+{% assign about = page.tracks | map: "about" | compact | first %}
+{% if page.motifs or about or page.tense or hard %}<div class="album-lyrics" hidden>
+  <script type="application/json" class="album-lyrics__data">{"motifs": {{ page.motifs | jsonify }}, "tense": {{ page.tense | jsonify }}}</script>
+  {% if page.motifs %}<h2 class="album-section">Motifs</h2>
+  <div class="album-motifs"></div>{% endif %}
+  {% if about %}<h2 class="album-section">Who It’s About</h2>
+  <p class="album-lyrics__note">Me: alone. You: one person. Us: together. Them: up against the world.</p>
+  <div class="album-about"></div>{% endif %}
+  {% if page.tense %}<h2 class="album-section">Past, Present, Future</h2>
+  <div class="album-tense"></div>{% endif %}
+  {% if hard %}<h2 class="album-section">Hard and Soft Sounds</h2>
+  <p class="album-lyrics__note">Hard sounds like k, p and t hit. Soft sounds like l, m and s flow. <a href="https://doi.org/10.1177/0956797620927967">The science</a></p>
+  <div class="album-sounds"></div>{% endif %}
+</div>{% endif %}
 {% if page.colors %}<h2 class="album-section">Colors from the Lyrics’ Imagery</h2>
 <ul class="lyric-colors">
   {% for color in page.colors %}<li{% if color.shade == "rainbow" %} class="lyric-colors__rainbow"{% else %} style="background-color: {{ color.shade }}"{% endif %} title="{{ color.word | escape }} ({{ color.song | escape }})"><span>{{ color.word }}</span></li>

@@ -18,63 +18,114 @@ tracks:
   - title: "Body Language - Intro"
     plays: 30466493
     tier: B
+    hard: 45
+    about: me
     comment:
   - title: "Miami (feat. BIA)"
     plays: 40148083
     tier: B
+    hard: 45
+    about: me
     comment:
   - title: "Just A Stranger (feat. Steve Lacy)"
     plays: 174441228
     tier: A
+    hard: 41
+    about: them
     comment:
   - title: "Flight 22"
     plays: 49602658
     tier: C
+    hard: 48
+    about: us
     comment:
   - title: "Your Teeth In My Neck"
     plays: 179505902
     tier: S
+    hard: 50
+    about: them
     comment:
   - title: "Tyrant (feat. Jorja Smith)"
     plays: 134591463
     tier: S
+    hard: 44
+    about: us
     comment:
   - title: "Dead To Me"
     plays: 669135681
     tier: S
+    hard: 59
+    about: you
     comment:
   - title: "Nuestro Planeta (feat. Reykon)"
     plays: 51943577
     tier: B
+    hard: 41
+    about: us
     comment:
   - title: "In My Dreams"
     plays: 36684872
     tier: F
+    hard: 34
+    about: me
     comment:
   - title: "Gotta Get Up - Interlude"
     plays: 44858476
     tier: A
+    hard: 62
+    about: me
     comment:
   - title: "Tomorrow"
     plays: 38954135
     tier: S
+    hard: 48
+    about: us
     comment:
   - title: "Coming Home - Interlude"
     plays: 20307833
     tier: F
+    hard: 49
+    about: me
     comment:
   - title: "After The Storm (feat. Tyler, The Creator & Bootsy Collins)"
     plays: 1038509768
     tier: S
+    hard: 48
+    about: you
     comment:
   - title: "Feel Like A Fool"
     plays: 30524424
     tier: D
+    hard: 46
+    about: you
     comment:
   - title: "Killer"
     plays: 37693975
     tier: A
+    hard: 47
+    about: you
     comment:
+tense: {past: 63, present: 406, future: 18}
+motifs:
+  - name: "Packing up and leaving"
+    big: ["Body Language - Intro", "Miami (feat. BIA)", "Flight 22", "Tomorrow", "Coming Home - Interlude"]
+    touched: ["Just A Stranger (feat. Steve Lacy)"]
+  - name: "On her own"
+    big: ["Dead To Me", "Coming Home - Interlude", "After The Storm (feat. Tyler, The Creator & Bootsy Collins)"]
+    touched: ["Body Language - Intro", "Just A Stranger (feat. Steve Lacy)", "Your Teeth In My Neck"]
+  - name: "A world for two"
+    big: ["Flight 22", "Tyrant (feat. Jorja Smith)", "Nuestro Planeta (feat. Reykon)"]
+    touched: ["In My Dreams", "Tomorrow"]
+  - name: "Fighting to get ahead"
+    big: ["Miami (feat. BIA)", "Your Teeth In My Neck", "Gotta Get Up - Interlude", "After The Storm (feat. Tyler, The Creator & Bootsy Collins)"]
+    touched: ["Just A Stranger (feat. Steve Lacy)", "Coming Home - Interlude"]
+  - name: "The American dream"
+    big: ["Miami (feat. BIA)", "Just A Stranger (feat. Steve Lacy)", "Your Teeth In My Neck", "Tomorrow"]
+  - name: "Dreams vs. real life"
+    big: ["In My Dreams", "Gotta Get Up - Interlude"]
+    touched: ["Nuestro Planeta (feat. Reykon)", "Killer"]
+  - name: "He’s not who she thought"
+    big: ["Nuestro Planeta (feat. Reykon)", "Feel Like A Fool", "Killer"]
 colors:
   - {word: "cherry", shade: "#a8152f", song: "Coming Home - Interlude"}
   - {word: "bloody", shade: "#c8102e", song: "Killer"}
