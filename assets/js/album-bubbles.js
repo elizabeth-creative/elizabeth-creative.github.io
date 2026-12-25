@@ -297,7 +297,45 @@
     img.src = head.dataset.cover;
   }
 
+  /* Hover, tap or tab to any tier letter to see what it means */
+  function tips() {
+    var meanings = {}, tip = document.createElement("div");
+    document.querySelectorAll(".album-key li").forEach(function (li) {
+      meanings[li.querySelector(".album-tier").textContent] = { name: li.querySelector(".album-key__name").textContent, text: li.dataset.meaning };
+    });
+    tip.className = "tier-tip";
+    tip.setAttribute("aria-hidden", "true"); /* the same words are in each letter's label */
+    tip.hidden = true;
+    document.body.appendChild(tip);
+    function hide() { tip.hidden = true; }
+    document.querySelectorAll(".album-tier").forEach(function (letter) {
+      var m = meanings[letter.textContent];
+      if (!m) return;
+      letter.tabIndex = 0;
+      letter.setAttribute("role", "img");
+      letter.setAttribute("aria-label", letter.textContent + " tier, " + m.name + ": " + m.text);
+      function show() {
+        tip.innerHTML = "<b></b>";
+        tip.firstChild.textContent = m.name;
+        tip.appendChild(document.createTextNode(m.text));
+        tip.style.left = tip.style.top = "0";
+        tip.hidden = false;
+        var r = letter.getBoundingClientRect(), page = document.documentElement.clientWidth;
+        var left = Math.max(8, Math.min(page - tip.offsetWidth - 8, r.left + r.width / 2 - tip.offsetWidth / 2));
+        var above = r.top - tip.offsetHeight - 8;
+        tip.style.left = left + window.pageXOffset + "px";
+        tip.style.top = (above > 60 ? above : r.bottom + 8) + window.pageYOffset + "px";
+      }
+      letter.addEventListener("mouseenter", show);
+      letter.addEventListener("focus", show);
+      letter.addEventListener("click", show);
+      letter.addEventListener("mouseleave", hide);
+      letter.addEventListener("blur", hide);
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+  }
+
   window.albumBubbles = { mainColor: mainColor, shade: shade };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { start(); tips(); });
+  else { start(); tips(); }
 })();

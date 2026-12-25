@@ -426,35 +426,30 @@ html {
   }
 }
 
-.album-key-more {
-  margin: 0 0 1em;
-  color: $muted-text-color;
-  font-size: 0.7rem;
+/* Meaning of a tier, shown when you hover, tap or tab to a letter */
+.album-tier[tabindex] {
+  cursor: help;
+}
 
-  summary {
-    cursor: pointer;
-  }
-
-  dl {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.7em 0.9em;
-    margin: 1em 0 1.5em;
-  }
-
-  dt,
-  dd {
-    margin: 0;
-    font-size: 0.75rem;
-    line-height: 1.5;
-  }
+.tier-tip {
+  position: absolute;
+  z-index: 30;
+  box-sizing: border-box;
+  max-width: 15rem;
+  padding: 0.6em 0.8em;
+  border-radius: 4px;
+  background: #2c2f31;
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  pointer-events: none;
 
   b {
-    color: $text-color;
+    display: block;
   }
 
-  .album-tier {
-    font-size: 0.65rem;
+  &[hidden] {
+    display: none;
   }
 }
 

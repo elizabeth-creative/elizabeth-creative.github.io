@@ -12,7 +12,8 @@ layout: single
     {% if page.favorite %}<p class="album-head__fact"><span>Favorite</span> {{ page.favorite }}</p>{% endif %}
     {% if page.least_favorite %}<p class="album-head__fact"><span>Least favorite</span> {{ page.least_favorite }}</p>{% endif %}
     {% if most_plays %}{% for track in page.tracks %}{% if track.plays == most_plays %}<p class="album-head__fact"><span>Most played</span> {{ track.title }}</p>{% endif %}{% endfor %}{% endif %}
-    {% if page.hidden_gem %}<p class="album-head__fact"><span>Hidden gem</span> {{ page.hidden_gem }}</p>{% endif %}
+    {% if page.overrated %}<p class="album-head__fact"><span>Overrated</span> {{ page.overrated }}</p>{% endif %}
+    {% if page.underrated %}<p class="album-head__fact"><span>Underrated</span> {{ page.underrated }}</p>{% endif %}
     <p class="album-head__fact album-match" hidden><span>Crowd match</span> <strong></strong></p>
   </div>
 </div>
@@ -30,7 +31,7 @@ layout: single
   {% for track in page.tracks %}
   <li class="album-track" data-title="{{ track.title | escape }}" data-plays="{{ track.plays }}" data-tier="{{ track.tier | upcase }}">
     <span class="album-track__number">{{ forloop.index }}</span>
-    <span class="album-track__title">{{ track.title }}{% if track.title == page.favorite %} <span class="album-track__tag">Favorite</span>{% endif %}{% if track.title == page.least_favorite %} <span class="album-track__tag">Least favorite</span>{% endif %}{% if track.title == page.hidden_gem %} <span class="album-track__tag">Hidden gem</span>{% endif %}</span>
+    <span class="album-track__title">{{ track.title }}{% if track.title == page.favorite %} <span class="album-track__tag">Favorite</span>{% endif %}{% if track.title == page.least_favorite %} <span class="album-track__tag">Least favorite</span>{% endif %}{% if track.title == page.overrated %} <span class="album-track__tag">Overrated</span>{% endif %}{% if track.title == page.underrated %} <span class="album-track__tag">Underrated</span>{% endif %}</span>
     <span class="album-track__side">
       {% if track.tier %}<span class="album-tier" role="img" aria-label="{{ track.tier | upcase }} tier">{{ track.tier | upcase }}</span>{% endif %}
       {% if track.plays %}{% assign share = track.plays | times: 1.0 | divided_by: most_plays %}
@@ -47,7 +48,7 @@ layout: single
   <p class="album-note">Bigger bubbles have more Spotify plays.<span class="album-bubbles__rated" hidden> The darker the bubble, the more I like the song.</span></p>
   <div class="album-match album-match--big" hidden>
     <strong></strong>
-    <p><b>Crowd match.</b> Take any two songs I put in different tiers. This is how often the one I like more is also the one with more plays. 50% would be a coin flip.</p>
+    <p><b>Crowd match.</b> How often my taste lines up with Spotify plays. When I put one song in a higher tier than another, this is how often it also has more plays. 50% is a coin flip.</p>
   </div>
 </div>{% endif %}
 {% endif %}
