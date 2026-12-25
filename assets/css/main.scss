@@ -389,7 +389,7 @@ html {
   font-size: 0.65rem;
 }
 
-/* Bubble picture under the tracks (drawn by assets/js/album-bubbles.js) */
+/* Bubble picture under the tracks (drawn by assets/js/album-charts.js) */
 .album-bubbles svg {
   display: block;
   width: 100%;
@@ -401,7 +401,68 @@ html {
   text-align: center;
 }
 
-/* Song tier (S to F); the colors are added by assets/js/album-bubbles.js */
+/* Graphs under the tracks (drawn by assets/js/album-charts.js) */
+.album-charts svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tier-board__row {
+  display: flex;
+  margin-bottom: 3px;
+  background: #f4f5f5;
+  border-radius: 4px;
+}
+
+.tier-board__letter {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 2.6em;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6em;
+  border: 1px solid;
+  border-radius: 4px 0 0 4px;
+}
+
+.tier-board__songs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  align-items: center;
+  padding: 0.5em 0.7em;
+
+  span {
+    padding: 0.25em 0.6em;
+    background: #fff;
+    border: 1px solid #d5d8da;
+    border-radius: 3px;
+    font-size: 0.72rem;
+  }
+}
+
+.album-mix {
+  display: flex;
+  gap: 2px;
+}
+
+.album-mix__part {
+  flex: 1 1 0;
+  color: $muted-text-color;
+  font-size: 0.7rem;
+  text-align: center;
+
+  b {
+    display: block;
+    margin-bottom: 0.4em;
+    border: 1px solid;
+    font-size: 0.85rem;
+    line-height: 2.5em;
+  }
+}
+
+/* Song tier (S to F); the colors are added by assets/js/album-charts.js */
 .album-tier {
   display: inline-block;
   box-sizing: border-box;

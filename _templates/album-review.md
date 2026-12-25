@@ -18,6 +18,7 @@ least_favorite:
 overrated: # a song title, or "None"
 underrated: # a song title, or "None"
 plays_date: December 2026
+bubbles: # optional: true also shows the bubble picture (bigger = more plays)
 bubble_color: # optional, like "#2127b5" (keep the quotes); blank uses the main color of the cover
 tracks:
   - title: "Track Title (feat. Someone)"

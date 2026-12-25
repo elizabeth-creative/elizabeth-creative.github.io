@@ -49,10 +49,20 @@ layout: single
   </li>
   {% endfor %}
 </ol>
-{% if most_plays %}<div class="album-bubbles" hidden>
+{% if graded %}<div class="album-charts" hidden>
+  <h2 class="album-section">Tier List</h2>
+  <div class="tier-board"></div>
+  <h2 class="album-section">Album Flow</h2>
+  <div class="album-flow"></div>
+  {% if most_plays %}<h2 class="album-section">Taste Map</h2>
+  <div class="taste-map"></div>{% endif %}
+  <h2 class="album-section">Album Makeup</h2>
+  <div class="album-mix"></div>
+</div>{% endif %}
+{% if most_plays and page.bubbles %}<div class="album-bubbles" hidden>
   <h2 class="album-section">Crowd Match</h2>
   <div class="album-bubbles__picture"></div>
   <p class="album-note">Bigger bubbles = more plays.<span class="album-bubbles__rated" hidden> Darker bubbles = the more I liked the song.</span></p>
 </div>{% endif %}
 {% endif %}
-<script src="{{ '/assets/js/album-bubbles.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/album-charts.js' | relative_url }}" defer></script>
