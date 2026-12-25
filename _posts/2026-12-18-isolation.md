@@ -8,15 +8,15 @@ date: 2026-12-18 12:59:00
 categories: music
 cover: /assets/images/covers/isolation.jpg
 tags: []
-tier:
-favorite:
-least_favorite:
-hot_take:
+tier: S
+favorite: "Tyrant (feat. Jorja Smith)"
+least_favorite: "In My Dreams"
+hidden_gem: "Tomorrow"
 plays_date: December 2026
 tracks:
   - title: "Body Language - Intro"
     plays: 30466493
-    tier: A
+    tier: B
     comment:
   - title: "Miami (feat. BIA)"
     plays: 40148083

@@ -426,6 +426,63 @@ html {
   }
 }
 
+.album-key-more {
+  margin: 0 0 1em;
+  color: $muted-text-color;
+  font-size: 0.7rem;
+
+  summary {
+    cursor: pointer;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.7em 0.9em;
+    margin: 1em 0 1.5em;
+  }
+
+  dt,
+  dd {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  b {
+    color: $text-color;
+  }
+
+  .album-tier {
+    font-size: 0.65rem;
+  }
+}
+
+/* Crowd match: how often my taste agrees with the plays */
+.album-match[hidden] {
+  display: none !important;
+}
+
+.album-match--big {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+  max-width: 34em;
+  margin: 1.8em auto 0;
+
+  strong {
+    font-size: 2.4rem;
+    line-height: 1;
+  }
+
+  p {
+    margin: 0;
+    color: $muted-text-color;
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+}
+
 .album-tier--album {
   margin: 0.4em 0 0.3em;
   font-size: 1.5rem;

@@ -234,6 +234,19 @@
     box.querySelector(".album-bubbles__rated").hidden = !rated;
   }
 
+  /* Crowd match: of all pairs of songs I put in different tiers, how often the one I like more has more plays */
+  function crowdMatch(tracks) {
+    var order = "FDCBAS", pairs = 0, agree = 0;
+    tracks.forEach(function (a, i) {
+      tracks.slice(i + 1).forEach(function (b) {
+        if (!a.tier || !b.tier || a.tier === b.tier || a.plays === b.plays) return;
+        pairs++;
+        if ((order.indexOf(a.tier) > order.indexOf(b.tier)) === (a.plays > b.plays)) agree++;
+      });
+    });
+    return pairs < 5 ? null : Math.round(100 * agree / pairs);
+  }
+
   function start() {
     var head = document.querySelector(".album-head"), box = document.querySelector(".album-bubbles");
     if (!head) return;
@@ -242,6 +255,14 @@
       var plays = Number(li.dataset.plays);
       if (plays > 0) tracks.push({ number: i + 1, title: li.dataset.title, plays: plays, tier: li.dataset.tier });
     });
+
+    var match = crowdMatch(tracks);
+    if (match !== null) {
+      document.querySelectorAll(".album-match").forEach(function (e) {
+        e.querySelector("strong").textContent = match + "%";
+        e.hidden = false;
+      });
+    }
 
     function show(color) {
       document.querySelectorAll(".album-tier").forEach(function (letter) {
