@@ -478,9 +478,9 @@
     return "An album of " + most.replace("”", ".”") + " Words like " + most + " come up " + (times < 1.75 ? "a bit more" : "about " + Math.round(times) + " times as") + " often " + (times < 1.75 ? "than" : "as") + " words like " + least.replace("”", ".”");
   }
   function tenseVerdict(t) {
-    var order = [["Looking back", "looking back", t.past || 0], ["Living in the moment", "living in the moment", t.present || 0], ["Looking ahead", "looking ahead", t.future || 0]].sort(function (a, b) { return b[2] - a[2]; });
-    var close = order[1][2] < order[2][2] * 1.1;
-    return order[0][0] + (close ? "." : ", with more " + order[1][1] + " than " + order[2][1] + ".");
+    var order = [["past", t.past || 0], ["present", t.present || 0], ["future", t.future || 0]].sort(function (a, b) { return b[1] - a[1]; });
+    var close = order[1][1] < order[2][1] * 1.1;
+    return "Mostly the " + order[0][0] + (close ? "." : ", with more about the " + order[1][0] + " than the " + order[2][0] + ".");
   }
 
   /* above the line = more intense sounds than the album's average, below = calmer */
