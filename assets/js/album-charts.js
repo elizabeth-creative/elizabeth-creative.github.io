@@ -302,16 +302,26 @@
       left = Math.max.apply(null, names.map(function (n, i) { return textWidth(n, size) * 0.66 + 2 - i * step; }).concat(40));
     }
     step = (width - left - 14) / Math.max(1, tracks.length - 1);
-    var r = Math.min(10, step * 0.36);
     function x(i) { return left + i * step; }
     function y(tier) { return 14 + ORDER.indexOf(tier) * 34; }
     var pic = tierGrid(width, y("F") + 24 + longest * 0.77, y, "My tier for each song, in album order");
-    pic.appendChild(svg("polyline", {
-      fill: "none", stroke: shade(color, 10), "stroke-width": 2, "stroke-linejoin": "round",
-      points: tracks.map(function (t, i) { return x(i) + "," + y(t.tier); }).join(" ")
-    }));
+    /* one smooth line through every song, with the album's color fading out below it */
+    var deep = shade(color, 10), line = "M" + x(0) + " " + y(tracks[0].tier);
+    tracks.slice(1).forEach(function (t, i) {
+      var middle = (x(i) + x(i + 1)) / 2;
+      line += "C" + [middle, y(tracks[i].tier), middle, y(t.tier), x(i + 1), y(t.tier)].join(" ");
+    });
+    var fade = svg("linearGradient", { id: "album-flow-fade", x1: 0, y1: 0, x2: 0, y2: 1 });
+    fade.appendChild(svg("stop", { offset: 0, "stop-color": deep, "stop-opacity": 0.55 }));
+    fade.appendChild(svg("stop", { offset: 1, "stop-color": deep, "stop-opacity": 0.04 }));
+    pic.appendChild(fade);
+    pic.appendChild(svg("path", { d: line + "L" + x(tracks.length - 1) + " " + y("F") + "L" + x(0) + " " + y("F") + "Z", fill: "url(#album-flow-fade)" }));
+    pic.appendChild(svg("path", { d: line, fill: "none", stroke: deep, "stroke-width": 2.5, "stroke-linecap": "round" }));
     tracks.forEach(function (t, i) {
-      pic.appendChild(dot(t, x(i), y(t.tier), r, color));
+      /* invisible column, so hovering anywhere above a song shows its name and tier */
+      var hover = svg("rect", { x: x(i) - step / 2, y: 0, width: step, height: y("F"), fill: "transparent" });
+      hover.appendChild(svg("title", {}, t.title + ", " + t.tier + " tier"));
+      pic.appendChild(hover);
       pic.appendChild(svg("text", { transform: "translate(" + (x(i) + 4) + "," + (y("F") + 20) + ") rotate(-50)", "text-anchor": "end", "font-size": size, fill: "#494e52" }, names[i]));
     });
     box.appendChild(pic);
