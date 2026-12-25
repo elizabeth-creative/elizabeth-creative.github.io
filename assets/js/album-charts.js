@@ -391,23 +391,34 @@
     return Math.max.apply(null, tracks.map(function (t) { return textWidth(shortName(t.title), size); })) * 0.77 + 22;
   }
 
-  /* one row per motif, one square per song: dark = a big part of the song, light = touched on */
-  function motifGrid(box, motifs, tracks, color) {
-    var width = box.clientWidth, small = width < 500, size = small ? 10.5 : 12.5, names = small ? 9.5 : 11;
-    var left = small ? Math.max(0, textWidth(shortName(tracks[0].title), names) * 0.66 - 10) : Math.max.apply(null, motifs.map(function (m) { return textWidth(m.name, size); })) + 20;
-    var step = (width - left) / tracks.length, high = small ? 20 : 30, row = small ? 40 : 32, bottom = motifs.length * row;
-    var pic = svg("svg", { viewBox: "0 0 " + width + " " + (bottom + namesHeight(tracks, names)), role: "img", "aria-label": "Which songs share each motif", "font-family": FONT });
-    motifs.forEach(function (m, k) {
-      var y = k * row + (small ? 17 : 0);
-      pic.appendChild(svg("text", { x: 0, y: small ? k * row + 8 : y + high / 2, "dominant-baseline": "central", "font-size": size, "font-weight": 700, fill: "#3d4144" }, m.name));
-      tracks.forEach(function (t, i) {
-        var big = (m.big || []).indexOf(t.title) >= 0, some = (m.touched || []).indexOf(t.title) >= 0;
-        var cell = svg("rect", { x: left + i * step + 1, y: y, width: step - 2, height: high, rx: 2, fill: big ? shade(color, 10) : some ? shade(color, 3.8) : "#f3f4f5" });
-        cell.appendChild(svg("title", {}, shortName(t.title) + (big ? ": a big part of the song" : some ? ": touched on" : "")));
-        pic.appendChild(cell);
-      });
+  /* one smooth line through each song's Tone score, in album order */
+  function emotionalArc(box, tracks, color) {
+    var width = box.clientWidth, small = width < 500, size = small ? 10.5 : 12.5, names = small ? 9.5 : 11, height = 190, left = small ? 58 : 74;
+    var step = (width - left - 14) / Math.max(1, tracks.length - 1), deep = shade(color, 10);
+    var pic = svg("svg", { viewBox: "0 0 " + width + " " + (height + namesHeight(tracks, names)), role: "img", "aria-label": "How positive or negative each song is, in album order", "font-family": FONT });
+    function x(i) { return left + i * step; }
+    function y(tone) { return 14 + (100 - tone) / 100 * (height - 28); }
+    [100, 50, 0].forEach(function (v) { pic.appendChild(svg("line", { x1: left - 6, x2: width, y1: y(v), y2: y(v), stroke: "#e6e8ea" })); });
+    [["Positive", 100], ["Negative", 0]].forEach(function (l) {
+      pic.appendChild(svg("text", { x: 0, y: y(l[1]), "dominant-baseline": "central", "font-size": size, "font-weight": 700, fill: "#3d4144" }, l[0]));
     });
-    tracks.forEach(function (t, i) { pic.appendChild(slanted(left + (i + 0.5) * step, bottom + 13, t.title, names)); });
+    var line = "M" + x(0) + " " + y(tracks[0].tone);
+    tracks.slice(1).forEach(function (t, i) {
+      var middle = (x(i) + x(i + 1)) / 2;
+      line += "C" + [middle, y(tracks[i].tone), middle, y(t.tone), x(i + 1), y(t.tone)].join(" ");
+    });
+    var fade = svg("linearGradient", { id: "emotional-arc-fade", x1: 0, y1: 0, x2: 0, y2: 1 });
+    fade.appendChild(svg("stop", { offset: 0, "stop-color": deep, "stop-opacity": 0.55 }));
+    fade.appendChild(svg("stop", { offset: 1, "stop-color": deep, "stop-opacity": 0.04 }));
+    pic.appendChild(fade);
+    pic.appendChild(svg("path", { d: line + "L" + x(tracks.length - 1) + " " + y(0) + "L" + x(0) + " " + y(0) + "Z", fill: "url(#emotional-arc-fade)" }));
+    pic.appendChild(svg("path", { d: line, fill: "none", stroke: deep, "stroke-width": 2.5, "stroke-linecap": "round" }));
+    tracks.forEach(function (t, i) {
+      var hover = svg("rect", { x: x(i) - step / 2, y: 0, width: step, height: height, fill: "transparent" });
+      hover.appendChild(svg("title", {}, shortName(t.title) + ": " + t.tone + " out of 100"));
+      pic.appendChild(hover);
+      pic.appendChild(slanted(x(i), height + 8, t.title, names));
+    });
     box.appendChild(pic);
   }
 
@@ -457,7 +468,7 @@
     var total = (t.past || 0) + (t.present || 0) + (t.future || 0), who = data.pronouns || {};
     function share(n, all) { return Math.round((n || 0) / all * 100) + "%"; }
     var words = (who.i || 0) + (who.they || 0) + (who.you || 0) + (who.we || 0);
-    var sounds = tracks.filter(function (s) { return s.intensity > 0; });
+    var sounds = tracks.filter(function (s) { return s.intensity > 0; }), toned = tracks.filter(function (s) { return s.tone !== null; });
     function fill(name, ready, drawIt) {
       var target = box.querySelector(name);
       if (!target || !ready) return;
@@ -465,7 +476,7 @@
       drawIt(target);
     }
     box.hidden = false;
-    fill(".album-motifs", data.motifs && tracks.length, function (e) { motifGrid(e, data.motifs, tracks, color); });
+    fill(".album-tone", toned.length, function (e) { emotionalArc(e, toned, color); });
     /* from alone to together, dark to light */
     fill(".album-pronouns", words, function (e) {
       var ends = el("div", "split-bar__ends");
@@ -483,7 +494,7 @@
     if (!head) return;
     var all = [], tracks;
     document.querySelectorAll(".album-track").forEach(function (li, i) {
-      all.push({ number: i + 1, title: li.dataset.title, plays: Number(li.dataset.plays) || 0, tier: li.dataset.tier, intensity: Number(li.dataset.intensity) || 0 });
+      all.push({ number: i + 1, title: li.dataset.title, plays: Number(li.dataset.plays) || 0, tier: li.dataset.tier, intensity: Number(li.dataset.intensity) || 0, tone: li.dataset.tone ? Number(li.dataset.tone) : null });
     });
     tracks = all.filter(function (t) { return t.plays > 0; });
     var graded = all.filter(function (t) { return ORDER.indexOf(t.tier) >= 0; });

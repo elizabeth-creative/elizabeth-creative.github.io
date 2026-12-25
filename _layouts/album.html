@@ -36,7 +36,7 @@ layout: single
 {% if most_plays %}<p class="album-bars-key"{% if page.plays_date %} title="Plays from {{ page.plays_date }}"{% endif %}>Bars = plays</p>{% endif %}
 <ol class="album-tracks">
   {% for track in page.tracks %}
-  <li class="album-track" data-title="{{ track.title | escape }}" data-plays="{{ track.plays }}" data-tier="{{ track.tier | upcase }}" data-intensity="{{ track.intensity }}">
+  <li class="album-track" data-title="{{ track.title | escape }}" data-plays="{{ track.plays }}" data-tier="{{ track.tier | upcase }}" data-intensity="{{ track.intensity }}" data-tone="{{ track.tone }}">
     <span class="album-track__number">{{ forloop.index }}</span>
     <span class="album-track__title">{{ track.title }}</span>
     <span class="album-track__side">
@@ -64,10 +64,12 @@ layout: single
 </div>{% endif %}
 {% endif %}
 {% assign intensity = page.tracks | map: "intensity" | compact | first %}
-{% if page.motifs or page.pronouns or page.tense or intensity %}<div class="album-lyrics" hidden>
-  <script type="application/json" class="album-lyrics__data">{"motifs": {{ page.motifs | jsonify }}, "pronouns": {{ page.pronouns | jsonify }}, "tense": {{ page.tense | jsonify }}}</script>
-  {% if page.motifs %}<h2 class="album-section">Motifs</h2>
-  <div class="album-motifs"></div>{% endif %}
+{% assign tone = page.tracks | map: "tone" | compact | first %}
+{% if tone or page.pronouns or page.tense or intensity %}<div class="album-lyrics" hidden>
+  <script type="application/json" class="album-lyrics__data">{"pronouns": {{ page.pronouns | jsonify }}, "tense": {{ page.tense | jsonify }}}</script>
+  {% if tone %}<h2 class="album-section">Emotional Arc</h2>
+  <p class="album-lyrics__note">Does the album get happier or darker as it goes? Each song’s lyrics were scored with LIWC-22, a text analysis program. Its Tone score weighs positive words against negative ones, from 0 (most negative) to 100 (most positive), with 50 as an even balance.</p>
+  <div class="album-tone"></div>{% endif %}
   {% if page.pronouns %}<h2 class="album-section">Alone or Together</h2>
   <p class="album-lyrics__note">Is this an album of “I” or an album of “we”? The pronouns in the lyrics show how solitary or connected it is. People who feel less lonely tend to say “we” more (<a href="https://doi.org/10.1038/s44184-022-00014-7">Liu et al., 2022</a>).</p>
   <div class="album-pronouns"></div>{% endif %}
