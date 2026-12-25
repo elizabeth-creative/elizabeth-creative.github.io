@@ -106,41 +106,79 @@
     return lab(c)[0] < 58 ? "#fff" : "#1d1f21";
   }
 
-  /* ---------- layout ---------- */
-  function pack(tracks) {
-    var most = Math.max.apply(null, tracks.map(function (t) { return t.plays; })), out = [];
-    tracks.forEach(function (t) { t.r = Math.max(9, 95 * Math.sqrt(t.plays / most)); });
-    tracks.slice().sort(function (a, b) { return b.r - a.r; }).forEach(function (o) {
-      if (!out.length) { o.x = o.y = 0; out.push(o); return; }
-      var best = null;
-      out.forEach(function (q) {
-        for (var a = 0; a < 360; a += 3) {
-          var d = q.r + o.r + 3;
-          var x = q.x + d * Math.cos(a * Math.PI / 180), y = q.y + d * Math.sin(a * Math.PI / 180);
-          if (!out.every(function (z) { return Math.hypot(z.x - x, z.y - y) >= z.r + o.r + 2.9; })) continue;
-          var score = Math.hypot(x * 0.6 - 40, y * 1.25);
-          if (!best || score < best.score) best = { x: x, y: y, score: score };
-        }
-      });
-      o.x = best.x; o.y = best.y; out.push(o);
-    });
-    return out;
+  /* ---------- layout (in real pixels, so titles stay readable on phones) ---------- */
+  var pen = document.createElement("canvas").getContext("2d");
+  var FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif";
+  function textWidth(text, size) {
+    pen.font = "600 " + size + "px " + FONT;
+    return pen.measureText(text).width;
   }
-
-  /* The song's name if it fits in the bubble, otherwise its track number */
-  function label(t) {
-    var name = t.title.replace(/\s*[(\[](feat|ft|with)\b.*$/i, "").replace(/\s+-\s+.*$/, "");
+  function wrap(text, size, max) {
     var lines = [];
-    name.split(/\s+/).forEach(function (w) {
+    text.split(/\s+/).forEach(function (w) {
       var last = lines.length - 1;
-      if (last >= 0 && (lines[last] + " " + w).length <= 11) lines[last] += " " + w;
+      if (last >= 0 && (w === "-" || textWidth(lines[last] + " " + w, size) <= max)) lines[last] += " " + w;
       else lines.push(w);
     });
-    var fits = lines.every(function (l, i) {
-      var y = (Math.abs(i - (lines.length - 1) / 2) + 0.5) * 17;
-      return y < t.r && l.length * 4.1 < Math.sqrt(t.r * t.r - y * y) - 4;
+    return lines;
+  }
+
+  /* Title inside the bubble if it fits, otherwise underneath. Features are left off here; the track list has them. */
+  function label(t) {
+    var name = t.title.replace(/\s*[(\[](feat|ft|with)\b.*$/i, "");
+    for (var size = 15; size >= 10; size--) {
+      for (var max = t.r * 1.8; max > t.r * 0.8; max -= 4) {
+        var lines = wrap(name, size, max), line = size * 1.2;
+        var fits = lines.every(function (l, i) {
+          var y = (Math.abs(i - (lines.length - 1) / 2) + 0.4) * line;
+          return y < t.r && textWidth(l, size) / 2 < Math.sqrt(t.r * t.r - y * y) - 3;
+        });
+        if (fits) return { inside: true, lines: lines, size: size, line: line };
+      }
+    }
+    var under = wrap(name, 11, 88);
+    return {
+      inside: false, lines: under, size: 11, line: 13, height: under.length * 13 + 3,
+      width: Math.max.apply(null, under.map(function (l) { return textWidth(l, 11); }))
+    };
+  }
+
+  /* Place the biggest songs first, each as close to the middle as it can get */
+  function pack(tracks, width) {
+    var most = Math.max.apply(null, tracks.map(function (t) { return t.plays; }));
+    var big = Math.min(112, width * 0.2), pad = 5, out = [];
+    function circleHitsBox(c, b) {
+      var dx = Math.max(b.x - b.w / 2 - c.x, 0, c.x - b.x - b.w / 2), dy = Math.max(b.y - c.y, 0, c.y - b.y - b.h);
+      return dx * dx + dy * dy < (c.r + pad) * (c.r + pad);
+    }
+    function box(o, x, y) { return o.label.inside ? null : { x: x, y: y + o.r + 3, w: o.label.width, h: o.label.height }; }
+    tracks.forEach(function (t) {
+      t.r = Math.max(5, big * Math.sqrt(t.plays / most));
+      t.label = label(t);
+      t.half = t.label.inside ? t.r : Math.max(t.r, t.label.width / 2);
     });
-    return fits ? { lines: lines, size: 14 } : { lines: [String(t.number)], size: Math.min(14, t.r * 0.95) };
+    tracks.slice().sort(function (a, b) { return b.r - a.r; }).forEach(function (o) {
+      var best = null, side = width / 2 - o.half - 2;
+      for (var reach = width; !best; reach *= 2) {
+        for (var y = -reach; y <= reach; y += 4) {
+          for (var x = -side; x <= side; x += 4) {
+            var score = x * x * 0.45 + (y + (o.label.inside ? 0 : o.label.height / 2)) * (y + (o.label.inside ? 0 : o.label.height / 2));
+            if (best && score >= best.score) continue;
+            var c = { x: x, y: y, r: o.r }, mine = box(o, x, y);
+            var free = out.every(function (q) {
+              if (Math.hypot(q.x - x, q.y - y) < q.r + o.r + pad) return false;
+              if (q.box && circleHitsBox(c, q.box)) return false;
+              if (mine && circleHitsBox(q, mine)) return false;
+              return !(mine && q.box && Math.abs(mine.x - q.box.x) < (mine.w + q.box.w) / 2 + 7 && mine.y < q.box.y + q.box.h + 3 && q.box.y < mine.y + mine.h + 3);
+            });
+            if (free) best = { x: x, y: y, score: score };
+          }
+        }
+      }
+      o.x = best.x; o.y = best.y; o.box = box(o, best.x, best.y);
+      out.push(o);
+    });
+    return out;
   }
 
   function svg(tag, attrs, text) {
@@ -153,19 +191,21 @@
   function draw(box, tracks, colors) {
     var rated = tracks.some(function (t) { return t.rating !== null; });
     function edge(fn, pick) { return pick.apply(null, tracks.map(fn)); }
-    var out = pack(tracks);
-    var x0 = edge(function (t) { return t.x - t.r; }, Math.min) - 2, x1 = edge(function (t) { return t.x + t.r; }, Math.max) + 2;
-    var y0 = edge(function (t) { return t.y - t.r; }, Math.min) - 2, y1 = edge(function (t) { return t.y + t.r; }, Math.max) + 2;
+    box.hidden = false;
+    var out = pack(tracks, Math.min(box.clientWidth, 640));
+    var x0 = edge(function (t) { return t.x - t.half; }, Math.min) - 2, x1 = edge(function (t) { return t.x + t.half; }, Math.max) + 2;
+    var y0 = edge(function (t) { return t.y - t.r; }, Math.min) - 2, y1 = edge(function (t) { return t.box ? t.box.y + t.box.h : t.y + t.r; }, Math.max) + 2;
     var pic = svg("svg", { viewBox: [x0, y0, x1 - x0, y1 - y0].join(" "), role: "img", "aria-label": "Songs as bubbles, sized by plays" + (rated ? " and colored by rating" : "") });
-    pic.style.maxWidth = (x1 - x0) * 1.25 + "px";
+    pic.style.maxWidth = x1 - x0 + "px";
     out.forEach(function (t, i) {
       var tier = TIERS.findIndex(function (x) { return t.rating >= x[0]; });
       var fill = !rated ? colors[i % 4] : t.rating === null ? "#dfe2e4" : colors[tier];
-      var g = svg("g", {}), l = label(t);
+      var g = svg("g", {}), l = t.label;
       g.appendChild(svg("title", {}, t.title + (t.rating !== null ? ", " + t.rating + "/10" : "")));
       g.appendChild(svg("circle", { cx: t.x, cy: t.y, r: t.r, fill: fill }));
       l.lines.forEach(function (line, n) {
-        g.appendChild(svg("text", { x: t.x, y: t.y + (n - (l.lines.length - 1) / 2) * 17, "font-size": l.size, "font-weight": 600, fill: textOn(fill), "text-anchor": "middle", "dominant-baseline": "central" }, line));
+        var y = l.inside ? t.y + (n - (l.lines.length - 1) / 2) * l.line : t.box.y + (n + 0.5) * l.line;
+        g.appendChild(svg("text", { x: t.x, y: y, "font-size": l.size, "font-weight": 600, "font-family": FONT, fill: l.inside ? textOn(fill) : "#3d4144", "text-anchor": "middle", "dominant-baseline": "central" }, line));
       });
       pic.appendChild(g);
     });
@@ -184,7 +224,6 @@
         key.appendChild(item);
       });
     }
-    box.hidden = false;
   }
 
   function start() {
@@ -197,12 +236,22 @@
     });
     if (!tracks.length) return;
     var img = new Image();
+    function show(colors) {
+      draw(box, tracks, colors);
+      var width = box.clientWidth, timer;
+      window.addEventListener("resize", function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          if (box.clientWidth !== width) { width = box.clientWidth; draw(box, tracks, colors); }
+        }, 200);
+      });
+    }
     img.onload = function () {
       var colors;
       try { colors = palette(img); } catch (e) { colors = FALLBACK; }
-      draw(box, tracks, colors);
+      show(colors);
     };
-    img.onerror = function () { draw(box, tracks, FALLBACK); };
+    img.onerror = function () { show(FALLBACK); };
     img.src = box.dataset.cover;
   }
 
