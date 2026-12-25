@@ -11,10 +11,11 @@ tags: []
 tier: S
 favorite: "Tyrant (feat. Jorja Smith)"
 least_favorite: "In My Dreams"
+favorite_feature: "Bootsy Collins"
 overrated: "None"
-underrated: "Tomorrow"
+underrated: "Killer"
 plays_date: December 2026
-lyric_color: "#c8202f"
+lyric_color: "#e3b322"
 tracks:
   - title: "Body Language - Intro"
     plays: 30466493
@@ -84,7 +85,7 @@ tracks:
     comment:
   - title: "Coming Home - Interlude"
     plays: 20307833
-    tier: F
+    tier: D
     intensity: 43
     tone: 95
     comment:
@@ -96,7 +97,7 @@ tracks:
     comment:
   - title: "Feel Like A Fool"
     plays: 30524424
-    tier: D
+    tier: C
     intensity: 33
     tone: 6
     comment:

@@ -21,6 +21,7 @@ layout: single
     {% if page.rating %}<span class="album-stars" role="img" aria-label="{{ page.rating }} out of 10 stars">★★★★★★★★★★<span class="album-stars__fill" style="width: {{ page.rating | times: 10 }}%">★★★★★★★★★★</span></span>{% endif %}
     {% if page.favorite %}<p class="album-head__fact"><span>Favorite</span> {{ page.favorite }}</p>{% endif %}
     {% if page.least_favorite %}<p class="album-head__fact"><span>Least favorite</span> {{ page.least_favorite }}</p>{% endif %}
+    {% if page.favorite_feature %}<p class="album-head__fact"><span>Favorite feature</span> {{ page.favorite_feature }}</p>{% endif %}
     {% if page.underrated %}<p class="album-head__fact"><span>Underrated</span> {{ page.underrated }}</p>{% endif %}
     {% if page.overrated %}<p class="album-head__fact"><span>Overrated</span> {{ page.overrated }}</p>{% endif %}
     <p class="album-head__fact album-match" hidden><span>Crowd match</span> <strong></strong></p>
@@ -61,7 +62,7 @@ layout: single
   <p class="album-lyrics__note">This follows my own ratings from the first song to the last.</p>
   <div class="album-flow"></div>
   {% if most_plays %}<h2 class="album-section">Taste Map: Do my favorites match everyone else’s?</h2>
-  <p class="album-lyrics__note">This compares my ratings with how many plays each song has.</p>
+  <p class="album-lyrics__note">This compares my ratings with how many plays each song has, as a proxy for popularity.</p>
   <div class="taste-map"></div>{% endif %}
 </div>{% endif %}
 {% if most_plays and page.bubbles %}<div class="album-bubbles" hidden>

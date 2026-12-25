@@ -394,7 +394,7 @@
   /* each song's Tone score, 0 to 100, as a dot on a stem */
   function emotionalArc(box, tracks, color) {
     var width = box.clientWidth, small = width < 500, size = small ? 10.5 : 12.5, names = small ? 9.5 : 11, height = 210, left = small ? 58 : 74;
-    var step = (width - left) / tracks.length, deep = shade(color, 10), r = Math.min(14, step / 2 - 0.5), bottom = height - 16, top = 16;
+    var step = (width - left) / tracks.length, r = Math.min(14, step / 2 - 0.5), bottom = height - 16, top = 16;
     var pic = svg("svg", { viewBox: "0 0 " + width + " " + (height + namesHeight(tracks, names)), role: "img", "aria-label": "How positive or negative each song is, in album order", "font-family": FONT });
     function y(tone) { return bottom - tone / 100 * (bottom - top); }
     [100, 50, 0].forEach(function (v) { pic.appendChild(svg("line", { x1: left - 6, x2: width, y1: y(v), y2: y(v), stroke: "#e6e8ea" })); });
@@ -404,16 +404,16 @@
     tracks.forEach(function (t, i) {
       var x = left + (i + 0.5) * step, g = svg("g", {});
       g.appendChild(svg("title", {}, shortName(t.title) + ": " + t.tone + " out of 100"));
-      g.appendChild(svg("line", { x1: x, x2: x, y1: bottom, y2: y(t.tone), stroke: deep, "stroke-width": 3 }));
-      g.appendChild(svg("circle", { cx: x, cy: y(t.tone), r: r, fill: deep }));
-      if (r >= 7) g.appendChild(svg("text", { x: x, y: y(t.tone), "text-anchor": "middle", "dominant-baseline": "central", "font-size": Math.min(11, r * 0.95), "font-weight": 700, fill: textOn(deep) }, String(t.tone)));
+      g.appendChild(svg("line", { x1: x, x2: x, y1: bottom, y2: y(t.tone), stroke: color, "stroke-width": 3 }));
+      g.appendChild(svg("circle", { cx: x, cy: y(t.tone), r: r, fill: color }));
+      if (r >= 7) g.appendChild(svg("text", { x: x, y: y(t.tone), "text-anchor": "middle", "dominant-baseline": "central", "font-size": Math.min(11, r * 0.95), "font-weight": 700, fill: textOn(color) }, String(t.tone)));
       pic.appendChild(g);
       pic.appendChild(slanted(x, height + 8, t.title, names));
     });
     box.appendChild(pic);
   }
 
-  /* LIWC-22's narrative arc: the album in five equal parts (red line) over a simplified typical story (gray) */
+  /* LIWC-22's narrative arc: the album in five equal parts (colored line) over a simplified typical story (gray) */
   var STORY = [
     ["Setting the scene", "Who, where and when", "scene", [100, 45, 20, 15, 15]],
     ["Moving the plot", "Things happening", "plot", [0, 50, 80, 95, 100]],
@@ -433,7 +433,7 @@
       part.appendChild(el("b", "", s[0]));
       part.appendChild(el("small", "", s[1]));
       pic.appendChild(svg("path", { d: curve(s[3]) + "L246 100L14 100Z", fill: "#e4e7e9" }));
-      pic.appendChild(svg("path", { d: curve(arc[s[2]]), fill: "none", stroke: shade(color, 10), "stroke-width": 3, "stroke-linecap": "round" }));
+      pic.appendChild(svg("path", { d: curve(arc[s[2]]), fill: "none", stroke: color, "stroke-width": 3, "stroke-linecap": "round" }));
       pic.appendChild(svg("text", { x: 14, y: 115, "font-size": 10, fill: "#646769" }, "Start"));
       pic.appendChild(svg("text", { x: 246, y: 115, "text-anchor": "end", "font-size": 10, fill: "#646769" }, "End"));
       part.appendChild(pic);
@@ -448,7 +448,7 @@
     box.appendChild(below);
     parts = parts.filter(function (p) { return p[1]; });
     parts.forEach(function (p) {
-      var part = el("span"), fill = shade(color, 10);
+      var part = el("span"), fill = color;
       part.style.flexGrow = p[1];
       part.style.background = fill;
       part.style.color = textOn(fill);
@@ -475,7 +475,7 @@
     });
     tracks.forEach(function (t, i) {
       var up = (t.intensity - average) * scale;
-      pic.appendChild(svg("rect", { x: left + i * step + 2, y: up > 0 ? height / 2 - up : height / 2, width: Math.max(1, step - 4), height: Math.max(1.5, Math.abs(up)), rx: 2, fill: shade(color, 10) }));
+      pic.appendChild(svg("rect", { x: left + i * step + 2, y: up > 0 ? height / 2 - up : height / 2, width: Math.max(1, step - 4), height: Math.max(1.5, Math.abs(up)), rx: 2, fill: color }));
       pic.appendChild(slanted(left + (i + 0.5) * step, height + 14, t.title, names));
     });
     pic.appendChild(svg("line", { x1: left, x2: width, y1: height / 2, y2: height / 2, stroke: "#aeb4b8" }));
@@ -498,7 +498,7 @@
     fill(".album-tone", toned.length, function (e) { emotionalArc(e, toned, color); });
     fill(".album-arc", data.arc, function (e) {
       var key = box.querySelector(".album-arc__key i");
-      if (key) key.style.background = shade(color, 10);
+      if (key) key.style.background = color;
       narrativeArc(e, data.arc, color);
     });
     fill(".album-pronouns", words, function (e) {
@@ -561,9 +561,9 @@
     img.onload = function () {
       var colors;
       try { colors = coverColors(img); } catch (e) { colors = [FALLBACK, FALLBACK]; }
-      show(chosen || colors[0], chosenLyric || colors[1]);
+      show(chosen || colors[0], chosenLyric ? hex(chosenLyric) : shade(colors[1], 10));
     };
-    img.onerror = function () { show(chosen || FALLBACK, chosenLyric || FALLBACK); };
+    img.onerror = function () { show(chosen || FALLBACK, chosenLyric ? hex(chosenLyric) : shade(FALLBACK, 10)); };
     img.src = head.dataset.cover;
   }
 

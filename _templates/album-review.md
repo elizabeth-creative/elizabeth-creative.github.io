@@ -16,6 +16,7 @@ tags: []
 tier: # the whole album: S, A, B, C, D or F
 favorite:
 least_favorite:
+favorite_feature: # optional: the guest artist I liked most
 overrated: # a song title, or "None"
 underrated: # a song title, or "None"
 plays_date: December 2026
