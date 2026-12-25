@@ -92,7 +92,7 @@ layout: single
   <div class="album-tense"></div>{% endif %}
 </div>{% endif %}
 {% if page.colors %}<h2 class="album-section">Colors from the Lyrics’ Imagery</h2>
-<p class="album-lyrics__note">Each color comes from a word in the lyrics.</p>
+<p class="album-lyrics__note">Each color comes from a word or phrase mentioned in the lyrics.</p>
 <ul class="lyric-colors">
   {% for color in page.colors %}<li{% if color.shade == "rainbow" %} class="lyric-colors__rainbow"{% else %} style="background-color: {{ color.shade }}"{% endif %} title="{{ color.word | escape }} ({{ color.song | escape }})"><span>{{ color.word }}</span></li>
   {% endfor %}
