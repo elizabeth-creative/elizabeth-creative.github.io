@@ -132,4 +132,8 @@ colors:
   - {word: "kaleidoscope", shade: "rainbow", song: "Tyrant"}
 ---
 
-Write your review here.
+This is easily my favorite Kali Uchis album, and the one I find to be the most interesting and unique in its tracklist. It carried in 2018 and it carries now. I kind of miss when her songs sounded like this and had this ambitious, almost gritty feel to them.
+
+Back in 2018, Your Teeth In My Neck, After The Storm, Tyrant, and Nuestro Planeta were my only favorites, and years later I can come back to this and have new favorites like Tomorrow and Killer. Feel Like A Fool has a great Amy Winehouse feel to it. Every feature from Steve Lacy to Bootsy was such a strength on the album. Only BIA's verse on Miami didn't do it for me, and it's the only reason Miami isn't an A in my book. Even Body Language, for being an intro, felt strong and standalone.
+
+The art for this era is also fantastic, and I love both the brown and blonde versions of her cover.
