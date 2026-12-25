@@ -34,7 +34,7 @@ layout: single
 <h2 class="album-section">Tracks</h2>
 {% assign graded = page.tracks | map: "tier" | compact | first %}
 {% if graded %}{% include tier-key.html %}{% endif %}
-{% if most_plays %}<p class="album-bars-key"{% if page.plays_date %} title="Plays from {{ page.plays_date }}"{% endif %}>Bars = Spotify plays. + = off the chart.</p>{% endif %}
+{% if most_plays %}<p class="album-bars-key"{% if page.plays_date %} title="Plays from {{ page.plays_date }}"{% endif %}>Bars = plays</p>{% endif %}
 <ol class="album-tracks">
   {% for track in page.tracks %}
   <li class="album-track" data-title="{{ track.title | escape }}" data-plays="{{ track.plays }}" data-tier="{{ track.tier | upcase }}">

@@ -335,7 +335,7 @@
       if (m) attach(letter, m, letter.textContent + " tier");
     });
     document.querySelectorAll(".album-match:not([hidden]) strong").forEach(function (number) {
-      attach(number, { name: "Crowd match", text: "How often the songs I rank higher also have more Spotify plays. 50% is a coin flip." }, number.textContent);
+      attach(number, { name: "Crowd match", text: "How often the songs I rank higher also have more plays. 50% is a coin flip." }, number.textContent);
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
   }
