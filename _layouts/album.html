@@ -18,7 +18,6 @@ layout: single
     {% if page.rating %}<span class="album-stars" role="img" aria-label="{{ page.rating }} out of 10 stars">★★★★★★★★★★<span class="album-stars__fill" style="width: {{ page.rating | times: 10 }}%">★★★★★★★★★★</span></span>{% endif %}
     {% if page.favorite %}<p class="album-head__fact"><span>Favorite</span> {{ page.favorite }}</p>{% endif %}
     {% if page.least_favorite %}<p class="album-head__fact"><span>Least favorite</span> {{ page.least_favorite }}</p>{% endif %}
-    {% if most_plays %}{% for track in page.tracks %}{% if track.plays == most_plays %}<p class="album-head__fact"><span>Most played</span> {{ track.title }}</p>{% endif %}{% endfor %}{% endif %}
     {% if page.underrated %}<p class="album-head__fact"><span>Underrated</span> {{ page.underrated }}</p>{% endif %}
     {% if page.overrated %}<p class="album-head__fact"><span>Overrated</span> {{ page.overrated }}</p>{% endif %}
     <p class="album-head__fact album-match" hidden><span>Crowd match</span> <strong></strong></p>
