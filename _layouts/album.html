@@ -1,7 +1,14 @@
 ---
 layout: single
 ---
-{% assign most_plays = page.tracks | map: "plays" | compact | sort | last %}
+{% assign plays = page.tracks | map: "plays" | compact | sort %}
+{% assign most_plays = plays | last %}
+{% comment %} A full popularity bar is 4.5 times the album's middle song; bigger hits get a "+". {% endcomment %}
+{% if most_plays %}
+{% assign middle = plays.size | divided_by: 2 %}
+{% assign full_bar = plays[middle] | times: 4.5 %}
+{% if full_bar > most_plays %}{% assign full_bar = most_plays %}{% endif %}
+{% endif %}
 <div class="album-head" data-cover="{{ page.cover | relative_url }}" data-color="{{ page.bubble_color }}">
   {% if page.cover %}<img class="album-head__cover" src="{{ page.cover | relative_url }}" alt="{{ page.title | escape }} album cover">{% endif %}
   <div>
@@ -27,6 +34,7 @@ layout: single
 <h2 class="album-section">Tracks</h2>
 {% assign graded = page.tracks | map: "tier" | compact | first %}
 {% if graded %}{% include tier-key.html %}{% endif %}
+{% if most_plays %}<p class="album-bars-key"{% if page.plays_date %} title="Plays from {{ page.plays_date }}"{% endif %}>Bars = Spotify plays. + = off the chart.</p>{% endif %}
 <ol class="album-tracks">
   {% for track in page.tracks %}
   <li class="album-track" data-title="{{ track.title | escape }}" data-plays="{{ track.plays }}" data-tier="{{ track.tier | upcase }}">
@@ -34,18 +42,17 @@ layout: single
     <span class="album-track__title">{{ track.title }}</span>
     <span class="album-track__side">
       {% if track.tier %}<span class="album-tier" role="img" aria-label="{{ track.tier | upcase }} tier">{{ track.tier | upcase }}</span>{% endif %}
-      {% if track.plays %}{% assign share = track.plays | times: 1.0 | divided_by: most_plays %}
-      <span class="album-pop" role="img" aria-label="Popularity: {{ share | times: 100 | round }}% of the plays of the album's most played track"><span class="album-pop__fill" style="width: {{ share | times: 100 }}%; width: calc(sqrt({{ share }}) * 100%)"></span></span>{% endif %}
+      {% if track.plays %}{% assign share = track.plays | times: 100.0 | divided_by: full_bar %}
+      <span class="album-pop{% if share > 100 %} album-pop--over{% endif %}" role="img" aria-label="Popularity: {% if share > 100 %}off the chart{% else %}{{ share | round }}% of a full bar{% endif %}"><span class="album-pop__fill" style="width: {% if share > 100 %}100{% else %}{{ share }}{% endif %}%"></span></span>{% endif %}
     </span>
     {% if track.comment %}<div class="album-track__comment">{{ track.comment | markdownify }}</div>{% endif %}
   </li>
   {% endfor %}
 </ol>
-{% if most_plays %}<p class="album-note">Bars show how popular each song is compared with the rest of the album, based on Spotify plays{% if page.plays_date %} in {{ page.plays_date }}{% endif %}. The scale is evened out so smaller songs stay visible.</p>
-<div class="album-bubbles" hidden>
-  <h2 class="album-section">Crowd match <span class="album-match" hidden><strong></strong></span></h2>
+{% if most_plays %}<div class="album-bubbles" hidden>
+  <h2 class="album-section">Crowd Match</h2>
   <div class="album-bubbles__picture"></div>
-  <p class="album-note">Bigger bubbles have more Spotify plays.<span class="album-bubbles__rated" hidden> The darker the bubble, the more I like the song.</span></p>
+  <p class="album-note">Bigger bubbles = more plays.<span class="album-bubbles__rated" hidden> Darker bubbles = the more I liked the song.</span></p>
 </div>{% endif %}
 {% endif %}
 <script src="{{ '/assets/js/album-bubbles.js' | relative_url }}" defer></script>
