@@ -464,6 +464,25 @@
     });
   }
 
+  /* one sentence under a graph that answers the question in its title */
+  function verdict(box, text) {
+    var line = el("p", "album-verdict");
+    line.appendChild(el("b", "", "Verdict:"));
+    line.appendChild(document.createTextNode(" " + text));
+    box.appendChild(line);
+  }
+  function togetherVerdict(who) {
+    var i = who.i || 0, we = who.we || 0, times = Math.max(i, we) / Math.max(1, Math.min(i, we));
+    var most = i > we ? "“I”" : "“we”", least = i > we ? "“we”" : "“I”";
+    if (times < 1.15) return "An even mix of “I” and “we.”";
+    return "An album of " + most.replace("”", ".”") + " Words like " + most + " come up " + (times < 1.75 ? "a bit more" : "about " + Math.round(times) + " times as") + " often " + (times < 1.75 ? "than" : "as") + " words like " + least.replace("”", ".”");
+  }
+  function tenseVerdict(t) {
+    var order = [["Looking back", "looking back", t.past || 0], ["Living in the moment", "living in the moment", t.present || 0], ["Looking ahead", "looking ahead", t.future || 0]].sort(function (a, b) { return b[2] - a[2]; });
+    var close = order[1][2] < order[2][2] * 1.1;
+    return order[0][0] + (close ? "." : ", with more " + order[1][1] + " than " + order[2][1] + ".");
+  }
+
   /* above the line = more intense sounds than the album's average, below = calmer */
   function soundBars(box, tracks, color) {
     var width = box.clientWidth, small = width < 500, size = small ? 10.5 : 12.5, names = small ? 9.5 : 11, height = small ? 170 : 200, left = small ? 46 : 58;
@@ -507,8 +526,9 @@
       ends.appendChild(el("b", "", "Together"));
       e.appendChild(ends);
       splitBar(e, [["I", who.i, share(who.i, words)], ["They", who.they, share(who.they, words)], ["You", who.you, share(who.you, words)], ["We", who.we, share(who.we, words)]], color);
+      verdict(e, togetherVerdict(who));
     });
-    fill(".album-tense", total, function (e) { splitBar(e, [["Past", t.past, share(t.past, total)], ["Present", t.present, share(t.present, total)], ["Future", t.future, share(t.future, total)]], color); });
+    fill(".album-tense", total, function (e) { splitBar(e, [["Past", t.past, share(t.past, total)], ["Present", t.present, share(t.present, total)], ["Future", t.future, share(t.future, total)]], color); verdict(e, tenseVerdict(t)); });
     fill(".album-sounds", sounds.length, function (e) { soundBars(e, sounds, color); });
   }
 
