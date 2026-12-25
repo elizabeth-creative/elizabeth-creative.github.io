@@ -2,7 +2,7 @@
 title: "Red Moon in Venus"
 artist: "Kali Uchis"
 year: 2023
-layout: review
+layout: album
 classes: wide
 date: 2026-12-18 12:56:00
 categories: music

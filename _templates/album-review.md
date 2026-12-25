@@ -5,11 +5,20 @@
 title: "Album Title"
 artist: "Artist Name"
 year: 2026
-layout: review
+layout: album
 classes: wide
 categories: music
 cover: /assets/images/covers/album-title.jpg
 tags: []
+# Ratings are out of 10. Anything left blank is not shown on the page.
+# favorite / least_favorite must match a track title below exactly.
+rating:
+favorite:
+least_favorite:
+tracks:
+  - title: "Track Title (feat. Someone)"
+    rating:
+    comment:
 ---
 
 Write your review here.

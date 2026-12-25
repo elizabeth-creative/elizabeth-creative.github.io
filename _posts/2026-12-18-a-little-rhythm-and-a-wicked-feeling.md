@@ -2,7 +2,7 @@
 title: "A Little Rhythm and a Wicked Feeling"
 artist: "Magdalena Bay"
 year: 2020
-layout: review
+layout: album
 classes: wide
 date: 2026-12-18 12:51:00
 categories: music

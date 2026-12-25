@@ -2,7 +2,7 @@
 title: "the girl of your dreams"
 artist: "Ashe"
 year: 2026
-layout: review
+layout: album
 classes: wide
 date: 2026-12-18 12:33:00
 categories: music

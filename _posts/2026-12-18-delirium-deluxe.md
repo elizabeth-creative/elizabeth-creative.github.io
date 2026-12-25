@@ -2,7 +2,7 @@
 title: "Delirium (Deluxe)"
 artist: "Ellie Goulding"
 year: 2015
-layout: review
+layout: album
 classes: wide
 date: 2026-12-18 12:17:00
 categories: music

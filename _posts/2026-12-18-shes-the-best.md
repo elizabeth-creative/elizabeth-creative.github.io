@@ -2,7 +2,7 @@
 title: "She's the Best"
 artist: "Troye Sivan"
 year: 2026
-layout: review
+layout: album
 classes: wide
 date: 2026-12-18 12:39:00
 categories: music

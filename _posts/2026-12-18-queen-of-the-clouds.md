@@ -2,7 +2,7 @@
 title: "Queen Of The Clouds"
 artist: "Tove Lo"
 year: 2014
-layout: review
+layout: album
 classes: wide
 date: 2026-12-18 12:32:00
 categories: music

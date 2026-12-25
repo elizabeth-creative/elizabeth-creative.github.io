@@ -43,7 +43,7 @@ html {
 }
 
 /* Sidebar (photo and bio) sits a little further left on wide screens */
-@include breakpoint($x-large) {
+@media (min-width: 1360px) { /* narrower windows have no spare room on the left */
   .sidebar {
     margin-left: -1.5em;
   }
@@ -232,6 +232,141 @@ html {
   font-size: 0.65rem;
   letter-spacing: 0.03em;
   text-transform: uppercase;
+}
+
+/* Album review page */
+.layout--album .page__inner-wrap > header {
+  display: none; /* the title is shown beside the cover instead */
+}
+
+.album-head {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1.75em;
+  align-items: center;
+  margin-bottom: 2.25em;
+
+  @include breakpoint(max-width $small) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.album-head__cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.page__content .album-head__title {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.page__content .album-head__by {
+  margin: 0.3em 0 0.9em;
+  color: $muted-text-color;
+  font-size: 0.8rem;
+}
+
+.album-stars {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 0.6em;
+  color: #d5d8da;
+  font-size: 1.4rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.album-stars__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  color: $text-color;
+}
+
+.page__content .album-head__fact {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: 0 1em;
+  margin: 0.3em 0 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  span {
+    color: $muted-text-color;
+    font-weight: 400;
+  }
+}
+
+.page__content .album-section {
+  margin: 2em 0 0.7em;
+  padding-bottom: 0.4em;
+  border-bottom: 1px solid $border-color;
+  font-size: 1rem;
+}
+
+.page__content .album-tracks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page__content .album-track {
+  display: grid;
+  grid-template-columns: 1.8em 1fr auto;
+  gap: 0 0.6em;
+  align-items: baseline;
+  margin: 0;
+  padding: 0.65em 0;
+  border-bottom: 1px solid $border-color;
+  font-size: 0.85rem;
+}
+
+.album-track__number {
+  color: $muted-text-color;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.album-track__title {
+  font-weight: 500;
+}
+
+.album-track__tag {
+  margin-left: 0.4em;
+  color: $muted-text-color;
+  font-size: 0.65rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.album-track__score {
+  color: $muted-text-color;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  b {
+    color: $text-color;
+    font-size: 0.9rem;
+  }
+}
+
+.album-track__comment {
+  grid-column: 2 / -1;
+  margin-top: 0.2em;
+
+  p {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
 }
 
 /* Stills grid at the top of a review: equal tiles, three across */

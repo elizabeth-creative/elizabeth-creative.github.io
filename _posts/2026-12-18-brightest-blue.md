@@ -2,7 +2,7 @@
 title: "Brightest Blue"
 artist: "Ellie Goulding"
 year: 2020
-layout: review
+layout: album
 classes: wide
 date: 2026-12-18 12:18:00
 categories: music

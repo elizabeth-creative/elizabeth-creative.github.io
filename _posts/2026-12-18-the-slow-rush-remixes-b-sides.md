@@ -2,7 +2,7 @@
 title: "The Slow Rush Remixes/B-Sides"
 artist: "Tame Impala"
 year: 2021
-layout: review
+layout: album
 classes: wide
 date: 2026-12-18 12:37:00
 categories: music

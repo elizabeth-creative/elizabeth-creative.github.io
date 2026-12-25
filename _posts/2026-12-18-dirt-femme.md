@@ -2,7 +2,7 @@
 title: "Dirt Femme"
 artist: "Tove Lo"
 year: 2022
-layout: review
+layout: album
 classes: wide
 date: 2026-12-18 12:27:00
 categories: music
