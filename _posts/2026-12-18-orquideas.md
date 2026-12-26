@@ -61,7 +61,7 @@ tracks:
     comment:
   - title: "Young Rich & In Love"
     plays: 23436755
-    tier: C
+    tier: D
     intensity:
     tone:
     comment:
@@ -73,7 +73,7 @@ tracks:
     comment:
   - title: "Muñekita (with El Alfa & JT)"
     plays: 162579216
-    tier: A
+    tier: B
     intensity:
     tone:
     comment:
