@@ -8,7 +8,7 @@ date: 2026-12-18 12:55:00
 categories: music
 cover: /assets/images/covers/orquideas.jpg
 tags: []
-tier:
+tier: A
 favorite: "Igual Que Un Ángel (with Peso Pluma)"
 least_favorite: "Perdiste"
 favorite_feature: "Rauw Alejandro"
