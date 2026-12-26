@@ -22,6 +22,7 @@ underrated: # a song title, or "None"
 plays_date: December 2026
 bubbles: # optional: true also shows the bubble picture (bigger = more plays)
 bubble_color: # optional, like "#2127b5" (keep the quotes); blank uses the main color of the cover
+palette: # optional, like ["#181c3e", "#1f2cc2"]; blank picks the 6 main colors of the cover for the squares beside it
 lyric_color: # optional, same idea for the lyric graphs; blank uses the second color of the cover
 tracks:
   - title: "Track Title (feat. Someone)"

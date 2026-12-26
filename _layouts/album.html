@@ -10,9 +10,12 @@ layout: single
 {% if full_bar > most_plays %}{% assign full_bar = most_plays %}{% endif %}
 {% endif %}
 <div class="album-head" data-cover="{{ page.cover | relative_url }}" data-color="{{ page.bubble_color }}" data-lyric-color="{{ page.lyric_color }}">
-  {% if page.cover %}<div class="album-head__art">
+  {% if page.cover %}<div class="album-head__side">
+    <div class="album-palette" data-colors='{{ page.palette | jsonify }}' aria-hidden="true"></div>
+    <div class="album-head__art">
     <img class="album-head__cover" src="{{ page.cover | relative_url }}" alt="{{ page.title | escape }} album cover">
     {% include cover-art.html %}
+    </div>
   </div>{% endif %}
   <div>
     <h1 class="album-head__title">{{ page.title }}</h1>

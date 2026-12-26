@@ -25,8 +25,9 @@
   function mix(c, to, t) { return c.map(function (x) { return x + (to - x) * t; }); }
 
   /* The two main colors of the cover: the first is for ratings, the second for the lyric graphs */
-  function coverColors(img) {
-    var n = 72, canvas = document.createElement("canvas");
+  /* groups similar pixels of a picture (k-means, always starting the same way) */
+  function pixelGroups(img, n, count, rounds) {
+    var canvas = document.createElement("canvas");
     canvas.width = canvas.height = n;
     var ctx = canvas.getContext("2d");
     ctx.drawImage(img, 0, 0, n, n);
@@ -35,10 +36,8 @@
       var rgb = [data[i], data[i + 1], data[i + 2]];
       px.push({ rgb: rgb, lab: lab(rgb) });
     }
-
-    /* group similar pixels (k-means, always starting the same way) */
     var centers = [px[0].lab], near = px.map(function () { return Infinity; });
-    while (centers.length < 14) {
+    while (centers.length < count) {
       var far = 0, last = centers[centers.length - 1];
       for (i = 0; i < px.length; i++) {
         near[i] = Math.min(near[i], dist(px[i].lab, last));
@@ -47,7 +46,7 @@
       centers.push(px[far].lab);
     }
     var groups;
-    for (var round = 0; round < 10; round++) {
+    for (var round = 0; round < rounds; round++) {
       groups = centers.map(function () { return []; });
       px.forEach(function (p) {
         var best = 0;
@@ -63,6 +62,28 @@
         });
       });
     }
+    return { px: px, groups: groups, centers: centers };
+  }
+
+  /* the 6 main colors of a cover, dark to light: big or vivid areas first, skipping near-repeats */
+  function coverPalette(img) {
+    var found = pixelGroups(img, 100, 18, 12), list = [], picked = [];
+    found.groups.forEach(function (g, gi) {
+      if (g.length < found.px.length * 0.006) return;
+      var p = g.reduce(function (a, b) { return dist(b.lab, found.centers[gi]) < dist(a.lab, found.centers[gi]) ? b : a; });
+      list.push({ rgb: p.rgb, lab: p.lab, score: Math.sqrt(g.length / found.px.length) * (chroma(p.lab) + 18) });
+    });
+    list.sort(function (a, b) { return b.score - a.score; });
+    for (var gap = 26; picked.length < 6 && gap > 8; gap -= 4) {
+      list.forEach(function (c) {
+        if (picked.length < 6 && picked.every(function (o) { return dist(o.lab, c.lab) > gap; })) picked.push(c);
+      });
+    }
+    return picked.sort(function (a, b) { return a.lab[0] - b.lab[0]; }).map(function (c) { return hex(c.rgb); });
+  }
+
+  function coverColors(img) {
+    var all = pixelGroups(img, 72, 14, 10), px = all.px, groups = all.groups, centers = all.centers;
 
     /* use a real pixel from each group; skip specks and near-white (invisible on the page) */
     var found = [];
@@ -391,20 +412,20 @@
     return Math.max.apply(null, tracks.map(function (t) { return textWidth(shortName(t.title), size); })) * 0.77 + 22;
   }
 
-  /* each song's Tone score, 0 to 100, as a dot on a stem */
+  /* each song's Tone score, 0 to 100, as a dot on a stem that grows up or down from 50 (balanced) */
   function emotionalArc(box, tracks, color) {
     var width = box.clientWidth, small = width < 500, size = small ? 10.5 : 12.5, names = small ? 9.5 : 11, height = 210, left = small ? 58 : 74;
     var step = (width - left) / tracks.length, r = Math.min(14, step / 2 - 0.5), bottom = height - 16, top = 16;
     var pic = svg("svg", { viewBox: "0 0 " + width + " " + (height + namesHeight(tracks, names)), role: "img", "aria-label": "How positive or negative each song is, in album order", "font-family": FONT });
     function y(tone) { return bottom - tone / 100 * (bottom - top); }
-    [100, 50, 0].forEach(function (v) { pic.appendChild(svg("line", { x1: left - 6, x2: width, y1: y(v), y2: y(v), stroke: "#e6e8ea" })); });
-    [["Positive", 100], ["Negative", 0]].forEach(function (l) {
+    [100, 50, 0].forEach(function (v) { pic.appendChild(svg("line", { x1: left - 6, x2: width, y1: y(v), y2: y(v), stroke: v === 50 ? "#aeb4b8" : "#e6e8ea" })); });
+    [["Positive", 100], ["Balanced", 50], ["Negative", 0]].forEach(function (l) {
       pic.appendChild(svg("text", { x: 0, y: y(l[1]), "dominant-baseline": "central", "font-size": size, "font-weight": 700, fill: "#3d4144" }, l[0]));
     });
     tracks.forEach(function (t, i) {
       var x = left + (i + 0.5) * step, g = svg("g", {});
       g.appendChild(svg("title", {}, shortName(t.title) + ": " + t.tone + " out of 100"));
-      g.appendChild(svg("line", { x1: x, x2: x, y1: bottom, y2: y(t.tone), stroke: color, "stroke-width": 3 }));
+      g.appendChild(svg("line", { x1: x, x2: x, y1: y(50), y2: y(t.tone), stroke: color, "stroke-width": 3 }));
       g.appendChild(svg("circle", { cx: x, cy: y(t.tone), r: r, fill: color }));
       if (r >= 7) g.appendChild(svg("text", { x: x, y: y(t.tone), "text-anchor": "middle", "dominant-baseline": "central", "font-size": Math.min(11, r * 0.95), "font-weight": 700, fill: textOn(color) }, String(t.tone)));
       pic.appendChild(g);
@@ -577,13 +598,22 @@
       return /^#[0-9a-f]{6}$/i.test(value) && [1, 3, 5].map(function (i) { return parseInt(value.substr(i, 2), 16); });
     }
     var chosen = picked(head.dataset.color), chosenLyric = picked(head.dataset.lyricColor); /* "lyric_color" does the same for the lyric graphs */
+    /* optional: "palette" in the post overrides the squares beside the cover */
+    var strip = document.querySelector(".album-palette");
+    function drawPalette(colors) {
+      if (!strip) return;
+      strip.hidden = !colors.length;
+      colors.forEach(function (c) { strip.appendChild(el("i")).style.background = c; });
+    }
     var img = new Image();
     img.onload = function () {
-      var colors;
+      var colors, squares = strip && JSON.parse(strip.dataset.colors || "null");
+      try { squares = squares || coverPalette(img); } catch (e) { squares = []; }
+      drawPalette(squares);
       try { colors = coverColors(img); } catch (e) { colors = [FALLBACK, FALLBACK]; }
       show(chosen || colors[0], chosenLyric ? hex(chosenLyric) : shade(colors[1], 10));
     };
-    img.onerror = function () { show(chosen || FALLBACK, chosenLyric ? hex(chosenLyric) : shade(FALLBACK, 10)); };
+    img.onerror = function () { drawPalette([]); show(chosen || FALLBACK, chosenLyric ? hex(chosenLyric) : shade(FALLBACK, 10)); };
     img.src = head.dataset.cover;
   }
 
@@ -596,8 +626,12 @@
     function next() {
       var to = (now + 1) % pictures.length;
       if (!pictures[to].complete) return; /* still loading: try again next time */
-      if (to) pictures[to].classList.add("is-showing");
-      pictures.forEach(function (img, i) { if (i !== to) img.classList.remove("is-showing"); });
+      function hideOthers() { pictures.forEach(function (img, i) { if (i !== to) img.classList.remove("is-showing"); }); }
+      /* the next picture fades in on top of the old one, so the cover never shows through */
+      if (to) {
+        pictures[to].classList.add("is-showing");
+        setTimeout(hideOthers, 1000);
+      } else hideOthers();
       now = to;
     }
     function play(on) {

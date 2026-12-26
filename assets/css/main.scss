@@ -259,8 +259,34 @@ html {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
+/* Six palette squares, together exactly as tall as the cover beside them */
+.album-head__side {
+  --gap: 0.4em;
+  display: flex;
+  gap: var(--gap);
+  align-items: flex-start;
+}
+
+.album-palette {
+  display: flex;
+  flex: 0 0 calc((100% - 6 * var(--gap)) / 7);
+  flex-direction: column;
+  gap: var(--gap);
+
+  &[hidden] {
+    display: none;
+  }
+
+  i {
+    aspect-ratio: 1 / 1;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+  }
+}
+
 .album-head__art {
   position: relative;
+  flex: 1;
+  min-width: 0;
 }
 
 .album-head__extra {
