@@ -260,11 +260,20 @@
     box.querySelector(".album-bubbles__rated").hidden = !rated;
   }
 
-  /* Crowd match: of all pairs of songs I put in different tiers, how often the one I like more has more plays */
+  /* true once every song has a "rank" (1 = my favorite) */
+  function allRanked(tracks) { return tracks.length > 1 && tracks.every(function (t) { return t.rank > 0; }); }
+
+  /* Crowd match: of all pairs of songs, how often the one I rank higher has more plays (without ranks: pairs in different tiers) */
   function crowdMatch(tracks) {
-    var order = "FDCBAS", pairs = 0, agree = 0;
+    var order = "FDCBAS", pairs = 0, agree = 0, ranked = allRanked(tracks);
     tracks.forEach(function (a, i) {
       tracks.slice(i + 1).forEach(function (b) {
+        if (ranked) {
+          if (a.rank === b.rank || a.plays === b.plays) return;
+          pairs++;
+          if ((a.rank < b.rank) === (a.plays > b.plays)) agree++;
+          return;
+        }
         if (!a.tier || !b.tier || a.tier === b.tier || a.plays === b.plays) return;
         pairs++;
         if ((order.indexOf(a.tier) > order.indexOf(b.tier)) === (a.plays > b.plays)) agree++;
@@ -309,6 +318,7 @@
   }
 
   function tierList(box, tracks, color) {
+    if (allRanked(tracks)) tracks = tracks.slice().sort(function (a, b) { return a.rank - b.rank; });
     ORDER.forEach(function (tier) {
       var row = el("div", "tier-board__row"), letter = el("b", "tier-board__letter", tier), songs = el("div", "tier-board__songs");
       paint(letter, color, tier);
@@ -354,7 +364,43 @@
     box.appendChild(pic);
   }
 
+  /* my ranking from top to bottom, the ranking by plays from left to right, and a dashed line where they agree */
+  function rankMap(box, tracks, color) {
+    var width = box.clientWidth, small = width < 500, size = small ? 9.5 : 12, r = small ? 7 : 8.5, n = tracks.length;
+    var mine = tracks.slice().sort(function (a, b) { return a.rank - b.rank; });
+    var crowd = tracks.slice().sort(function (a, b) { return b.plays - a.plays; });
+    var height = small ? 440 : 560, pad = r + 6, top = 24, bottom = height - 24, deep = shade(color, 10);
+    function x(t) { return width - pad - crowd.indexOf(t) / (n - 1) * (width - 2 * pad); }
+    function y(t) { return top + pad + mine.indexOf(t) / (n - 1) * (bottom - top - 2 * pad); }
+    var pic = svg("svg", { viewBox: "0 0 " + width + " " + height, role: "img", "aria-label": "My ranking of the songs against their ranking by plays", "font-family": FONT });
+    pic.appendChild(svg("path", { d: "M0 " + top + "H" + width + "L0 " + bottom + "Z", fill: deep, opacity: 0.07 }));
+    pic.appendChild(svg("path", { d: "M" + width + " " + top + "V" + bottom + "H0Z", fill: "#767c80", opacity: 0.09 }));
+    pic.appendChild(svg("line", { x1: 0, y1: bottom, x2: width, y2: top, stroke: "#aeb4b8", "stroke-width": 1.5, "stroke-dasharray": "4 5" }));
+    [["UNDERRATED", 0, 12, "start"], ["CROWD FAVORITE", width, 12, "end"], ["NOBODY’S FAVORITE", 0, height - 6, "start"], ["OVERRATED", width, height - 6, "end"]].forEach(function (c) {
+      pic.appendChild(svg("text", { x: c[1], y: c[2], "text-anchor": c[3], "font-size": small ? 10 : 11, "font-weight": 700, fill: "#646769" }, c[0]));
+    });
+    /* put each name in the first free spot around its dot */
+    var taken = tracks.map(function (t) { return { l: x(t) - r, r: x(t) + r, t: y(t) - r, b: y(t) + r }; });
+    mine.forEach(function (t, i) {
+      var name = shortName(t.title), w = textWidth(name, size), cx = x(t), cy = y(t), spot = null, g = dot(t, cx, cy, r, color);
+      g.querySelector("title").textContent = t.title + ": my #" + (i + 1) + ", #" + (crowd.indexOf(t) + 1) + " by plays";
+      pic.appendChild(g);
+      [[w / 2 + r + 5, 0], [-w / 2 - r - 5, 0], [0, -r - 8], [0, r + 8]].forEach(function (o) {
+        if (spot) return;
+        var mid = o[0] ? cx + o[0] : Math.max(w / 2 + 2, Math.min(width - w / 2 - 2, cx));
+        var b = { l: mid - w / 2 - 2, r: mid + w / 2 + 2, t: cy + o[1] - size / 2, b: cy + o[1] + size / 2 };
+        if (b.l >= 0 && b.r <= width && taken.every(function (q) { return b.r <= q.l || b.l >= q.r || b.b <= q.t || b.t >= q.b; })) spot = { x: mid, y: cy + o[1], box: b };
+      });
+      if (!spot) return; /* too crowded: the name still shows when you hover the dot */
+      taken.push(spot.box);
+      /* the pale outline keeps the dashed line from running through the name */
+      pic.appendChild(svg("text", { x: spot.x, y: spot.y, "text-anchor": "middle", "dominant-baseline": "central", "font-size": size, fill: "#3d4144", stroke: "#f5f5f8", "stroke-width": 4, "stroke-linejoin": "round", "paint-order": "stroke" }, name));
+    });
+    box.appendChild(pic);
+  }
+
   function tasteMap(box, tracks, color) {
+    if (allRanked(tracks)) return rankMap(box, tracks, color);
     var width = box.clientWidth, small = width < 500, size = small ? 9.5 : 11, r = 7;
     var plays = tracks.map(function (t) { return t.plays; });
     var low = Math.log(Math.min.apply(null, plays)), high = Math.log(Math.max.apply(null, plays)), span = high - low || 1;
@@ -558,7 +604,7 @@
     if (!head) return;
     var all = [], tracks;
     document.querySelectorAll(".album-track").forEach(function (li, i) {
-      all.push({ number: i + 1, title: li.dataset.title, plays: Number(li.dataset.plays) || 0, tier: li.dataset.tier, intensity: Number(li.dataset.intensity) || 0, tone: li.dataset.tone ? Number(li.dataset.tone) : null });
+      all.push({ number: i + 1, title: li.dataset.title, plays: Number(li.dataset.plays) || 0, tier: li.dataset.tier, rank: Number(li.dataset.rank) || 0, intensity: Number(li.dataset.intensity) || 0, tone: li.dataset.tone ? Number(li.dataset.tone) : null });
     });
     tracks = all.filter(function (t) { return t.plays > 0; });
     var graded = all.filter(function (t) { return ORDER.indexOf(t.tier) >= 0; });

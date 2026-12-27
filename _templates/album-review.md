@@ -28,6 +28,7 @@ tracks:
   - title: "Track Title (feat. Someone)"
     plays: # Spotify plays, numbers only (no commas); used for the popularity bars
     tier: # S, A, B, C, D or F
+    rank: # optional: 1 for my favorite song, 2 for the next... rank every song to get the Taste Map with the dashed line
     intensity: # optional: sharp sounds (k, p, t) out of all sharp and round sounds (b, l, m, n, w), out of 100
     tone: # optional: the Tone score from LIWC-22, 0 to 100
     comment:

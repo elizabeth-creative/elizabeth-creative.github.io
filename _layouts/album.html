@@ -39,13 +39,14 @@ layout: single
 {% if page.tracks %}
 <h2 class="album-section">Tracks</h2>
 {% assign graded = page.tracks | map: "tier" | compact | first %}
+{% assign ranked = page.tracks | map: "rank" | compact | first %}
 <div class="album-legend">
 {% if graded %}{% include tier-key.html %}{% endif %}
 {% if most_plays %}<p class="album-bars-key"{% if page.plays_date %} title="Plays from {{ page.plays_date }}"{% endif %}>Bars = popularity by plays</p>{% endif %}
 </div>
 <ol class="album-tracks">
   {% for track in page.tracks %}
-  <li class="album-track" data-title="{{ track.title | escape }}" data-plays="{{ track.plays }}" data-tier="{{ track.tier | upcase }}" data-intensity="{{ track.intensity }}" data-tone="{{ track.tone }}">
+  <li class="album-track" data-title="{{ track.title | escape }}" data-plays="{{ track.plays }}" data-tier="{{ track.tier | upcase }}" data-rank="{{ track.rank }}" data-intensity="{{ track.intensity }}" data-tone="{{ track.tone }}">
     <span class="album-track__number">{{ forloop.index }}</span>
     <span class="album-track__title">{{ track.title }}</span>
     <span class="album-track__side">
@@ -64,7 +65,7 @@ layout: single
   <h2 class="album-section">How does the album flow for me?</h2>
   <div class="album-flow"></div>
   {% if most_plays %}<h2 class="album-section">Taste Map: Do my favorites match everyone else’s?</h2>
-  <p class="album-lyrics__note">This compares my ratings with how many plays each song has, as a proxy for popularity.</p>
+  <p class="album-lyrics__note">{% if ranked %}This compares my ranking of the songs with their ranking by plays, as a proxy for popularity. The closer a song is to the dashed line, the more we agree.{% else %}This compares my ratings with how many plays each song has, as a proxy for popularity.{% endif %}</p>
   <div class="taste-map"></div>{% endif %}
 </div>{% endif %}
 {% if most_plays and page.bubbles %}<div class="album-bubbles" hidden>
