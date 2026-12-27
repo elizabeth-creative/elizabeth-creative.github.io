@@ -364,6 +364,50 @@
     box.appendChild(pic);
   }
 
+  /* the little box with a song's ranking, shared by every song on the Taste Map */
+  var songTip = null, songTimer;
+  function hideSongTip() {
+    clearTimeout(songTimer);
+    if (!songTip) return;
+    songTip.hidden = true;
+    document.querySelectorAll(".taste-song.is-lit").forEach(function (g) { g.classList.remove("is-lit"); });
+    document.querySelectorAll(".taste-map.is-hovered").forEach(function (m) { m.classList.remove("is-hovered"); });
+  }
+  /* a song lights up right away, and its ranking pops up a moment later (at once when tapped) */
+  function lightUp(box, g, title, text) {
+    if (!songTip) {
+      songTip = el("div", "tier-tip");
+      songTip.hidden = true;
+      songTip.setAttribute("aria-hidden", "true"); /* the same words are in each song's label */
+      document.body.appendChild(songTip);
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideSongTip(); });
+      document.addEventListener("click", function (e) { if (!e.target.closest(".taste-song")) hideSongTip(); });
+    }
+    function show() {
+      clearTimeout(songTimer);
+      songTip.innerHTML = "<b></b>";
+      songTip.firstChild.textContent = title;
+      songTip.appendChild(document.createTextNode(text));
+      songTip.style.left = songTip.style.top = "0";
+      songTip.hidden = false;
+      var r = g.querySelector(".taste-song__dot").getBoundingClientRect(), page = document.documentElement.clientWidth;
+      var above = r.top - songTip.offsetHeight - 12;
+      songTip.style.left = Math.max(8, Math.min(page - songTip.offsetWidth - 8, r.left + r.width / 2 - songTip.offsetWidth / 2)) + window.pageXOffset + "px";
+      songTip.style.top = (above > 60 ? above : r.bottom + 12) + window.pageYOffset + "px";
+    }
+    function light(wait) {
+      hideSongTip();
+      box.classList.add("is-hovered");
+      g.classList.add("is-lit");
+      if (wait) songTimer = setTimeout(show, wait); else show();
+    }
+    g.addEventListener("mouseenter", function () { light(350); });
+    g.addEventListener("mouseleave", hideSongTip);
+    g.addEventListener("focus", function () { if (g.matches(":focus-visible")) light(0); });
+    g.addEventListener("blur", hideSongTip);
+    g.addEventListener("click", function () { light(0); });
+  }
+
   /* my ranking from top to bottom, the ranking by plays from left to right, and a dashed line where they agree */
   function rankMap(box, tracks, color) {
     var width = box.clientWidth, small = width < 500, size = small ? 9.5 : 12, r = small ? 7 : 8.5, n = tracks.length;
@@ -372,7 +416,11 @@
     var height = small ? 440 : 560, pad = r + 6, top = 24, bottom = height - 24, deep = shade(color, 10);
     function x(t) { return width - pad - crowd.indexOf(t) / (n - 1) * (width - 2 * pad); }
     function y(t) { return top + pad + mine.indexOf(t) / (n - 1) * (bottom - top - 2 * pad); }
-    var pic = svg("svg", { viewBox: "0 0 " + width + " " + height, role: "img", "aria-label": "My ranking of the songs against their ranking by plays", "font-family": FONT });
+    var hint = el("p", "taste-hint", (window.matchMedia("(hover: hover)").matches ? "Hover over" : "Tap") + " a song to see its ranking");
+    hideSongTip();
+    hint.style.setProperty("--dot", deep);
+    box.appendChild(hint);
+    var pic = svg("svg", { viewBox: "0 0 " + width + " " + height, role: "group", "aria-label": "My ranking of the songs against their ranking by plays", "font-family": FONT });
     pic.appendChild(svg("path", { d: "M0 " + top + "H" + width + "L0 " + bottom + "Z", fill: deep, opacity: 0.07 }));
     pic.appendChild(svg("path", { d: "M" + width + " " + top + "V" + bottom + "H0Z", fill: "#767c80", opacity: 0.09 }));
     pic.appendChild(svg("line", { x1: 0, y1: bottom, x2: width, y2: top, stroke: "#aeb4b8", "stroke-width": 1.5, "stroke-dasharray": "4 5" }));
@@ -382,19 +430,27 @@
     /* put each name in the first free spot around its dot */
     var taken = tracks.map(function (t) { return { l: x(t) - r, r: x(t) + r, t: y(t) - r, b: y(t) + r }; });
     mine.forEach(function (t, i) {
-      var name = shortName(t.title), w = textWidth(name, size), cx = x(t), cy = y(t), spot = null, g = dot(t, cx, cy, r, color);
-      g.querySelector("title").textContent = t.title + ": my #" + (i + 1) + ", #" + (crowd.indexOf(t) + 1) + " by plays";
+      var name = shortName(t.title), w = textWidth(name, size), cx = x(t), cy = y(t), spot = null;
+      var ranks = "My #" + (i + 1) + ", #" + (crowd.indexOf(t) + 1) + " by plays", fill = tierColor(color, t.tier);
+      var g = svg("g", { class: "taste-song", tabindex: 0, role: "img", "aria-label": t.title + ". " + ranks });
+      g.appendChild(svg("circle", { class: "taste-song__glow", cx: cx, cy: cy, r: r * 2.1, fill: deep }));
+      g.appendChild(svg("circle", { class: "taste-song__dot", cx: cx, cy: cy, r: r, fill: fill, stroke: edgeColor(fill), "stroke-width": 1.2 }));
       pic.appendChild(g);
+      lightUp(box, g, t.title, ranks);
       [[w / 2 + r + 5, 0], [-w / 2 - r - 5, 0], [0, -r - 8], [0, r + 8]].forEach(function (o) {
         if (spot) return;
         var mid = o[0] ? cx + o[0] : Math.max(w / 2 + 2, Math.min(width - w / 2 - 2, cx));
         var b = { l: mid - w / 2 - 2, r: mid + w / 2 + 2, t: cy + o[1] - size / 2, b: cy + o[1] + size / 2 };
         if (b.l >= 0 && b.r <= width && taken.every(function (q) { return b.r <= q.l || b.l >= q.r || b.b <= q.t || b.t >= q.b; })) spot = { x: mid, y: cy + o[1], box: b };
       });
-      if (!spot) return; /* too crowded: the name still shows when you hover the dot */
+      var reach = r + 4; /* invisible area around the dot and its name, so they're easy to hit */
+      function area(b) { g.appendChild(svg("rect", { x: b.l, y: b.t, width: b.r - b.l, height: b.b - b.t, fill: "transparent" })); }
+      area({ l: cx - reach, r: cx + reach, t: cy - reach, b: cy + reach });
+      if (!spot) return; /* too crowded: the name still shows in the box when you hover the dot */
       taken.push(spot.box);
+      area({ l: spot.box.l - 4, r: spot.box.r + 4, t: spot.y - reach, b: spot.y + reach });
       /* the pale outline keeps the dashed line from running through the name */
-      pic.appendChild(svg("text", { x: spot.x, y: spot.y, "text-anchor": "middle", "dominant-baseline": "central", "font-size": size, fill: "#3d4144", stroke: "#f5f5f8", "stroke-width": 4, "stroke-linejoin": "round", "paint-order": "stroke" }, name));
+      g.appendChild(svg("text", { x: spot.x, y: spot.y, "text-anchor": "middle", "dominant-baseline": "central", "font-size": size, fill: "#3d4144", stroke: "#f5f5f8", "stroke-width": 4, "stroke-linejoin": "round", "paint-order": "stroke" }, name));
     });
     box.appendChild(pic);
   }
