@@ -20,7 +20,7 @@ tracks:
   - title: "¿Cómo Así?"
     plays: 36436046
     tier: B
-    rank: 7
+    rank: 9
     intensity:
     tone:
     comment:
@@ -41,21 +41,21 @@ tracks:
   - title: "Pensamientos Intrusivos"
     plays: 57218401
     tier: A
-    rank: 9
+    rank: 6
     intensity:
     tone:
     comment:
   - title: "Diosa"
     plays: 45271450
     tier: A
-    rank: 6
+    rank: 4
     intensity:
     tone:
     comment:
   - title: "Te Mata"
     plays: 54262919
     tier: B
-    rank: 8
+    rank: 10
     intensity:
     tone:
     comment:
@@ -75,43 +75,43 @@ tracks:
     comment:
   - title: "Tu Corazón Es Mío..."
     plays: 24343848
-    tier: S
-    rank: 2
-    intensity:
-    tone:
-    comment:
-  - title: "Muñekita (with El Alfa & JT)"
-    plays: 162579216
-    tier: B
-    rank: 4
-    intensity:
-    tone:
-    comment:
-  - title: "Labios Mordidos (with KAROL G)"
-    plays: 197334297
-    tier: B
-    rank: 11
-    intensity:
-    tone:
-    comment:
-  - title: "No Hay Ley Parte 2 (with Rauw Alejandro)"
-    plays: 68936728
     tier: A
     rank: 3
     intensity:
     tone:
     comment:
-  - title: "Heladito"
-    plays: 20762150
+  - title: "Muñekita (with El Alfa & JT)"
+    plays: 162579216
+    tier: A
+    rank: 2
+    intensity:
+    tone:
+    comment:
+  - title: "Labios Mordidos (with KAROL G)"
+    plays: 197334297
     tier: C
     rank: 12
+    intensity:
+    tone:
+    comment:
+  - title: "No Hay Ley Parte 2 (with Rauw Alejandro)"
+    plays: 68936728
+    tier: B
+    rank: 7
+    intensity:
+    tone:
+    comment:
+  - title: "Heladito"
+    plays: 20762150
+    tier: B
+    rank: 8
     intensity:
     tone:
     comment:
   - title: "Dame Beso // Muévete"
     plays: 58139929
     tier: C
-    rank: 10
+    rank: 11
     intensity:
     tone:
     comment:
