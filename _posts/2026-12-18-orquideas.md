@@ -54,7 +54,7 @@ tracks:
     comment:
   - title: "Te Mata"
     plays: 54262919
-    tier: C
+    tier: B
     rank: 8
     intensity:
     tone:
