@@ -287,6 +287,8 @@
   function noFeature(title) { return title.replace(/\s*[(\[](feat|ft|with)\b.*$/i, ""); }
   function shortName(title) {
     var name = noFeature(title).replace(/\s+-\s+.*$/, "");
+    /* a remix keeps "(Remix)" so it isn't mixed up with the original song */
+    if (/\s-\s.*\bremix\b/i.test(title)) return (name.length > 20 ? name.slice(0, 18).trim() + "…" : name) + " (Remix)";
     return name.length > 24 ? name.slice(0, 22).trim() + "…" : name;
   }
   function el(tag, className, text) {
