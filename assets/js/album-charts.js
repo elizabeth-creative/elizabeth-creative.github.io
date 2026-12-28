@@ -674,7 +674,7 @@
     tracks = all.filter(function (t) { return t.plays > 0; });
     var graded = all.filter(function (t) { return ORDER.indexOf(t.tier) >= 0; });
 
-    var match = crowdMatch(tracks);
+    var match = crowdMatch(graded.filter(function (t) { return t.plays > 0; })); /* unrated tracks, like a short intro, don't count */
     if (match !== null) {
       document.querySelectorAll(".album-match").forEach(function (e) {
         e.querySelector("strong").textContent = match + "%";
