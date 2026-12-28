@@ -8,9 +8,9 @@ date: 2026-12-18 12:56:00
 categories: music
 cover: /assets/images/covers/red-moon-in-venus.jpg
 tags: []
-tier:
-favorite:
-least_favorite:
+tier: C
+favorite: "Moonlight"
+least_favorite: "Moral Conscience"
 favorite_feature:
 overrated:
 underrated:
@@ -18,107 +18,107 @@ plays_date: December 2026
 lyric_color:
 tracks:
   - title: "in My Garden..."
-    plays: 180447
+    plays: 180465
     tier:
     rank:
     intensity:
     tone:
     comment:
   - title: "I Wish you Roses"
-    plays: 243750438
+    plays: 243829440
     tier: A
-    rank:
+    rank: 3
     intensity:
     tone:
     comment:
   - title: "Worth the Wait (feat. Omar Apollo)"
-    plays: 41132691
+    plays: 41139399
     tier: D
-    rank:
+    rank: 12
     intensity:
     tone:
     comment:
   - title: "Love Between..."
-    plays: 53098606
+    plays: 53117148
     tier: B
-    rank:
+    rank: 4
     intensity:
     tone:
     comment:
   - title: "All Mine"
-    plays: 39397662
+    plays: 39407913
     tier: C
-    rank:
+    rank: 8
     intensity:
     tone:
     comment:
   - title: "Fantasy (feat. Don Toliver)"
-    plays: 142023548
+    plays: 142106588
     tier: S
-    rank:
+    rank: 2
     intensity:
     tone:
     comment:
   - title: "Como Te Quiero Yo"
-    plays: 29271571
+    plays: 29280097
     tier: F
-    rank:
+    rank: 13
     intensity:
     tone:
     comment:
   - title: "Hasta Cuando"
-    plays: 93354198
-    tier: B
-    rank:
+    plays: 93393402
+    tier: C
+    rank: 6
     intensity:
     tone:
     comment:
   - title: "Endlessly"
-    plays: 53804681
+    plays: 53816053
     tier: B
-    rank:
+    rank: 7
     intensity:
     tone:
     comment:
   - title: "Moral Conscience"
-    plays: 52663915
+    plays: 52684541
     tier: F
-    rank:
+    rank: 14
     intensity:
     tone:
     comment:
   - title: "Not Too Late (interlude)"
-    plays: 22986836
+    plays: 22991976
     tier: D
-    rank:
+    rank: 11
     intensity:
     tone:
     comment:
   - title: "Blue"
-    plays: 32034211
+    plays: 32042972
     tier: B
-    rank:
+    rank: 5
     intensity:
     tone:
     comment:
   - title: "Deserve Me (with Summer Walker)"
-    plays: 37332338
+    plays: 37342242
     tier: D
-    rank:
+    rank: 10
     intensity:
     tone:
     comment:
   - title: "Moonlight"
-    plays: 1316975769
+    plays: 1317513124
     tier: S
-    rank:
+    rank: 1
     intensity:
     tone:
     comment:
   - title: "Happy Now"
-    plays: 21745459
+    plays: 21751427
     tier: C
-    rank:
+    rank: 9
     intensity:
     tone:
     comment:
