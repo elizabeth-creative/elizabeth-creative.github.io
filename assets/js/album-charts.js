@@ -284,7 +284,15 @@
 
   /* ---------- graphs ---------- */
   var ORDER = ["S", "A", "B", "C", "D", "F"];
-  function noFeature(title) { return title.replace(/\s*[(\[](feat|ft|with)\b.*$/i, ""); }
+  var FEATURE = /\s*[(\[](?:feat|ft|with)\b\.?\s*([^)\]]*)[)\]]?.*$/i;
+  function bare(title) { return title.replace(FEATURE, ""); }
+  /* two versions of one song on an album: the one with a guest keeps the guest's name, like "fue mejor (SZA)" */
+  function noFeature(title) {
+    var name = bare(title), guest = title.match(FEATURE), versions = 0;
+    if (!guest) return title;
+    document.querySelectorAll(".album-track").forEach(function (li) { if (bare(li.dataset.title) === name) versions++; });
+    return versions > 1 ? name + " (" + guest[1] + ")" : name;
+  }
   function shortName(title) {
     var name = noFeature(title).replace(/\s+-\s+.*$/, "");
     /* a remix keeps "(Remix)" so it isn't mixed up with the original song */
