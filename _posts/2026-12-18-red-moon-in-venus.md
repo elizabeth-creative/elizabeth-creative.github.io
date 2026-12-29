@@ -68,14 +68,14 @@ tracks:
     comment:
   - title: "Hasta Cuando"
     plays: 93393402
-    tier: C
+    tier: B
     rank: 6
     intensity:
     tone:
     comment:
   - title: "Endlessly"
     plays: 53816053
-    tier: B
+    tier: C
     rank: 7
     intensity:
     tone:
