@@ -20,7 +20,7 @@ tracks:
   - title: "¿Cómo Así?"
     plays: 36449928
     tier: B
-    rank: 10
+    rank: 9
     intensity:
     tone:
     comment:
@@ -55,7 +55,7 @@ tracks:
   - title: "Te Mata"
     plays: 54281014
     tier: B
-    rank: 11
+    rank: 10
     intensity:
     tone:
     comment:
@@ -118,7 +118,7 @@ tracks:
   - title: "Young Rich & In Love - KAYTRANADA Remix"
     plays: 6488830
     tier: C
-    rank: 9
+    rank: 11
     intensity:
     tone:
     comment:
