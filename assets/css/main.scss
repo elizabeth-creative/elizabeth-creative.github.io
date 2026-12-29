@@ -827,14 +827,27 @@ html {
   font-size: 1.5rem;
 }
 
+/* My comment on a song: small print right under its title */
+.page__content .album-track--noted {
+  grid-template-rows: auto 1fr;
+  align-items: baseline;
+
+  .album-track__side {
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+}
+
 .album-track__comment {
   grid-column: 2;
-  margin-top: 0.2em;
+  align-self: start;
+  margin-top: 0.1em;
+  color: $muted-text-color;
 
   p {
     margin: 0;
-    font-size: 0.75rem;
-    line-height: 1.5;
+    font-size: 0.7rem;
+    line-height: 1.45;
   }
 }
 

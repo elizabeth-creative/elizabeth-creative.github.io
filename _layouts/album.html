@@ -46,7 +46,7 @@ layout: single
 </div>
 <ol class="album-tracks">
   {% for track in page.tracks %}
-  <li class="album-track" data-title="{{ track.title | escape }}" data-plays="{{ track.plays }}" data-tier="{{ track.tier | upcase }}" data-rank="{{ track.rank }}" data-intensity="{{ track.intensity }}" data-tone="{{ track.tone }}">
+  <li class="album-track{% if track.comment %} album-track--noted{% endif %}" data-title="{{ track.title | escape }}" data-plays="{{ track.plays }}" data-tier="{{ track.tier | upcase }}" data-rank="{{ track.rank }}" data-intensity="{{ track.intensity }}" data-tone="{{ track.tone }}">
     <span class="album-track__number">{{ forloop.index }}</span>
     <span class="album-track__title">{{ track.title }}</span>
     <span class="album-track__side">
