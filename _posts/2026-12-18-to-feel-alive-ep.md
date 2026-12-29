@@ -8,7 +8,7 @@ date: 2026-12-18 12:58:30
 categories: music
 cover: /assets/images/covers/to-feel-alive-ep.jpg
 tags: []
-tier:
+tier: C
 favorite: "i want war (BUT I NEED PEACE)"
 least_favorite: "angel"
 favorite_feature:
@@ -23,7 +23,7 @@ tracks:
     rank: 2
     intensity:
     tone:
-    comment: "My biggest objection is how much it’s giving generic lo-fi girl, but overlooking that, I like the flow and am a big fan of the birds chirping in the background. Just trying not to spend the whole song cringing at “treat me like a queen, he knows this pussy royalty.”"
+    comment: "My biggest objection is how much it’s giving generic lo-fi girl, but overlooking that, I like the flow and am a big fan of the birds chirping in the background. Just trying not to spend the whole song cringing at “treat me like a queen, he knows this p&#42;&#42;&#42;&#42; royalty.”"
   - title: "angel"
     plays: 69310431
     tier: C
