@@ -8,7 +8,7 @@ date: 2026-12-18 12:54:00
 categories: music
 cover: /assets/images/covers/orquideas-parte-2.jpg
 tags: []
-tier:
+tier: B
 favorite: "Igual Que Un Ángel (with Peso Pluma)"
 least_favorite: "Adicto"
 favorite_feature:

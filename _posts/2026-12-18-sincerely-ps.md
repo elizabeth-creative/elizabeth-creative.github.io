@@ -8,7 +8,7 @@ date: 2026-12-18 12:52:00
 categories: music
 cover: /assets/images/covers/sincerely-ps.jpg
 tags: []
-tier:
+tier: C
 favorite: "Breeze!"
 least_favorite: "Cherry On Top"
 favorite_feature:

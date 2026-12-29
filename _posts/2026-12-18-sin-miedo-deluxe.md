@@ -8,7 +8,7 @@ date: 2026-12-18 12:57:30
 categories: music
 cover: /assets/images/covers/sin-miedo.jpg
 tags: []
-tier:
+tier: A
 favorite: "que te pedí//"
 least_favorite: "¡aquí yo mando!"
 favorite_feature:

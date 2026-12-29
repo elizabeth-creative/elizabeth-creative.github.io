@@ -8,7 +8,7 @@ date: 2026-12-18 12:53:00
 categories: music
 cover: /assets/images/covers/sincerely.jpg
 tags: []
-tier:
+tier: C
 favorite: "Breeze!"
 least_favorite: "Silk Lingerie,"
 favorite_feature:
