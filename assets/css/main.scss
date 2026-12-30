@@ -255,11 +255,13 @@ html {
   }
 }
 
-.album:focus-visible .album__flip {
+.album:focus-visible .album__flip,
+.album.is-flipped .album__flip {
   transform: rotateY(180deg);
 }
 
-.album:focus-visible .album__record {
+.album:focus-visible .album__record,
+.album.is-flipped .album__record {
   transform: rotate(0deg);
 }
 

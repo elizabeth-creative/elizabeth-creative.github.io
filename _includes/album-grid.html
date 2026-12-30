@@ -2,6 +2,7 @@
   Square album covers in two groups: Reviewed (the album has a `tier:`) and Coming Soon (no tier yet, not clickable).
   Usage: {% include album-grid.html category="music" %}
   Hovering a reviewed cover flips it over to a record with the album's letter on the label.
+  On touch screens the first tap flips the cover and the second tap opens the review.
   Order: artists A to Z, then each artist's newest album first (by `year:`, then `released:` for albums from the same year).
   Each post sets `cover:` (an image path), `artist:` and `year:` in its front matter.
 {%- endcomment -%}
@@ -73,3 +74,24 @@
 {%- if entries.size == 0 or entries == nil -%}
 <p>Nothing here yet.</p>
 {%- endif -%}
+<script>
+  (function () {
+    var flipped = null;
+    function unflip() {
+      if (flipped) flipped.classList.remove("is-flipped");
+      flipped = null;
+    }
+    document.addEventListener("click", function (event) {
+      if (!window.matchMedia("(hover: none)").matches) return;
+      var album = event.target.closest("a.album");
+      if (album && album === flipped) return;
+      unflip();
+      if (!album) return;
+      event.preventDefault();
+      album.classList.add("is-flipped");
+      flipped = album;
+    });
+    // coming back from a review shows the covers again
+    window.addEventListener("pageshow", unflip);
+  })();
+</script>
