@@ -23,105 +23,105 @@ tracks:
     rank: 10
     intensity: 37
     tone: 12
-    comment:
+    comment: "For an intro, I think this song is really strong. It even works as a standalone."
   - title: "Miami (feat. BIA)"
     plays: 40148083
     tier: B
     rank: 9
     intensity: 38
     tone: 32
-    comment:
+    comment: "The only thing I don’t like about this song is BIA’s feature. It really takes it down a notch for me, and I wish there was a version without it, because I adore the rest of the song. I like that almost gritty quality, of fighting for your ambition in a new place and to be your own person."
   - title: "Just A Stranger (feat. Steve Lacy)"
     plays: 174441228
     tier: A
     rank: 7
     intensity: 27
     tone: 47
-    comment:
+    comment: "A banger. I feel like you can never go wrong putting this on, whether you’re alone or with friends in the car or wherever."
   - title: "Flight 22"
     plays: 49602658
     tier: C
     rank: 12
     intensity: 42
     tone: 30
-    comment:
+    comment: "This song grew on me. It’s not a favorite, but I don’t mind it and I wouldn’t skip it."
   - title: "Your Teeth In My Neck"
     plays: 179505902
     tier: S
     rank: 3
     intensity: 40
     tone: 67
-    comment:
+    comment: "Another favorite since 2018."
   - title: "Tyrant (feat. Jorja Smith)"
     plays: 134591463
     tier: S
     rank: 1
     intensity: 26
     tone: 43
-    comment:
+    comment: "This song still isn’t old, even though it was released in 2018. Jorja Smith was an amazing pick for a feature. A favorite of mine even today."
   - title: "Dead To Me"
     plays: 669135681
     tier: S
     rank: 5
     intensity: 42
     tone: 20
-    comment:
+    comment: "Super catchy, a standout, and another earworm."
   - title: "Nuestro Planeta (feat. Reykon)"
     plays: 51943577
     tier: B
     rank: 11
     intensity: 34
     tone: 33
-    comment:
+    comment: "I really liked this song back in 2018. But I’ve gotten much more acquainted with reggaeton over the years, and it’s become more of a generic reggaeton song to me over time. So it’s less of a favorite now."
   - title: "In My Dreams"
     plays: 36684872
     tier: F
     rank: 15
     intensity: 26
     tone: 90
-    comment:
+    comment: "Not a fan of this one at all. It’s the only one I genuinely dislike on the album."
   - title: "Gotta Get Up - Interlude"
     plays: 44858476
     tier: A
     rank: 8
     intensity: 51
     tone: 20
-    comment:
+    comment: "I love the concept and the lyrics. It feels like the song conveys exactly what it’s trying to say: that feeling of needing to get up and face reality. I love to have this one on repeat."
   - title: "Tomorrow"
     plays: 38954135
     tier: S
     rank: 6
     intensity: 41
     tone: 12
-    comment:
+    comment: "This one is hypnotic to me, especially with headphones on and her voice bouncing from your left ear to your right. It’s got a gritty, borderline eerie quality to it. Another hidden gem for me."
   - title: "Coming Home - Interlude"
     plays: 20307833
     tier: D
     rank: 14
     intensity: 43
     tone: 95
-    comment:
+    comment: "Don’t love the first half. The second half is okay."
   - title: "After The Storm (feat. Tyler, The Creator & Bootsy Collins)"
     plays: 1038509768
     tier: S
     rank: 2
     intensity: 36
     tone: 54
-    comment:
+    comment: "Also a song that just never gets old. Both Tyler and Bootsy were awesome features, and the intro will always slap."
   - title: "Feel Like A Fool"
     plays: 30524424
     tier: C
     rank: 13
     intensity: 33
     tone: 6
-    comment:
+    comment: "I like the Amy Winehouse vibe to this song, and a lot of the visuals are great, like doing errands in her ex’s sweater. But it’s not a favorite ultimately."
   - title: "Killer"
     plays: 37693975
     tier: S
     rank: 4
     intensity: 41
     tone: 1
-    comment:
+    comment: "My underrated obsession, which I rediscovered while listening in 2026."
 arc:
   scene: [96, 0, 62, 85, 100]
   plot: [0, 26, 100, 12, 28]
