@@ -158,49 +158,115 @@ html {
   position: relative;
   display: block;
   aspect-ratio: 1 / 1;
-  overflow: hidden;
-  background: #eee;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  perspective: 900px;
 
   img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease, filter 0.5s ease;
-  }
-
-  .album:hover &,
-  .album:focus-visible & {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
-
-    img {
-      transform: scale(1.05);
-      filter: brightness(0.45);
-    }
   }
 }
 
-.album__hover {
+/* The cover turns over like a record sleeve; the back shows the album's letter */
+.album__flip {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -40%);
-  padding: 0.5em 1em;
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.35, 0.1, 0.2, 1);
+}
+
+.album__front,
+.album__back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #eee;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.album__back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5%;
+  background: #222;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  transform: rotateY(180deg);
+
+  /* the same cover, blurred and darkened */
+  img {
+    position: absolute;
+    inset: 0;
+    filter: blur(14px) brightness(0.5);
+    transform: scale(1.2);
+  }
+}
+
+.album__record {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 20deg, transparent 0 8%, rgba(255, 255, 255, 0.2) 13%, transparent 18% 58%, rgba(255, 255, 255, 0.2) 63%, transparent 68%),
+    repeating-radial-gradient(circle, #101010 0 2px, #232323 2px 4px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  transform: rotate(-200deg);
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.album__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: #fff;
+  color: #222;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.album__read {
+  position: relative;
   color: #fff;
   font-size: 0.65rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   white-space: nowrap;
-  opacity: 0;
-  transition: opacity 0.35s ease, transform 0.35s ease;
+}
 
-  .album:hover &,
-  .album:focus-visible & {
-    opacity: 1;
-    transform: translate(-50%, -50%);
+@media (hover: hover) {
+  .album:hover .album__flip {
+    transform: rotateY(180deg);
+  }
+
+  .album:hover .album__record {
+    transform: rotate(0deg);
+  }
+}
+
+.album:focus-visible .album__flip {
+  transform: rotateY(180deg);
+}
+
+.album:focus-visible .album__record {
+  transform: rotate(0deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .album__flip,
+  .album__record {
+    transition: none;
   }
 }
 
@@ -265,22 +331,8 @@ html {
   }
 }
 
-.album--soon .album__cover {
-  box-shadow: none;
-
-  img {
-    opacity: 0.55;
-  }
-}
-
-.album--soon:hover .album__cover {
-  transform: none;
-  box-shadow: none;
-
-  img {
-    transform: none;
-    filter: none;
-  }
+.album--soon .album__cover img {
+  opacity: 0.55;
 }
 
 /* Album review page */
