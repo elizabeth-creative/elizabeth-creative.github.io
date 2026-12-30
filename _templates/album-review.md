@@ -6,6 +6,7 @@
 title: "Album Title"
 artist: "Artist Name"
 year: 2026
+released: # only if the artist has two albums in the same year: "2026-09" (keep the quotes) puts the newer one first on the Music page
 layout: album
 classes: wide
 categories: music
@@ -13,7 +14,7 @@ cover: /assets/images/covers/album-title.jpg
 tags: []
 # The album and each song get a tier from S (best) to F. Anything left blank is not shown on the page.
 # favorite / least_favorite / overrated / underrated must match a track title below exactly.
-tier: # the whole album: S, A, B, C, D or F
+tier: # the whole album: S, A, B, C, D or F (once filled in, the album moves from Coming Soon to Reviewed on the Music page)
 favorite:
 least_favorite:
 favorite_feature: # optional: the guest artist I liked most

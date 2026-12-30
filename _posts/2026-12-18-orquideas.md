@@ -2,6 +2,7 @@
 title: "ORQUÍDEAS"
 artist: "Kali Uchis"
 year: 2024
+released: "2024-01"
 layout: album
 classes: wide
 date: 2026-12-18 12:55:00

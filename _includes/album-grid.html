@@ -1,12 +1,21 @@
 {%- comment -%}
-  A grid of square album covers, one per post in the given category, with title and artist underneath.
+  Square album covers in two groups: Reviewed (the album has a `tier:`) and Coming Soon (no tier yet, not clickable).
   Usage: {% include album-grid.html category="music" %}
+  Order: artists A to Z, then each artist's newest album first (by `year:`, then `released:` for albums from the same year).
   Each post sets `cover:` (an image path), `artist:` and `year:` in its front matter.
 {%- endcomment -%}
 {%- assign entries = site.categories[include.category] | where_exp: "post", "post.hidden != true" -%}
-{%- if entries.size > 0 -%}
+{%- assign reviewed = entries | where_exp: "post", "post.tier != nil" -%}
+{%- assign coming = entries | where_exp: "post", "post.tier == nil" -%}
+{%- if reviewed.size > 0 -%}
+<h2 class="album-grid__heading">Reviewed</h2>
 <div class="album-grid">
-  {%- for post in entries -%}
+  {%- assign artists = reviewed | group_by: "artist" | sort_natural: "name" -%}
+  {%- for artist in artists -%}
+  {%- assign years = artist.items | group_by: "year" | sort: "name" | reverse -%}
+  {%- for year in years -%}
+  {%- assign albums = year.items | sort: "released" | reverse -%}
+  {%- for post in albums -%}
   <a class="album" href="{{ post.url | relative_url }}">
     <span class="album__cover">
       {%- if post.cover -%}
@@ -21,7 +30,35 @@
     {%- if post.artist -%}<span class="album__artist">{{ post.artist }}</span>{%- endif -%}
   </a>
   {%- endfor -%}
+  {%- endfor -%}
+  {%- endfor -%}
 </div>
-{%- else -%}
+{%- endif -%}
+{%- if coming.size > 0 -%}
+<h2 class="album-grid__heading">Coming Soon</h2>
+<div class="album-grid album-grid--soon">
+  {%- assign artists = coming | group_by: "artist" | sort_natural: "name" -%}
+  {%- for artist in artists -%}
+  {%- assign years = artist.items | group_by: "year" | sort: "name" | reverse -%}
+  {%- for year in years -%}
+  {%- assign albums = year.items | sort: "released" | reverse -%}
+  {%- for post in albums -%}
+  <div class="album album--soon">
+    <span class="album__cover">
+      {%- if post.cover -%}
+      <img src="{{ post.cover | relative_url }}" alt="" loading="lazy">
+      {%- endif -%}
+    </span>
+    <span class="album__meta">
+      <span class="album__title">{{ post.title }}</span>
+    </span>
+    {%- if post.artist -%}<span class="album__artist">{{ post.artist }}</span>{%- endif -%}
+  </div>
+  {%- endfor -%}
+  {%- endfor -%}
+  {%- endfor -%}
+</div>
+{%- endif -%}
+{%- if entries.size == 0 or entries == nil -%}
 <p>Nothing here yet.</p>
 {%- endif -%}

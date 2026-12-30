@@ -2,6 +2,7 @@
 title: "TO FEEL ALIVE EP"
 artist: "Kali Uchis"
 year: 2020
+released: "2020-04"
 layout: album
 classes: wide
 date: 2026-12-18 12:58:30

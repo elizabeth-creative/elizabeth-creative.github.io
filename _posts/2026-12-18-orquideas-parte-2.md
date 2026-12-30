@@ -2,6 +2,7 @@
 title: "ORQUÍDEAS (Parte 2)"
 artist: "Kali Uchis"
 year: 2024
+released: "2024-08"
 layout: album
 classes: wide
 date: 2026-12-18 12:54:00
