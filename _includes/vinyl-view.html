@@ -1,0 +1,45 @@
+{%- comment -%}
+  The vinyl view of the Music page: a shelf of records you flip through. Reviewed albums only (the post has a `tier:`).
+  Usage: {% include vinyl-view.html category="music" %}
+  Order: artists A to Z, then each artist's newest album first, same as album-grid.html.
+  Looks are in assets/css/vinyl-view.css and everything that moves is in assets/js/vinyl-view.js.
+  It uses the smaller cover in assets/images/covers/small/ (640px wide, same file name) and falls back to the full one.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ '/assets/css/vinyl-view.css' | relative_url }}">
+{% include view-switch.html %}
+<div class="vinyls" data-level="1" role="region" aria-label="Flip through vinyls" hidden>
+  <h1 class="vinyls__title">Music</h1>
+  <div class="top"><button class="top__back" type="button"></button></div>
+  {% include view-switch.html %}
+  <div class="glow"></div><p class="cap"></p><div class="scene"><div class="world"></div></div><div class="veil"></div>
+  <section class="panel panel--artist"><h2></h2><p class="panel__by"></p><ul class="list"></ul></section>
+  <div class="stage"><span class="album__record"><span class="album__label"></span></span><img alt=""></div>
+  <section class="panel panel--album"><h2 tabindex="-1"></h2><p class="panel__by"></p><span class="mark"></span><dl class="facts"></dl><h3>Tracks</h3><div class="songbox"><ul class="songs"></ul></div><div class="say"><p></p></div><a class="read">Read full review</a></section>
+</div>
+{%- assign entries = site.categories[include.category] | where_exp: "post", "post.hidden != true" -%}
+{%- assign reviewed = entries | where_exp: "post", "post.tier != nil" -%}
+{%- assign artists = reviewed | group_by: "artist" | sort_natural: "name" %}
+<script type="application/json" id="vinyl-data">
+[{% for artist in artists %}{% unless forloop.first %},{% endunless %}
+{"name": {{ artist.name | jsonify }}, "albums": [
+  {%- assign first = true -%}
+  {%- assign years = artist.items | group_by: "year" | sort: "name" | reverse -%}
+  {%- for year in years -%}
+  {%- assign albums = year.items | sort: "released" | reverse -%}
+  {%- for post in albums -%}
+  {%- assign small = post.cover | replace: "/covers/", "/covers/small/" -%}
+  {%- assign found = site.static_files | where: "path", small | first -%}
+  {%- if found -%}{%- assign cover = small -%}{%- else -%}{%- assign cover = post.cover -%}{%- endif -%}
+  {%- unless first -%},{%- endunless -%}{%- assign first = false %}
+  {"title": {{ post.title | jsonify }}, "year": {{ post.year | jsonify }}, "tier": {{ post.tier | jsonify }}, "url": {{ post.url | relative_url | jsonify }}, "cover": {{ cover | relative_url | jsonify }}, "fav": {{ post.favorite | jsonify }}, "least": {{ post.least_favorite | jsonify }}, "tracks": [
+    {%- for track in post.tracks -%}
+    {%- unless forloop.first -%},{%- endunless -%}
+    {"t": {{ track.title | jsonify }}, "tier": {{ track.tier | jsonify }}, "r": {{ track.rank | jsonify }}, "p": {{ track.plays | jsonify }}, "c": {% if track.comment %}{{ track.comment | markdownify | strip | remove: "<p>" | remove: "</p>" | jsonify }}{% else %}null{% endif %}}
+    {%- endfor -%}
+  ]}
+  {%- endfor -%}
+  {%- endfor -%}
+]}{% endfor %}
+]
+</script>
+<script src="{{ '/assets/js/vinyl-view.js' | relative_url }}"></script>
