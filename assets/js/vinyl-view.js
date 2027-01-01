@@ -124,12 +124,12 @@ function behind(){[page,document.querySelector('.page__footer')].forEach(functio
 addEventListener('DOMContentLoaded',behind);
 function open(){scrollTo(0,0);vinyls.hidden=false;root.classList.add('vinyls-open');behind();size();if(!world.firstChild)build();apply({l:1,a:0,b:0});snap()}
 function close(){vinyls.hidden=true;root.classList.remove('vinyls-open');behind()}
-/* /music/ is the vinyls, /music/#covers is the covers */
-function show(){var s=history.state&&history.state.vinyls;if(location.hash==='#covers')close();else{if(vinyls.hidden)open();if(!s||!DATA[s.a]||!DATA[s.a].albums[s.b])s={l:1,a:0,b:0};if(s.l!==state.l||s.a!==state.a||s.b!==state.b)apply(s)}
+/* /music/ is the covers, /music/#vinyls is the vinyls */
+function show(){var s=history.state&&history.state.vinyls;if(location.hash!=='#vinyls')close();else{if(vinyls.hidden)open();if(!s||!DATA[s.a]||!DATA[s.a].albums[s.b])s={l:1,a:0,b:0};if(s.l!==state.l||s.a!==state.a||s.b!==state.b)apply(s)}
   switches.forEach(function(x){x.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.view==='covers')===vinyls.hidden)})})}
 var switches=[].slice.call(document.querySelectorAll('.view-switch'));
 switches.forEach(function(x){x.hidden=false;x.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.getAttribute('aria-pressed')==='true')return;
-  history.pushState(null,'',location.pathname+location.search+(b.dataset.view==='covers'?'#covers':''));show();
+  history.pushState(null,'',location.pathname+location.search+(b.dataset.view==='vinyls'?'#vinyls':''));show();
   var on=(vinyls.hidden?page:vinyls).querySelector('.view-switch [aria-pressed="true"]');if(on)on.focus({preventScroll:true})})});
 back.onclick=function(){history.back()};
 addEventListener('popstate',show);
