@@ -8,7 +8,7 @@ date: 2026-12-18 12:51:55
 categories: music
 cover: /assets/images/covers/fall-in-love-with-her.jpg
 tags: []
-tier:
+tier: A
 favorite: "Sail"
 least_favorite: "Mi Luz"
 favorite_feature:
