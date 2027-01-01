@@ -9,8 +9,8 @@ categories: music
 cover: /assets/images/covers/fall-in-love-with-her.jpg
 tags: []
 tier:
-favorite:
-least_favorite:
+favorite: "Sail"
+least_favorite: "Mi Luz"
 favorite_feature:
 overrated:
 underrated:
@@ -19,81 +19,81 @@ lyric_color:
 tracks:
   - title: "Fall in Love With Her"
     plays: 2039308
-    tier:
-    rank:
+    tier: C
+    rank: 10
     intensity:
     tone:
-    comment:
+    comment: "While pretty, this opener was too whispery and slow for me. I listened a few times, and this song never really stuck out to me. It nonetheless fits well with the overall album."
   - title: "Need U To Need Me"
     plays: 2401295
-    tier:
-    rank:
+    tier: A
+    rank: 6
     intensity:
     tone:
-    comment:
+    comment: "The harp on this one is unmatched. It’s so woodland fairy-esque, I love it. I love the melody."
   - title: "Sail"
     plays: 920029
-    tier:
-    rank:
+    tier: S
+    rank: 1
     intensity:
     tone:
-    comment:
+    comment: "The opening sounding like being underwater, with bubbles floating up around you, is peak, and then they added the waves in as well, love. I’m really surprised this wasn’t one of the lead singles, since it seems like the best fit for one. This one was gorgeous and sounds like poetry. It kind of took me back to the About Time album."
   - title: "Before It's Too Late"
     plays: 2043120
-    tier:
-    rank:
+    tier: B
+    rank: 7
     intensity:
     tone:
-    comment:
+    comment: "The lyrics were beautiful and really resonated."
   - title: "Discouraged"
     plays: 701277
-    tier:
-    rank:
+    tier: A
+    rank: 4
     intensity:
     tone:
-    comment:
+    comment: "The beginning always reminds me of the classic Minecraft song. I really loved the refrain and message in this one."
   - title: "One Word"
     plays: 519086
-    tier:
-    rank:
+    tier: B
+    rank: 9
     intensity:
     tone:
-    comment:
+    comment: "Another solid song. Again, it kind of reminded me of the About Time era, which was great."
   - title: "Tall Tales"
     plays: 392125
-    tier:
-    rank:
+    tier: B
+    rank: 8
     intensity:
     tone:
-    comment:
+    comment: "Grew on me a lot after a few listens, and now I really enjoy it. Love the finale. I initially disliked it, but it’s my favorite part now."
   - title: "Mi Luz"
     plays: 1504034
-    tier:
-    rank:
+    tier: C
+    rank: 11
     intensity:
     tone:
-    comment:
+    comment: "While I love her Spanish songs, and especially these mellow reggaeton ones, this one again just blended in with the background for me. While I wouldn’t necessarily skip it, I wouldn’t reach to play it again."
   - title: "Worse Than Me"
     plays: 949073
-    tier:
-    rank:
+    tier: A
+    rank: 5
     intensity:
     tone:
-    comment:
+    comment: "Obsessed with this one. I love her vocals, and the refrain is so good. This one really brought me back to the Truth Is album."
   - title: "Detoxing"
     plays: 970254
-    tier:
-    rank:
+    tier: S
+    rank: 2
     intensity:
     tone:
-    comment:
+    comment: "Messes me up. Incredible. Tears."
   - title: "Memory Foam"
     plays: 1152419
-    tier:
-    rank:
+    tier: A
+    rank: 3
     intensity:
     tone:
-    comment:
+    comment: "Obsessed with the “again and again” part at the end. I also love the counting element."
 ---
 
 Write your review here.
