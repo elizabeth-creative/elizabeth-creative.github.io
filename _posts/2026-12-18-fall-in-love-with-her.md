@@ -96,4 +96,4 @@ tracks:
     comment: "Obsessed with the “again and again” part at the end. I also love the counting element."
 ---
 
-Write your review here.
+After having not listened to Sabrina Claudio in over 5 years, I picked up this latest album and sincerely enjoyed everything about it. Initially, the album cover led me to believe this might be a bit generic, but what I found was her still doing her unique thing all these years later. How cool to come back to an artist years later and they’ve still got their unique sound, unaltered by the trends going on around them. Her style, color palettes, and aesthetic remain unmatched. I also haven’t resonated with an album as much as I did with this one in a while.
